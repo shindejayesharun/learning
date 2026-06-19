@@ -52,46 +52,46 @@ graph TD
 ### 📘 Phase 1: Python Fundamentals
 *Goal: Solidify language basics, setup virtual environments, and master core structures.*
 
-- [ ] **1.1 Setup & Environment**
+- [ ] **[1.1 Setup & Environment](phase-1/1.1-setup-and-environment.md)**
   - [ ] Manage python versions using `pyenv`
   - [ ] Understand Python 2 vs Python 3 differences (use 3.10+)
   - [ ] Manage virtual environments with `venv` or `virtualenv`
   - [ ] IDE configuration (VS Code + Python extension, or PyCharm)
   - [ ] Use REPL environments (`python3` or `ipython`)
-- [ ] **1.2 Variables & Data Types**
+- [ ] **[1.2 Variables & Data Types](phase-1/1.2-variables-and-data-types.md)**
   - [ ] Primitive types: `int`, `float`, `str`, `bool`, `NoneType`
   - [ ] Type checking & casting: `type()`, `isinstance()`, `int()`, `str()`
   - [ ] Dynamic typing implications at runtime
   - [ ] Constants naming convention (`ALL_CAPS`)
-- [ ] **1.3 Operators**
+- [ ] **[1.3 Operators](phase-1/1.3-operators.md)**
   - [ ] Arithmetic: `+`, `-`, `*`, `/`, `//` (floor division), `%`, `**` (power)
   - [ ] Comparison & Logical: `==`, `!=`, `<`, `>`, `and`, `or`, `not`
   - [ ] Bitwise operators: `&`, `|`, `^`, `~`, `<<`, `>>`
   - [ ] Identity & Membership: `is`, `is not`, `in`, `not in`
   - [ ] Walrus operator (`:=` introduced in Python 3.8)
-- [ ] **1.4 Strings**
+- [ ] **[1.4 Strings](phase-1/1.4-strings.md)**
   - [ ] String methods: `.upper()`, `.lower()`, `.strip()`, `.split()`, `.join()`, `.replace()`, `.find()`, `.count()`
   - [ ] Formatting: F-strings (e.g. `f"Hello {name}"`), `.format()`, `%` formatting
   - [ ] Multi-line strings (`"""`) and Raw strings (`r"\n"` for regex)
   - [ ] String slicing (`s[start:end:step]`) and immutability
-- [ ] **1.5 Control Flow**
+- [ ] **[1.5 Control Flow](phase-1/1.5-control-flow.md)**
   - [ ] Conditional logic: `if`, `elif`, `else`
   - [ ] Ternary expressions: `x if condition else y`
   - [ ] Loops: `for` loops with `range()`, `while` loops, `break`, `continue`, `pass`
   - [ ] Loop `else` clause (executes if the loop finishes without hitting `break`)
-- [ ] **1.6 Data Structures**
+- [ ] **[1.6 Data Structures](phase-1/1.6-data-structures.md)**
   - [ ] Lists: Ordered, mutable, indexing, slicing, methods, list comprehensions
   - [ ] Tuples: Ordered, immutable, tuple packing & unpacking, `collections.namedtuple`
   - [ ] Sets: Unordered, unique elements, set operations (`|`, `&`, `-`)
   - [ ] Dictionaries: Key-value mapping, dict comprehensions, nested dictionaries, dictionary methods
   - [ ] Copying semantics: Shallow Copy vs. Deep Copy
-- [ ] **1.7 Functions**
+- [ ] **[1.7 Functions](phase-1/1.7-functions.md)**
   - [ ] Definitions (`def`), parameter passing (positional, keyword, defaults)
   - [ ] Variable argument lengths: `*args` and `**kwargs`
   - [ ] Scope rules (Local vs. Global, `global` keyword)
   - [ ] Documentation standards (PEP 257 Docstrings)
   - [ ] Lambda functions (inline anonymous functions: `lambda x: x * 2`)
-- [ ] **1.8 Modules & Packages**
+- [ ] **[1.8 Modules & Packages](phase-1/1.8-modules-and-packages.md)**
   - [ ] Imports: `import`, `from ... import ...`, `as` aliases
   - [ ] Standard library basics: `os`, `sys`, `math`, `random`, `datetime`, `time`, `json`, `re`
   - [ ] Module guards: `if __name__ == "__main__":`
