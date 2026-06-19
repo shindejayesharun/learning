@@ -21,6 +21,7 @@ Focus on Python internals, advanced memory management, async mechanics, concurre
 
 ## 🛠️ Subtopic Deep-Dives
 *Create subfolders and add links here as you expand your preparation. For example:*
+- [ ] [Python Developer Roadmap](./python-developer-roadmap/index.md) — *A complete, phase-by-phase roadmap covering fundamentals, intermediate, advanced, tools, specialization, and system design.*
 - [ ] [Asyncio Internals & Performance](./asyncio/index.md) — *Event loops, task starvation, and async database drivers.*
 - [ ] [Memory Leak Troubleshooting](./memory-profiling/index.md) — *Tracking reference leaks and tracking down growth in long-running processes.*
 
