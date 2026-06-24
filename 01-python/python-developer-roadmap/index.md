@@ -103,53 +103,60 @@ graph TD
 ### 📙 Phase 2: Intermediate Python
 *Goal: Write cleaner, idiomatic, OOP-oriented Python code.*
 
-- [ ] **2.1 Object-Oriented Programming (OOP)**
-  - [ ] Classes & Objects: `class`, `__init__`, `self` instantiation
-  - [ ] Attributes: Instance vs. Class attributes
-  - [ ] Methods: Instance methods, class methods (`@classmethod`), static methods (`@staticmethod`)
-  - [ ] Inheritance: Single vs. Multiple inheritance, calling `super()`, Method Resolution Order (MRO / `__mro__`)
-  - [ ] Encapsulation: Access levels (public, `_protected`, `__private`), property getters/setters (`@property`)
+- [ ] **[2.1 Object-Oriented Programming (OOP)](phase-2/2.1-object-oriented-programming.md)**
+  - [ ] Classes & Objects: `class`, `__init__`, `self` instantiation, dynamic attributes vs `__slots__`
+  - [ ] Attributes & Methods: Instance, class (`@classmethod`), static (`@staticmethod`)
+  - [ ] Interfaces: Abstract Base Classes (`abc.ABC`, `@abstractmethod`)
+  - [ ] Inheritance: Single & Multiple inheritance, calling `super()`, Method Resolution Order (MRO / `__mro__`)
+  - [ ] Encapsulation: Access levels (public, `_protected`, `__private` name mangling), property getters/setters/deleters (`@property`)
   - [ ] Polymorphism: Method overriding, Duck typing
+  - [ ] Custom Containers: Inheriting from `collections.UserDict`/`UserList`/`UserString`
   - [ ] Dunder (Magic) Methods:
-    - Representation: `__str__`, `__repr__`
-    - Comparisons/Math: `__len__`, `__eq__`, `__lt__`, `__add__`
+    - Representation & Lifecycle: `__str__`, `__repr__`, `__new__` vs `__init__`, `__del__`, `__call__`
+    - Comparisons & Hash: `__len__`, `__eq__`, `__ne__`, `__lt__`, `__gt__`, `__hash__`
+    - Attribute Interception: `__getattr__`, `__getattribute__`, `__setattr__`, `__delattr__`, `__dir__`
     - Context Managers: `__enter__`, `__exit__`
-    - Iteration: `__iter__`, `__next__`
-    - Containers: `__getitem__`, `__setitem__`, `__contains__`
-- [ ] **2.2 Error Handling & Exceptions**
-  - [ ] Exception blocks: `try`, `except`, `else`, `finally`
-  - [ ] Specific exception handling & Exception chaining (`raise NewError() from err`)
-  - [ ] Custom exceptions (`class CustomError(Exception): pass`)
-  - [ ] Debug assertions (`assert` checks)
-- [ ] **2.3 File I/O**
-  - [ ] File operations: `open()` with modes (`r`, `w`, `a`, `rb`, `wb`)
+    - Iteration & Containers: `__iter__`, `__next__`, `__getitem__`, `__setitem__`, `__delitem__`, `__contains__`
+- [ ] **[2.2 Error Handling & Exceptions](phase-2/2.2-error-handling-and-exceptions.md)**
+  - [ ] Core blocks: `try`, `except`, `else`, `finally`, execution propagation
+  - [ ] Exception chaining: explicit (`raise ... from`), implicit (`__context__`, `__cause__`)
+  - [ ] Python 3.11 features: Exception Groups (`ExceptionGroup`) and `except*` block matching
+  - [ ] Custom exceptions: Designing robust exception hierarchies, assertions (`assert`)
+- [ ] **[2.3 File I/O & Serialization](phase-2/2.3-file-io-and-serialization.md)**
+  - [ ] Stream operations: `open()` modes (`r`, `w`, `a`, `x`, `rb`, `wb`), buffering, encodings (`encoding="utf-8"`)
   - [ ] Safe cleanup: Context managers (`with open()`)
   - [ ] Modern paths: `pathlib.Path` utility
-  - [ ] Serializers & Formats: CSV (`csv` module, `pandas`) and JSON (`json` module)
-- [ ] **2.4 Comprehensions & Generators**
-  - [ ] Comprehensions: List, Dict, Set comprehensions
-  - [ ] Generators: Generator expressions, the `yield` keyword, delegating with `yield from`
-  - [ ] Evaluation models: Lazy evaluation vs. Eager evaluation
-- [ ] **2.5 Decorators**
-  - [ ] Mechanics: First-class functions, function closures, `functools.wraps`
-  - [ ] Common decorators: `@property`, `@classmethod`, `@staticmethod`
-  - [ ] Complex patterns: Chaining decorators, Parameterized decorators (decorator factories)
-- [ ] **2.6 Context Managers**
-  - [ ] The `with` statement and `__enter__`/`__exit__` implementations
-  - [ ] Generator context managers with `contextlib.contextmanager`
-  - [ ] Use cases: Files, databases, concurrent locks, runtime profiling timers
-- [ ] **2.7 Itertools & Functools**
-  - [ ] `itertools`: `chain()`, `cycle()`, `islice()`, `product()`, `combinations()`, `permutations()`, `groupby()`
-  - [ ] `functools`: `reduce()`, `partial()`, `lru_cache()`, `wraps()`, `cached_property`
-- [ ] **2.8 Working with Dates & Times**
-  - [ ] Date objects: `datetime`, `timedelta` calculations, formatting (`strftime`/`strptime`)
-  - [ ] Timezones: `pytz` or standard `zoneinfo` (Python 3.9+)
-  - [ ] Benchmarking: `time` module for tracking performance execution
-- [ ] **2.9 Regular Expressions**
-  - [ ] Module: `import re`
-  - [ ] Syntax: `.`, `*`, `+`, `?`, `^`, `$`, character sets `[]`, groups `()`, counts `{}`
-  - [ ] Functions: `re.match()`, `re.search()`, `re.findall()`, `re.sub()`, `re.compile()`
-  - [ ] Advanced matching: Named groups, lookahead/lookbehind assertions
+  - [ ] Serialization Formats: CSV (`csv` module), JSON (`json` custom encoders/decoders)
+  - [ ] Pickle Serialization: Standard pickle process, security risks of untrusted deserialization
+- [ ] **[2.4 Comprehensions & Generators](phase-2/2.4-comprehensions-and-generators.md)**
+  - [ ] Comprehensions: List, Dict, Set comprehensions, nested comprehensions
+  - [ ] Generators: Generator expressions, the `yield` statement, lazy vs eager evaluation
+  - [ ] Generator Control: Bidirectional communication via `.send()`, exception injection via `.throw()`, and `.close()`
+  - [ ] Subgenerator delegation: `yield from` syntax
+- [ ] **[2.5 Decorators & Closures](phase-2/2.5-decorators-and-closures.md)**
+  - [ ] Scope rules: LEGB rule (Local, Enclosing, Global, Built-in), `nonlocal` and `global` keyword bindings
+  - [ ] Closures: Nested function environments, state retention via `__closure__` cells
+  - [ ] Decorator mechanics: Decorating functions/classes, wrapper metadata preservation (`functools.wraps`)
+  - [ ] Decorator patterns: Parameterized decorators, class-based decorators (`__call__`), multiple decorator chains
+- [ ] **[2.6 Context Managers](phase-2/2.6-context-managers.md)**
+  - [ ] Protocols: Lifecycle and parameters of `__enter__` and `__exit__` methods
+  - [ ] Suppress exceptions: Returning `True` in `__exit__`
+  - [ ] Generator context managers: `@contextlib.contextmanager` utility
+  - [ ] ExitStack: Managing dynamic numbers of context managers using `contextlib.ExitStack`
+- [ ] **[2.7 Itertools & Functools](phase-2/2.7-itertools-and-functools.md)**
+  - [ ] `itertools` library: `chain()`, `cycle()`, `islice()`, `product()`, `combinations()`, `permutations()`, `groupby()`
+  - [ ] `functools` library: `reduce()`, `partial()`, `lru_cache()`, `cache()`, `cached_property`
+  - [ ] Polymorphism: Single dispatch generic functions (`functools.singledispatch`)
+- [ ] **[2.8 Working with Dates & Times](phase-2/2.8-dates-and-times.md)**
+  - [ ] Date objects: `date`, `time`, `datetime`, `timedelta` arithmetic
+  - [ ] Parse & Format: `strftime` and `strptime` codes
+  - [ ] Timezones: `zoneinfo` module (Python 3.9+), UTC-aware vs naive datetimes
+  - [ ] High-resolution timing: `time.perf_counter()` for benchmarking
+- [ ] **[2.9 Regular Expressions](phase-2/2.9-regular-expressions.md)**
+  - [ ] Regular expression engine: `re` module compilation (`re.compile()`)
+  - [ ] Syntax & anchors: `.`, `*`, `+`, `?`, `^`, `$`, character sets `[]`, capture groups `()`
+  - [ ] Functions: `re.match()`, `re.search()`, `re.findall()`, `re.finditer()`, `re.sub()`, `re.split()`
+  - [ ] Advanced matching: Named capturing groups, lookahead/lookbehind assertions
 
 ---
 
