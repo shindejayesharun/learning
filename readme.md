@@ -14,6 +14,7 @@ A structured, git-controlled knowledge base designed for interview preparation, 
 | **04** | **AI/ML & MLOps** | Inference serving (Triton/vLLM), DAG runtimes, data drift, feature stores | 🔴 | [Open Index](./04-ai-ml-pipelines/index.md) |
 | **05** | **Infrastructure & DevOps** | SQL/NoSQL indexing, multi-stage Docker, Kubernetes, AWS, O11y | 🔴 | [Open Index](./05-infrastructure-cloud/index.md) |
 | **06** | **Behavioral & Soft Skills** | STAR stories, tech debt trade-offs, mentorship, post-mortems | 🔴 | [Open Index](./06-behavioral-soft-skills/index.md) |
+| **07** | **Flutter & Mobile Dev** | Dart, Flutter architecture, state management, platform integration, Firebase | 🟡 | [Open Index](./07-flutter/index.md) |
 
 > **Status Key:** 🔴 Not Started | 🟡 In Progress | 🟢 Mastered
 

@@ -6,11 +6,31 @@
 
 ---
 
+## 🗺️ Quick Navigation
+
+### 📖 Main Sections
+1. **[Phase 1: Dart Fundamentals](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)** - Start here
+2. **[Phase 2: Advanced Dart Features](./dart-fundamentals/phase-2/1.4.1-pattern-matching-and-destructuring.md)**
+3. **[Phase 3: Dart Ecosystem](./dart-fundamentals/phase-3/1.5.1-pub-package-manager.md)**
+4. **[Phase 4: Flutter Framework Basics](./dart-fundamentals/phase-4/2.1-flutter-architecture.md)**
+5. **[Phase 5: Advanced Flutter Development](./dart-fundamentals/phase-5/3.1-advanced-ui-patterns.md)**
+
+### 🚀 Quick Links by Phase
+- [Phase 1: Dart Fundamentals](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)
+- [Phase 2: Advanced Dart Features](./dart-fundamentals/phase-2/1.4.1-pattern-matching-and-destructuring.md)
+- [Phase 3: Dart Ecosystem](./dart-fundamentals/phase-3/1.5.1-pub-package-manager.md)
+- [Phase 4: Flutter Framework Basics](./dart-fundamentals/phase-4/2.1-flutter-architecture.md)
+- [Phase 5: Advanced Flutter Development](./dart-fundamentals/phase-5/3.1-advanced-ui-patterns.md)
+
+---
+
 # PART 1: DART PROGRAMMING LANGUAGE
+
+**📍 This is the only index file in `07-flutter/`. Use the links below to open topic pages directly.**
 
 ## 1.1 Dart Language Fundamentals
 
-### 1.1.1 Variables & Data Types
+### [1.1.1 Variables & Data Types](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)
 - **Variable Declaration**
   - `var` (type inference)
   - `dynamic` (runtime type)
@@ -36,7 +56,7 @@
   - Type aliases (`typedef`)
   - Generic type parameters (`T extends SomeClass`)
 
-### 1.1.2 Operators
+### [1.1.2 Operators](./dart-fundamentals/phase-1/1.1.2-operators.md)
 - **Arithmetic**: `+`, `-`, `*`, `/`, `~/`, `%`
 - **Assignment**: `=`, `??=`, `+=`, `-=`, etc.
 - **Comparison**: `==`, `!=`, `>`, `<`, `>=`, `<=`
@@ -48,7 +68,7 @@
 - **If-null**: `??`, `??=`
 - **Null-aware access**: `?.`, `?[]`, `?..`
 
-### 1.1.3 Control Flow
+### [1.1.3 Control Flow](./dart-fundamentals/phase-1/1.1.3-control-flow.md)
 - **Conditionals**
   - `if-else`, `else if`
   - `switch` (traditional)
@@ -62,7 +82,7 @@
   - `break`, `continue`, `return`
   - Collection `for`: `[for (var i in list) i * 2]`
 
-### 1.1.4 Functions
+### [1.1.4 Functions](./dart-fundamentals/phase-1/1.1.4-functions.md)
 - **Function Types**
   - Named functions
   - Anonymous functions (lambdas)
@@ -81,7 +101,7 @@
   - `async*` / `yield` (async generators)
   - `external` (native implementation)
 
-### 1.1.5 Error Handling
+### [1.1.5 Error Handling](./dart-fundamentals/phase-1/1.1.5-error-handling.md)
 - **Exceptions**
   - `throw`, `rethrow`
   - `try-catch-finally`
@@ -97,7 +117,7 @@
 
 ## 1.2 Dart Object-Oriented Programming
 
-### 1.2.1 Classes
+### [1.2.1 Classes](./dart-fundamentals/phase-1/1.2.1-classes.md)
 - **Class Declaration**
   - Instance variables (fields)
   - Instance methods
@@ -118,7 +138,7 @@
   - Custom getters/setters
   - `late` with custom setter
 
-### 1.2.2 Inheritance
+### [1.2.2 Inheritance & Mixins](./dart-fundamentals/phase-1/1.2.2-inheritance-and-mixins.md)
 - `extends` (single inheritance)
 - `super` keyword
 - Method overriding (`@override`)
@@ -126,7 +146,7 @@
 - `noSuchMethod` (dynamic method handling)
 - Inheritance vs composition
 
-### 1.2.3 Abstract Classes & Interfaces
+### [1.2.3 Abstract Classes & Interfaces](./dart-fundamentals/phase-1/1.2.3-abstract-classes-and-interfaces.md)
 - `abstract` keyword
 - Abstract methods
 - Abstract classes with implementation
@@ -134,7 +154,7 @@
 - `implements` (multiple interface implementation)
 - `extends` vs `implements` vs `with`
 
-### 1.2.4 Mixins
+### [1.2.4 Mixins](./dart-fundamentals/phase-1/1.2.2-inheritance-and-mixins.md)
 - `mixin` keyword
 - `with` keyword
 - `on` keyword (mixin constraints)
@@ -142,7 +162,7 @@
 - Linearization (super mixin calls)
 - When to use mixins vs inheritance
 
-### 1.2.5 Enums
+### [1.2.5 Enums](./dart-fundamentals/phase-1/1.2.4-enums.md)
 - Basic enums
 - Enhanced enums (Dart 2.17+)
   - Enum with fields
@@ -166,7 +186,7 @@
 
 ## 1.3 Dart Advanced Features
 
-### 1.3.1 Generics
+### [1.3.1 Generics](./dart-fundamentals/phase-1/1.3.1-collections-advanced.md)
 - Generic classes (`class Box<T>`)
 - Generic methods (`T method<T>()`)
 - Type bounds (`T extends Number`)
@@ -174,7 +194,7 @@
 - Covariance, contravariance, invariance
 - `List<dynamic>` vs `List<Object>` vs `List<Object?>`
 
-### 1.3.2 Extension Methods
+### [1.3.2 Extension Methods](./dart-fundamentals/phase-1/1.3.2-iterables-and-streams.md)
 - `extension` keyword
 - Extension on specific types
 - Extension on generic types
@@ -182,7 +202,7 @@
 - Private extensions
 - Extension naming conflicts
 
-### 1.3.3 Callable Classes
+### [1.3.3 Callable Classes](./dart-fundamentals/phase-1/1.3.3-string-processing.md)
 - `call()` method
 - Instances as functions
 
@@ -2507,4 +2527,101 @@ class Quote {
 
 This is your **master index**. Each item above can be expanded into deep-dive tutorials, code examples, and hands-on exercises. 
 
-**Which section would you like me to expand first into a detailed, day-by-day learning plan with code examples and exercises?**
+---
+
+# 📚 Learning Resources & Navigation
+
+## 🔗 Quick Access Links
+
+### Core Learning Paths
+- **[Phase 1: Dart Fundamentals](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)** - Start here
+  - [Phase 2: Advanced Dart Features](./dart-fundamentals/phase-2/1.4.1-pattern-matching-and-destructuring.md)
+  - [Phase 3: Dart Ecosystem](./dart-fundamentals/phase-3/1.5.1-pub-package-manager.md)
+
+### Flutter Development
+- [Phase 4: Flutter Framework Basics](./dart-fundamentals/phase-4/2.1-flutter-architecture.md)
+- [Phase 5: Advanced Flutter Development](./dart-fundamentals/phase-5/3.1-advanced-ui-patterns.md)
+
+---
+
+## 🎯 Learning Path Recommendation
+
+### Beginner (Start Here)
+```
+Week 1-2:  Dart Fundamentals (Phase 1)
+Week 3:    Advanced Dart Features (Phase 2)
+Week 4:    Dart Ecosystem (Phase 3)
+Week 5-7:  Flutter Framework Basics (Phase 4)
+Week 8-9:  Advanced Flutter Development (Phase 5)
+```
+
+### Intermediate
+- Focus on state management patterns
+- Build 3-5 complete Flutter apps
+- Master async programming
+
+### Advanced
+- Performance optimization
+- Custom widgets and animations
+- Platform integration
+- Enterprise patterns
+
+---
+
+## 📖 How to Use This Index
+
+1. **Start with Dart**: Begin in [Phase 1: Variables & Data Types](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)
+2. **Follow Phases**: Each phase builds on the previous one
+3. **Read Detailed Guides**: Each MD file has comprehensive examples and explanations
+4. **Practice Code**: Execute all code examples provided
+5. **Build Projects**: Apply learning by building real applications
+
+---
+
+## 🔍 Find Topics Quickly
+
+**By Category:**
+- Variables & Types: [1.1.1](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)
+- Functions: [1.1.4](./dart-fundamentals/phase-1/1.1.4-functions.md)
+- Classes & OOP: [1.2.1](./dart-fundamentals/phase-1/1.2.1-classes.md)
+- Async Programming: [1.4.2](./dart-fundamentals/phase-2/1.4.2-futures-and-async-await.md)
+- State Management: [2.3](./dart-fundamentals/phase-4/2.3-state-management.md)
+- Testing: [1.5.3](./dart-fundamentals/phase-3/1.5.3-documentation-and-testing.md)
+
+---
+
+## 📊 Progress Tracking
+
+Track your progress through each phase:
+- [ ] Phase 1: Dart Fundamentals
+- [ ] Phase 2: Advanced Dart Features
+- [ ] Phase 3: Dart Ecosystem
+- [ ] Phase 4: Flutter Framework Basics
+- [ ] Phase 5: Advanced Flutter Development
+
+---
+
+## 🆘 Getting Help
+
+### Common Questions
+- **"Where do I start?"** → [Phase 1: Variables & Data Types](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)
+- **"How do I handle async code?"** → [Futures & Async-Await](./dart-fundamentals/phase-2/1.4.2-futures-and-async-await.md)
+- **"What state management should I use?"** → [State Management](./dart-fundamentals/phase-4/2.3-state-management.md)
+- **"How do I test my code?"** → [Documentation & Testing](./dart-fundamentals/phase-3/1.5.3-documentation-and-testing.md)
+
+---
+
+## 🌐 External Resources
+
+- [Official Dart Documentation](https://dart.dev)
+- [Official Flutter Documentation](https://flutter.dev)
+- [Effective Dart Guide](https://dart.dev/guides/language/effective-dart)
+- [Flutter Cookbook](https://flutter.dev/docs/cookbook)
+- [Pub Package Repository](https://pub.dev)
+
+---
+
+**Last Updated:** 2026-06-25  
+**Status:** 🚀 Framework structure complete with comprehensive guides  
+
+**Ready to start learning? Begin with [Phase 1: Variables & Data Types](./dart-fundamentals/phase-1/1.1.1-variables-and-data-types.md)!**
