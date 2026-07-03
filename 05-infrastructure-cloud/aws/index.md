@@ -18,7 +18,7 @@
 
 ---
 
-## Phase 1: AWS Fundamentals & Account Setup (Week 1-2)
+## [Phase 1: AWS Fundamentals & Account Setup (Week 1-2)](./phase-01/index.md)
 
 ### 1.1 AWS Account Setup & Management
 - **Creating AWS Account**: Free Tier eligibility, root account security, MFA setup
@@ -60,7 +60,7 @@
 
 ---
 
-## Phase 2: Core Compute Services (Week 3-5)
+## [Phase 2: Core Compute Services (Week 3-5)](./phase-02/index.md)
 
 ### 2.1 Amazon EC2 (Elastic Compute Cloud)
 - **Instance Types**: 
@@ -135,7 +135,7 @@
 
 ---
 
-## Phase 3: Storage & Database Services (Week 6-8)
+## [Phase 3: Storage & Database Services (Week 6-8)](./phase-03/index.md)
 
 ### 3.1 Amazon S3 (Simple Storage Service)
 - **Storage Classes**: 
@@ -237,7 +237,7 @@
 
 ---
 
-## Phase 4: Networking & Content Delivery (Week 9-10)
+## [Phase 4: Networking & Content Delivery (Week 9-10)](./phase-04/index.md)
 
 ### 4.1 Amazon VPC (Virtual Private Cloud)
 - **VPC Components**: 
@@ -323,7 +323,7 @@
 
 ---
 
-## Phase 5: Security, Identity & Compliance (Week 11-12)
+## [Phase 5: Security, Identity & Compliance (Week 11-12)](./phase-05/index.md)
 
 ### 5.1 AWS IAM - Advanced
 - **Policy Types**: Identity-based, resource-based, permissions boundaries
@@ -447,9 +447,9 @@
 
 ---
 
-## Phase 6: Serverless & Containerization (Week 13-14)
+## [Phase 6: Serverless & Containerization (Week 13-14)](./phase-06/index.md)
 
-### 6.1 AWS Lambda - Deep Dive
+### [6.1 AWS Lambda - Deep Dive](./phase-06/6.1_aws_lambda.md)
 - **Cold Start Optimization**: Provisioned concurrency, SnapStart (Java)
 - **Lambda Extensions**: External tools integration (monitoring, security)
 - **Event Source Mapping**: SQS, Kinesis, DynamoDB Streams polling
@@ -551,7 +551,7 @@
 
 ---
 
-## Phase 7: DevOps & CI/CD (Week 15-16)
+## [Phase 7: DevOps & CI/CD (Week 15-16)](./phase-07/index.md)
 
 ### 7.1 AWS CodeCommit
 - **Managed Source Control**: Git-based repositories
@@ -652,7 +652,7 @@
 
 ---
 
-## Phase 8: Monitoring, Logging & Observability (Week 17-18)
+## [Phase 8: Monitoring, Logging & Observability (Week 17-18)](./phase-08/index.md)
 
 ### 8.1 Amazon CloudWatch
 - **Metrics**: Namespace, dimensions, statistics, percentiles
@@ -720,7 +720,7 @@
 
 ---
 
-## Phase 9: Advanced Topics (Week 19-22)
+## [Phase 9: Advanced Topics (Week 19-22)](./phase-09/index.md)
 
 ### 9.1 Messaging & Integration
 - **Amazon SQS (Simple Queue Service)**:
@@ -900,7 +900,7 @@
 
 ---
 
-## Phase 10: Certification Path (Ongoing)
+## [Phase 10: Certification Path (Ongoing)](./phase-10/index.md)
 
 ### 10.1 Foundational Level
 - **AWS Certified Cloud Practitioner**:
