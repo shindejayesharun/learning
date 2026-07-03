@@ -22,8 +22,8 @@ Provisioning, deployment, monitoring, and scaling of software applications. A Le
 
 ## 🛠️ Subtopic Deep-Dives
 *Create subfolders and add links here as you expand your preparation. For example:*
-- [ ] [Kubernetes Configurations](./k8s-configs/index.md) — *Writing secure manifests, configuring resource limits, and readiness/liveness probes.*
-- [ ] [Database Query Optimization](./db-tuning/index.md) — *Analyzing slow queries, optimizing table schemas, and setting up indexing for JSONB fields.*
+- [ ] [AWS (Amazon Web Services)](./aws/index.md) — *Core services architecture, serverless Lambda, RDS databases, and VPC networking.*
+- [ ] [GCP (Google Cloud Platform)](./gcp/index.md) — *Orchestration with GKE/Cloud Run, serverless databases, and Google VPC networks.*
 
 ---
 
