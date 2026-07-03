@@ -13,7 +13,7 @@ Deep-dive into AWS Serverless architectures and container orchestration systems.
 
 ## 🛠️ Subtopic Deep-Dives
 - [ ] [6.1 AWS Lambda - Deep Dive](./6.1_aws_lambda.md) — *Execution lifecycle, cold starts, extensions, ESM, and runtime API.*
-- [ ] [6.2 Amazon API Gateway](#) — *REST, HTTP, and WebSocket APIs.*
+- [ ] [6.2 Amazon API Gateway](./6.2_api_gateway.md) — *REST, HTTP, and WebSocket APIs.*
 - [ ] [6.3 AWS AppSync](#) — *GraphQL resolvers and subscriptions.*
 - [ ] [6.4 Amazon EventBridge](#) — *Event bus routing, rules, and pipes.*
 - [ ] [6.5 AWS Step Functions](#) — *State machines and workflow orchestration.*

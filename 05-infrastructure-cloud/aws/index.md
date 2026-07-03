@@ -458,7 +458,7 @@
 - **Function URL**: Built-in HTTP(S) endpoint
 - **Runtime API**: Custom runtimes (Rust, Dart, etc.)
 
-### 6.2 Amazon API Gateway
+### [6.2 Amazon API Gateway](./phase-06/6.2_api_gateway.md)
 - **API Types**: REST API, HTTP API, WebSocket API
 - **REST API Features**: 
   - Resource methods, integration types (Lambda, HTTP, AWS services, Mock)
