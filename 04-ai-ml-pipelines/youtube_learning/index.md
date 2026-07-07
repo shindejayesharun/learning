@@ -127,3 +127,44 @@ Add Additional Data/ Noise:
   - *Keyboard Typo Simulation*: Replacing characters with adjacent keys on a keyboard to simulate human typing errors.
     - *Original*: "artificial intelligence" $\rightarrow$ *Augmented*: "artifi**cisl** intel**ligwnce**"
 - **Purpose**: It trains the model to be highly resilient against real-world user inputs, which frequently contain spelling errors, grammatical mistakes, OCR artifacts, or shorthand speech patterns. It acts as a regularizer to prevent the model from overfitting to perfect syntax.
+
+
+Step 2- Data Preprocessing
+2.1 Cleanup- remove html tag / emoji, spealling mistake char, punctuation, 
+2.2 Basic Preprocesing: 
+    1 Tokenization:
+    2 Stop word Removal:
+    3 Stemming :
+    4 Lematization: 
+    5 Convert to lower/Upper case
+    6 Remove Extra space / Punctuation:
+    7 Language detection:
+
+2.3 Advance Preprocessing:  
+    1 Parts of Speach (POS) tagging:
+    2 Parsing
+    3 Coreference Resolution
+
+Step 3: Feacture Engineeing:
+    1 Text Vectorization
+        a TF-IDF
+        b Word Embeddings
+        c Bag of words
+        d Word to vec
+        e One Decoading
+        f Transformater Models
+    2 Image Vectorization:
+        a Bag of Visual Words (BoVW)
+        b SIFT (Scale-Invariant Feature Transform)
+        c SURF (Speeded Up Robust Features)
+        d HOG (Histogram of Oriented Gradients)
+        e Color Histograms
+        f Deep Feature Extraction (CNN-based embeddings)
+    
+Step 4: Modeling:
+    Choose Model - > Open / Paid
+
+Step 5: Model Evalucation:
+    1 Intrensive:
+    2 Extrensive:
+    
