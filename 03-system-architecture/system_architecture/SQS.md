@@ -366,3 +366,261 @@ resource "aws_lambda_event_source_mapping" "sqs_trigger" {
 | **Monitoring** | CloudWatch `ApproximateNumberOfMessagesVisible`, `NumberOfEmptyReceives` |
 
 SQS is a battle-tested, fully managed queuing service that excels at decoupling AWS-native architectures. Its pay-per-request model makes it extremely cost-effective at low-to-moderate volumes, but costs can escalate at very high throughput. Understanding the 64 KB chunking rule, batching, and long polling are the keys to keeping your SQS bill under control. 
+
+
+Here is the complete SQS guide with sample code and 25 interview Q&As:
+
+---
+
+# Part 1: Sample Code (Python boto3)
+
+## 1.1 Basic Setup
+```python
+import boto3
+import json
+from botocore.exceptions import ClientError
+
+sqs = boto3.client('sqs', region_name='us-east-1')
+```
+
+## 1.2 Creating Queues
+```python
+# Standard Queue (recommended defaults)
+def create_standard_queue(queue_name):
+    return sqs.create_queue(
+        QueueName=queue_name,
+        Attributes={
+            'DelaySeconds': '0',
+            'MessageRetentionPeriod': '345600',     # 4 days
+            'ReceiveMessageWaitTimeSeconds': '20',  # Long polling
+            'VisibilityTimeout': '180',             # 3 minutes
+            'SqsManagedSseEnabled': 'true'           # Free encryption
+        }
+    )['QueueUrl']
+
+# FIFO Queue (name MUST end with .fifo)
+def create_fifo_queue(queue_name):
+    if not queue_name.endswith('.fifo'):
+        queue_name += '.fifo'
+    return sqs.create_queue(
+        QueueName=queue_name,
+        Attributes={
+            'FifoQueue': 'true',
+            'ContentBasedDeduplication': 'true',
+            'ReceiveMessageWaitTimeSeconds': '20',
+            'VisibilityTimeout': '180'
+        }
+    )['QueueUrl']
+```
+
+## 1.3 Sending Messages
+```python
+# Single message
+def send_message(queue_url, body, attributes=None):
+    params = {'QueueUrl': queue_url, 'MessageBody': body}
+    if attributes: params['MessageAttributes'] = attributes
+    return sqs.send_message(**params)['MessageId']
+
+# FIFO message
+def send_fifo_message(queue_url, body, group_id, dedup_id=None):
+    params = {'QueueUrl': queue_url, 'MessageBody': body, 'MessageGroupId': group_id}
+    if dedup_id: params['MessageDeduplicationId'] = dedup_id
+    return sqs.send_message(**params)['MessageId']
+
+# Batch (up to 10 messages = 1 request billed) — #1 cost optimization
+def send_message_batch(queue_url, messages):
+    response = sqs.send_message_batch(QueueUrl=queue_url, Entries=messages)
+    if response.get('Failed'):
+        print(f"Failed: {len(response['Failed'])} messages")
+    return response['Successful']
+
+# Example batch
+batch = [
+    {'Id': '1', 'MessageBody': json.dumps({'user_id': 101, 'action': 'signup'})},
+    {'Id': '2', 'MessageBody': json.dumps({'user_id': 102, 'action': 'login'})}
+]
+```
+
+## 1.4 Receiving & Processing
+```python
+def receive_messages(queue_url, max_messages=10, wait_time=20):
+    """Always use wait_time=20 (long polling) to eliminate empty receive costs."""
+    response = sqs.receive_message(
+        QueueUrl=queue_url,
+        MaxNumberOfMessages=max_messages,
+        WaitTimeSeconds=wait_time,
+        MessageAttributeNames=['All'],
+        AttributeNames=['All']
+    )
+    return response.get('Messages', [])
+
+def process_messages(queue_url):
+    for msg in receive_messages(queue_url):
+        try:
+            body = json.loads(msg['Body'])
+            print(f"Processing: {body}")
+            sqs.delete_message(
+                QueueUrl=queue_url,
+                ReceiptHandle=msg['ReceiptHandle']
+            )
+        except Exception as e:
+            print(f"Failed: {e}")
+            # Message becomes visible again after visibility timeout
+```
+
+## 1.5 Visibility Timeout Management
+```python
+def extend_visibility_timeout(queue_url, receipt_handle, seconds):
+    """Call this BEFORE timeout expires for long-running tasks."""
+    sqs.change_message_visibility(
+        QueueUrl=queue_url,
+        ReceiptHandle=receipt_handle,
+        VisibilityTimeout=seconds
+    )
+
+def change_visibility_batch(queue_url, entries):
+    """Batch visibility changes for multiple messages."""
+    return sqs.change_message_visibility_batch(
+        QueueUrl=queue_url,
+        Entries=entries  # [{'Id': '1', 'ReceiptHandle': '...', 'VisibilityTimeout': 300}]
+    )
+```
+
+## 1.6 DLQ Setup
+```python
+def create_queue_with_dlq(queue_name, dlq_name, max_receive_count=5):
+    dlq_url = create_standard_queue(dlq_name)
+    
+    dlq_arn = sqs.get_queue_attributes(
+        QueueUrl=dlq_url, AttributeNames=['QueueArn']
+    )['Attributes']['QueueArn']
+    
+    redrive = {
+        'deadLetterTargetArn': dlq_arn,
+        'maxReceiveCount': max_receive_count
+    }
+    
+    main_url = sqs.create_queue(
+        QueueName=queue_name,
+        Attributes={
+            'ReceiveMessageWaitTimeSeconds': '20',
+            'VisibilityTimeout': '180',
+            'SqsManagedSseEnabled': 'true',
+            'RedrivePolicy': json.dumps(redrive)
+        }
+    )['QueueUrl']
+    
+    return main_url, dlq_url
+```
+
+## 1.7 Lambda Handler (Production Pattern)
+```python
+import logging
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+def lambda_handler(event, context):
+    """Enable ReportBatchItemFailures for partial batch processing."""
+    batch_item_failures = []
+    
+    for record in event['Records']:
+        try:
+            body = json.loads(record['body'])
+            process_business_logic(body)
+        except Exception as e:
+            logger.error(f"Failed {record['messageId']}: {e}")
+            batch_item_failures.append({'itemIdentifier': record['messageId']})
+    
+    return {'batchItemFailures': batch_item_failures}
+```
+
+**Critical Lambda Event Source Config:**
+```python
+{
+    "BatchSize": 10,
+    "MaximumBatchingWindowInSeconds": 5,
+    "FunctionResponseTypes": ["ReportBatchItemFailures"],
+    "VisibilityTimeout": 180  # >= 6x Lambda timeout
+}
+```
+
+## 1.8 Producer-Consumer Classes
+```python
+class SQSProducer:
+    def __init__(self, queue_url):
+        self.queue_url = queue_url
+        self.batch_buffer = []
+    
+    def send(self, body, attributes=None, delay=0):
+        params = {
+            'QueueUrl': self.queue_url,
+            'MessageBody': json.dumps(body),
+            'DelaySeconds': delay
+        }
+        if attributes: params['MessageAttributes'] = attributes
+        return sqs.send_message(**params)['MessageId']
+    
+    def buffer(self, body, attributes=None):
+        entry = {'Id': str(len(self.batch_buffer)), 'MessageBody': json.dumps(body)}
+        if attributes: entry['MessageAttributes'] = attributes
+        self.batch_buffer.append(entry)
+        if len(self.batch_buffer) >= 10:
+            return self.flush()
+    
+    def flush(self):
+        if not self.batch_buffer: return []
+        resp = sqs.send_message_batch(QueueUrl=self.queue_url, Entries=self.batch_buffer)
+        self.batch_buffer = []
+        return resp['Successful']
+
+
+class SQSConsumer:
+    def __init__(self, queue_url, handler, max_messages=10, wait_time=20):
+        self.queue_url = queue_url
+        self.handler = handler
+        self.max_messages = max_messages
+        self.wait_time = wait_time
+    
+    def poll_once(self):
+        for msg in receive_messages(self.queue_url, self.max_messages, self.wait_time):
+            try:
+                self.handler(json.loads(msg['Body']))
+                sqs.delete_message(QueueUrl=self.queue_url, ReceiptHandle=msg['ReceiptHandle'])
+            except Exception as e:
+                print(f"Error: {e}")
+                # Let visibility timeout expire for retry
+```
+
+---
+
+# Part 2: Interview Q&A (25 Questions)
+
+| # | Question | Key Answer |
+|---|----------|-----------|
+| **1** | What is SQS and when to use it? | Fully managed message queue for decoupling, async processing, load leveling. Don't use for real-time streaming (Kinesis) or sub-ms latency (Redis). |
+| **2** | Standard vs FIFO queues? | Standard = best-effort order, at-least-once, unlimited throughput, $0.40/M. FIFO = strict order, exactly-once, 300 msg/s, $0.50/M, `.fifo` suffix required. |
+| **3** | What is Visibility Timeout? | Period a received message is hidden from other consumers. If not deleted, becomes visible again. Set to ≥6x processing time. Max 12 hours. |
+| **4** | What is a DLQ? | Separate queue for messages that failed after `maxReceiveCount` retries. Prevents infinite loops. Set `maxReceiveCount` to 3–5. |
+| **5** | How does SQS pricing work? | Per-request: $0.40/M (Standard), $0.50/M (FIFO). Every 64 KB chunk = 1 request. Free tier: 1M requests/month (permanent). |
+| **6** | Long Polling vs Short Polling? | Short = returns immediately, high empty receives, higher cost. Long = waits up to 20s, minimal empty receives, lower cost. **Always use long polling.** |
+| **7** | How to handle duplicates? | Design idempotent consumers, use dedup keys in DynamoDB, use FIFO queues (5-min dedup window), or database unique constraints. |
+| **8** | Max message size? | 256 KB (body + attributes). For larger payloads, use SQS Extended Client Library (stores body in S3, sends reference in SQS). |
+| **9** | SQS + Lambda integration? | Lambda polls SQS on your behalf. Enable `ReportBatchItemFailures` for partial batch processing. VisibilityTimeout ≥ 6x Lambda timeout. |
+| **10** | Message never deleted — what happens? | Reappears after visibility timeout, gets reprocessed. After `maxReceiveCount`, moves to DLQ. If no DLQ, stays until retention expires. |
+| **11** | SQS vs SNS? | SQS = pull, point-to-point, 14-day retention. SNS = push, pub/sub, no retention. Common pattern: SNS fan-out to multiple SQS queues. |
+| **12** | Key CloudWatch metrics? | `ApproximateNumberOfMessagesVisible` (backlog), `ApproximateAgeOfOldestMessage` (lag), `NumberOfEmptyReceives` (wasted polling). |
+| **13** | What is `MessageGroupId` in FIFO? | Groups messages that must process in order. Same GroupId = strict FIFO. Different GroupIds = parallel processing. |
+| **14** | Can Standard become FIFO? | **No.** Migration: create new FIFO queue, redirect producers, drain old queue, switch consumers, delete old queue. |
+| **15** | SQS free tier? | 1M requests/month, **permanent** (not 12-month trial). |
+| **16** | Exponential backoff in SQS? | Not native. Options: (1) DelaySeconds per message, (2) ChangeMessageVisibility with calculated timeout, (3) Separate retry queues with increasing delays. |
+| **17** | Throughput limits? | Standard = unlimited. FIFO = 300 msg/s (3,000 batched + high-throughput). Per MessageGroupId: 300 msg/s (3,000 batched). |
+| **18** | SQS vs Kinesis? | SQS = queue, no replay, 14-day retention, per-request billing. Kinesis = stream, replay supported, 1–365 days, per-shard billing. |
+| **19** | How to secure SQS? | SSE-SQS (free, recommended), SSE-KMS (extra cost), IAM policies, queue policies, VPC endpoints, CloudTrail logging. |
+| **20** | Fair Queue (new 2025)? | Standard queue + MessageGroupId. Reorders to prevent noisy neighbors in multi-tenant systems. +$0.10/M surcharge. Best-effort ordering. |
+| **21** | 64 KB chunking rule? | Every 64 KB = 1 billed request. 200 KB message = 4 requests. Batch chunking applies to total payload. Keep under 64 KB. |
+| **22** | Partial batch failures in Lambda? | Enable `ReportBatchItemFailures`. Return failed `messageId`s in `batchItemFailures`. Only failed messages retry. |
+| **23** | Delete after visibility timeout expires? | Fails with `ReceiptHandleIsInvalid`. ReceiptHandle is only valid during visibility timeout. Safety feature. |
+| **24** | Priority queues in SQS? | Not native. Workarounds: (1) Multiple queues (high/medium/low), (2) Message attributes + client-side filtering, (3) Dedicated Lambda per queue. |
+| **25** | `SendMessage` vs `SendMessageBatch`? | Single = 1 msg/request. Batch = up to 10 msgs/1 request. At scale: $0.40/msg vs $0.04/msg. **Always batch.** |
+
+---
