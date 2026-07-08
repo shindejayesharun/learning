@@ -7,9 +7,22 @@ def get_llm(temperature=0.7):
     If GEMINI_API_KEY is found in the environment, it returns ChatGoogleGenerativeAI.
     Otherwise, it attempts to return local ChatOllama (llama3.2).
     """
+    groq_key = os.environ.get("GROQ_API_KEY")
     gemini_key = os.environ.get("GEMINI_API_KEY")
     
-    if gemini_key:
+    if groq_key:
+        print("[INFO] Found GROQ_API_KEY. Using Groq API (Free cloud tier).")
+        try:
+            from langchain_groq import ChatGroq
+            return ChatGroq(
+                model="llama-3.3-70b-versatile", 
+                temperature=temperature,
+                groq_api_key=groq_key
+            )
+        except ImportError:
+            print("[ERROR] langchain-groq is not installed. Please run `pip install langchain-groq`", file=sys.stderr)
+            sys.exit(1)
+    elif gemini_key:
         print("[INFO] Found GEMINI_API_KEY. Using Google Gemini API (Free cloud tier).")
         try:
             from langchain_google_genai import ChatGoogleGenerativeAI
