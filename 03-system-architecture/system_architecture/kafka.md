@@ -415,14 +415,156 @@ Modern Kafka (3.0+) supports **KRaft mode** — Kafka runs without ZooKeeper:
 
 ## 🎯 Common Interview Questions
 
-| Question | Answer |
+Below is a curated list of Kafka interview questions, ranging from core concepts to advanced production troubleshooting.
+
+### 🏃‍♂️ Quick-Fire Questions (Cheat Sheet)
+
+| Question | Short Answer |
 |---|---|
-| *Why is Kafka fast?* | Sequential disk I/O (append-only logs), zero-copy networking, OS page cache, batching & compression |
-| *What happens if a consumer dies?* | Its partitions are reassigned to other consumers in the group. Uncommitted offsets are re-fetched. |
-| *How to handle backpressure?* | Increase partitions, add consumers, tune `max.poll.records`, or implement rate limiting |
-| *What's consumer lag?* | `lag = (latest_offset - committed_offset)`. High lag = consumers can't keep up. |
-| *Can two consumers read the same message?* | Yes, if they're in **different consumer groups**. Within the same group, only one consumer reads a partition. |
+| **Why is Kafka fast?** | Sequential disk I/O, OS page cache, Zero-Copy networking (`sendfile`), batching & compression. |
+| **What is Consumer Lag?** | The gap between the latest offset produced and the committed offset by the consumer. |
+| **How does Kafka handle backpressure?** | It uses a **pull-based model**—consumers fetch data only when ready, avoiding overflow. |
+| **Can multiple consumers read from the same partition?** | Only if they are in **different consumer groups**. Within the same group, only one consumer can bind to a partition. |
+| **What happens during a rebalance?** | Consumer group coordinator reassigns partitions when consumers join/leave or timeout. |
 
 ---
 
-Want me to dive deeper into any specific area — like **Kafka Streams windowing**, **Connectors**, **monitoring with Prometheus/Grafana**, or **troubleshooting common issues**?
+### 🧠 Deep-Dive Interview Questions (Categorized)
+
+<details>
+<summary><b>1. Architecture: What is the role of ZooKeeper in Kafka, and how does KRaft replace it?</b></summary>
+
+Historically, ZooKeeper was used to manage cluster state, broker registration, topic configurations, and partition leader election. 
+
+**KRaft (Kafka Raft Metadata Mode)** replaces ZooKeeper by running consensus internally:
+* **Metadata log:** A specialized Raft-based metadata topic (`__cluster_metadata`) is used to store cluster metadata.
+* **Controllers:** A subset of brokers act as controller nodes, keeping metadata in memory and replicating it.
+* **Benefits:**
+  * **Scale:** Supports millions of partitions (ZooKeeper limits clusters to ~100k partitions).
+  * **Speed:** Near-instant partition leader election and faster broker restarts.
+  * **Simplicity:** Simpler deployment and operation (no need to manage a separate ZooKeeper ensemble).
+</details>
+
+<details>
+<summary><b>2. Internals: Explain Zero-Copy networking and why it makes Kafka performant.</b></summary>
+
+In traditional file transfer over a network:
+1. OS reads data from disk to kernel page cache.
+2. App reads data from page cache to user-space buffer (context switch + copy).
+3. App writes data from user space back to kernel socket buffer (context switch + copy).
+4. OS copies data from socket buffer to network card (NIC) buffer.
+*Total: 4 copies, 4 context switches.*
+
+**Zero-Copy (via OS `sendfile` system call):**
+1. OS reads data from disk to kernel page cache.
+2. OS transfers data directly from page cache to NIC buffer.
+*Total: 2 copies (handled by hardware/OS), 2 context switches. Zero user-space copies.*
+This makes Kafka highly CPU-efficient, memory-friendly, and capable of saturating network cards.
+</details>
+
+<details>
+<summary><b>3. Partitioning: How does Kafka partitioner decide which partition to write to?</b></summary>
+
+When a producer sends a record:
+1. **If key is provided:** Kafka hashes the key (using the Murmur2 algorithm) and maps it to a partition:
+   $$\text{partition} = \text{hash}(\text{key}) \pmod{\text{number of partitions}}$$
+   This guarantees that **all messages with the same key always go to the same partition**, maintaining chronological order for that key.
+2. **If no key is provided:** 
+   * In older versions, a round-robin strategy was used.
+   * In modern versions (3.x+), the **Sticky Partitioner** is used. It batches messages together and sends them to a single partition until it fills or `linger.ms` is reached, then switches to another partition. This reduces network overhead and improves throughput.
+</details>
+
+<details>
+<summary><b>4. Ordering: How do you guarantee strict ordering of messages?</b></summary>
+
+Kafka only guarantees message ordering **within a single partition**, not across a topic. To guarantee strict ordering:
+1. **Use a Message Key:** Ensure all messages that must be ordered (e.g., updates for a specific user ID) use the same key so they land in the same partition.
+2. **Configure Producer Idempotence:** Set `enable.idempotence = true`. This prevents duplicates and ordering issues caused by retries.
+3. **Control In-Flight Requests:** Set `max.in.flight.requests.per.connection <= 5` (if idempotence is enabled) or `= 1` (if disabled). If a batch fails, Kafka will retry it, and limiting in-flight requests ensures a subsequent batch doesn't get written ahead of the retried batch.
+</details>
+
+<details>
+<summary><b>5. Delivery Semantics: How does Kafka support Exactly-Once Semantics (EOS)?</b></summary>
+
+Exactly-Once Semantics is achieved by combining three elements:
+1. **Idempotent Producer:** Every batch of messages gets a unique Producer ID (PID) and Sequence Number. The broker rejects duplicate writes if a producer retries a successful send due to network issues.
+2. **Transactional Writes:** Producers can group multiple messages across different topics/partitions in a single atomic transaction. The transaction coordinator ensures either all messages are committed or none.
+3. **Read Committed Consumers:** Consumers configure `isolation.level = read_committed`. They will skip messages from aborted/open transactions, only reading committed ones.
+</details>
+
+<details>
+<summary><b>6. Reliability: Explain the relationship between acks, ISR, and replication factor.</b></summary>
+
+* **Replication Factor:** Total number of copies of a partition across brokers (recommended: `3`).
+* **ISR (In-Sync Replicas):** Follower brokers that are caught up with the leader's log within `replica.lag.time.max.ms` (default 30s).
+* **acks (Producer Acknowledgment Setting):**
+  * `acks=0`: Producer doesn't wait for acknowledgment. (Fastest, highest risk).
+  * `acks=1`: Producer waits only for the leader to write to disk. (Risk of loss if leader dies before replicating).
+  * `acks=all` (or `-1`): Producer waits for the leader AND all current ISRs to write the data.
+* **`min.insync.replicas`:** Minimum number of replicas that must acknowledge a write when `acks=all`. If the ISR count falls below this limit, the broker rejects writes with `NotEnoughReplicasException`. Recommended production setup: `replication.factor=3`, `min.insync.replicas=2`, `acks=all`.
+</details>
+
+<details>
+<summary><b>7. Consumer Group: What happens when a consumer dies or joins a group?</b></summary>
+
+This triggers a **Rebalance**, reassigning partitions among the active group members.
+1. **Consumer Dies:** If a consumer fails to send heartbeats within `session.timeout.ms` (default 45s) or doesn't call `.poll()` within `max.poll.interval.ms` (default 5 minutes), the Group Coordinator marks it dead.
+2. **Rebalance Protocol:**
+   * **Eager Rebalance (traditional):** All consumers stop processing, revoke their partition assignments, and wait for the coordinator to assign new partitions. Causes a stop-the-world pause.
+   * **Cooperative Sticky Rebalance (modern):** Only partitions that need to migrate from one consumer to another are revoked. Other consumers continue processing unaffected partitions.
+</details>
+
+<details>
+<summary><b>8. Troubleshooting: What is a Commit Failed Exception and how do you fix it?</b></summary>
+
+**Error:** `org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced...`
+
+* **Why it happens:** The consumer thread took longer than `max.poll.interval.ms` to process a batch of messages. The coordinator assumed the consumer died, kicked it out, and rebalanced. When the slow consumer finally tries to commit its offsets, it is rejected.
+* **How to fix:**
+  1. **Optimize processing logic:** Speed up the message processing (e.g., use multithreading or asynchronous processing).
+  2. **Reduce batch size:** Set `max.poll.records` to a lower value so each poll fetches fewer messages.
+  3. **Increase timeout:** Set a higher `max.poll.interval.ms` if processing naturally takes longer.
+</details>
+
+<details>
+<summary><b>9. Strategy: How do you handle "Poison Pill" messages?</b></summary>
+
+A **poison pill** is a corrupted or malformed message that cannot be parsed/processed, causing the consumer to throw an exception, retry indefinitely, and block the partition.
+
+**Solutions:**
+1. **Try-Catch & Log:** Catch parsing/decoding errors, log the bad payload, and commit the offset to move forward.
+2. **Dead Letter Queue (DLQ):** Catch errors, write the corrupt message to a separate topic (e.g., `my-topic-dlq`) with metadata about the error, and commit the original offset. Operational teams can inspect the DLQ later.
+3. **Circuit Breaker:** If consecutive messages fail, temporarily pause the consumer and trigger alerts to prevent flooding the DLQ.
+</details>
+
+<details>
+<summary><b>10. Tuning: How do you configure Kafka for High Throughput vs. Low Latency?</b></summary>
+
+* **For High Throughput (Batching):**
+  * **Producer:** Increase `linger.ms` (e.g., 20-100ms) to allow more batching. Increase `batch.size` (e.g., 64KB-128KB). Set `compression.type=snappy` or `zstd`.
+  * **Consumer:** Increase `fetch.min.bytes` (e.g., 100KB) and `fetch.max.wait.ms` (e.g., 500ms).
+* **For Low Latency (Real-Time):**
+  * **Producer:** Set `linger.ms=0` to send messages immediately. Disable compression if CPU/network allows.
+  * **Consumer:** Set `fetch.min.bytes=1` and `fetch.max.wait.ms=0`.
+</details>
+
+<details>
+<summary><b>11. Management: What is Log Compaction and when should it be used?</b></summary>
+
+Log Compaction is a retention policy where Kafka guarantees to retain at least the **latest value for each key** in a partition log. Older records with the same key are cleaned up.
+
+* **How it works:** It divides the log into a "clean" head (deduplicated) and "dirty" tail (appended messages). A background broker cleaner thread deduplicates the tail.
+* **When to use:** Great for restoring state in stateful systems. For example, rebuilding a database cache or key-value store state by replaying an event stream (e.g., CDC - Change Data Capture logs).
+</details>
+
+<details>
+<summary><b>12. Scale: Can you decrease the number of partitions of a Kafka topic?</b></summary>
+
+**No.** Kafka does not support decreasing partitions once a topic is created.
+* **Why:** Reducing partitions is complex because Kafka logs are append-only. Moving, merging, or discarding messages from a removed partition would violate ordering and transactional guarantees.
+* **Workaround:** Create a new topic with fewer partitions, write a simple producer-consumer app (mirror maker or custom stream) to copy all data from the old topic to the new topic, and redirect applications.
+</details>
+
+---
+
+Want to explore more advanced scenarios like **Kafka Streams windowing**, **Confluent Schema Registry**, or **Prometheus/Grafana JMX monitoring setup**?
