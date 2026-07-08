@@ -1786,3 +1786,998 @@ Total		19,570/month
 5. Monitor — Set up Cloud Monitoring dashboards and alerts
 
 Want me to dive deeper into any specific phase — the Milvus schema optimization, the OCR accuracy tuning, or the RAG re-ranking strategy?
+
+
+Here's a detailed comparison of both approaches for content extraction, with complete code examples showing exactly what each method does under the hood.
+
+---
+
+📊 Side-by-Side Comparison
+
+Feature	Custom Libraries	LangChain Loaders	
+Lines of Code	400+ lines	40 lines	
+Format Detection	Manual (magic bytes + extension)	Automatic (extension-based)	
+PDF Native Text	`pypdf.PdfReader`	`PyPDFLoader`	
+PDF Scanned/OCR	Custom Vision API integration	`UnstructuredPDFLoader(strategy="hi_res")`	
+Image OCR	`google.cloud.vision` client	`UnstructuredImageLoader`	
+Word/Excel	`docx2txt`, `pandas`, `openpyxl`	`UnstructuredWordDocumentLoader`, `UnstructuredExcelLoader`	
+Tables in PDFs	Manual parsing with `pdfplumber`	Automatic with `Unstructured`	
+Headers/Paragraphs	Manual regex splitting	`Unstructured` preserves structure	
+Metadata Extraction	Manual per format	Rich metadata out-of-the-box	
+Error Handling	Custom try/catch per format	Built-in with fallback	
+Chunking	Manual LangChain splitter call	Same splitter, but loader handles pre-processing	
+
+---
+
+🔬 Deep Dive: What Happens During Extraction
+
+Scenario: Processing a Scanned PDF with Tables
+
+```
+Input: scanned_report.pdf (5 pages, contains tables, signatures, stamps)
+```
+
+---
+
+Approach 1: Custom Libraries (Detailed)
+
+```python
+# custom_extraction.py
+"""
+Custom extraction - you control every step but write 10x more code
+"""
+
+import io
+import os
+import base64
+import tempfile
+import subprocess
+from typing import List, Tuple, Dict
+from dataclasses import dataclass
+
+import pypdf
+import pdfplumber
+from PIL import Image
+import pandas as pd
+from google.cloud import vision
+import docx2txt
+
+# You need to initialize ALL these clients
+vision_client = vision.ImageAnnotatorClient()
+
+@dataclass
+class ExtractedContent:
+    text: str
+    tables: List[List[List[str]]]
+    images: List[bytes]
+    metadata: Dict
+    is_scanned: bool
+    ocr_confidence: float
+
+
+class CustomDocumentExtractor:
+    """
+    Complete custom extraction logic.
+    You must handle every format, edge case, and error yourself.
+    """
+    
+    def __init__(self):
+        self.vision_client = vision_client
+    
+    # =================================================================
+    # STEP 1: FORMAT DETECTION (Manual)
+    # =================================================================
+    def detect_format(self, file_path: str) -> str:
+        """Read magic bytes to determine actual format"""
+        with open(file_path, 'rb') as f:
+            header = f.read(8)
+        
+        # Magic bytes detection
+        if header[:4] == b'%PDF':
+            return 'pdf'
+        elif header[:2] == b'\xff\xd8':
+            return 'jpeg'
+        elif header[:4] == b'\x89PNG':
+            return 'png'
+        elif header[:4] == b'PK\x03\x04':
+            # ZIP-based - could be docx, xlsx, pptx
+            # Need to inspect internal structure
+            return self._inspect_zip_content(file_path)
+        elif header[:4] == b'Rar!':
+            return 'rar'
+        elif header[:5] == b'<?xml':
+            return 'xml'
+        elif header[:2] == b'BM':
+            return 'bmp'
+        
+        # Fallback to extension
+        ext = os.path.splitext(file_path)[1].lower()
+        ext_map = {
+            '.txt': 'text', '.csv': 'csv', '.json': 'json',
+            '.md': 'markdown', '.html': 'html', '.log': 'log'
+        }
+        return ext_map.get(ext, 'unknown')
+    
+    def _inspect_zip_content(self, file_path: str) -> str:
+        """Look inside ZIP to determine if docx/xlsx/pptx"""
+        import zipfile
+        try:
+            with zipfile.ZipFile(file_path, 'r') as z:
+                names = z.namelist()
+                if 'word/document.xml' in names:
+                    return 'docx'
+                elif 'xl/workbook.xml' in names:
+                    return 'xlsx'
+                elif 'ppt/presentation.xml' in names:
+                    return 'pptx'
+        except:
+            pass
+        return 'zip'
+    
+    # =================================================================
+    # STEP 2: PDF EXTRACTION (Most Complex)
+    # =================================================================
+    def extract_pdf(self, file_path: str) -> ExtractedContent:
+        """
+        PDF extraction requires MULTIPLE strategies:
+        1. Try native text extraction
+        2. If no text, check if scanned
+        3. If scanned, convert to images and OCR
+        4. Extract tables separately
+        5. Extract images separately
+        """
+        text = ""
+        tables = []
+        images = []
+        is_scanned = False
+        ocr_confidence = 1.0
+        
+        # ---- 2A: Native Text Extraction ----
+        try:
+            with open(file_path, 'rb') as f:
+                reader = pypdf.PdfReader(f)
+                
+                # Extract metadata
+                metadata = {
+                    'title': reader.metadata.get('/Title', ''),
+                    'author': reader.metadata.get('/Author', ''),
+                    'pages': len(reader.pages),
+                    'creation_date': str(reader.metadata.get('/CreationDate', ''))
+                }
+                
+                # Try to extract text from each page
+                native_text = ""
+                for page_num, page in enumerate(reader.pages):
+                    page_text = page.extract_text()
+                    if page_text:
+                        native_text += f"\n\n--- Page {page_num + 1} ---\n{page_text}"
+                
+                # Check if we got meaningful text
+                if len(native_text.strip()) > 100:
+                    text = native_text
+                    is_scanned = False
+                else:
+                    # Probably scanned - need OCR
+                    is_scanned = True
+                    
+        except Exception as e:
+            print(f"Native PDF extraction failed: {e}")
+            is_scanned = True
+        
+        # ---- 2B: Scanned PDF → OCR ----
+        if is_scanned:
+            print("PDF appears scanned, using OCR...")
+            
+            # Convert PDF pages to images
+            # Requires poppler-utils installed
+            from pdf2image import convert_from_path
+            
+            try:
+                page_images = convert_from_path(
+                    file_path,
+                    dpi=300,  # High quality for OCR
+                    fmt='jpeg'
+                )
+                
+                ocr_texts = []
+                confidences = []
+                
+                for page_num, page_image in enumerate(page_images):
+                    # Save temp image
+                    with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as tmp:
+                        page_image.save(tmp, 'JPEG')
+                        tmp_path = tmp.name
+                    
+                    # OCR with Google Vision
+                    with open(tmp_path, 'rb') as img_file:
+                        content = img_file.read()
+                    
+                    image = vision.Image(content=content)
+                    response = self.vision_client.document_text_detection(image=image)
+                    
+                    if response.error.message:
+                        raise Exception(response.error.message)
+                    
+                    page_text = response.full_text_annotation.text
+                    ocr_texts.append(f"\n\n--- Page {page_num + 1} ---\n{page_text}")
+                    
+                    # Extract confidence
+                    if response.text_annotations:
+                        confidences.append(
+                            response.text_annotations[0].confidence 
+                            if hasattr(response.text_annotations[0], 'confidence') 
+                            else 0.9
+                        )
+                    
+                    # Cleanup
+                    os.unlink(tmp_path)
+                
+                text = "\n".join(ocr_texts)
+                ocr_confidence = sum(confidences) / len(confidences) if confidences else 0.85
+                
+            except Exception as e:
+                print(f"OCR failed: {e}")
+                text = "[OCR_FAILED]"
+                ocr_confidence = 0.0
+        
+        # ---- 2C: Table Extraction (Separate from text) ----
+        try:
+            with pdfplumber.open(file_path) as pdf:
+                for page in pdf.pages:
+                    page_tables = page.extract_tables()
+                    for table in page_tables:
+                        # Convert to structured format
+                        clean_table = []
+                        for row in table:
+                            clean_row = [cell.strip() if cell else "" for cell in row]
+                            clean_table.append(clean_row)
+                        tables.append(clean_table)
+        except Exception as e:
+            print(f"Table extraction failed: {e}")
+        
+        # ---- 2D: Image Extraction ----
+        try:
+            with open(file_path, 'rb') as f:
+                reader = pypdf.PdfReader(f)
+                for page in reader.pages:
+                    if '/XObject' in page['/Resources']:
+                        xObject = page['/Resources']['/XObject'].get_object()
+                        for obj in xObject:
+                            if xObject[obj]['/Subtype'] == '/Image':
+                                try:
+                                    image_data = xObject[obj].get_data()
+                                    images.append(image_data)
+                                except:
+                                    pass
+        except Exception as e:
+            print(f"Image extraction failed: {e}")
+        
+        return ExtractedContent(
+            text=text,
+            tables=tables,
+            images=images,
+            metadata=metadata if 'metadata' in dir() else {},
+            is_scanned=is_scanned,
+            ocr_confidence=ocr_confidence
+        )
+    
+    # =================================================================
+    # STEP 3: IMAGE OCR (Custom Vision API)
+    # =================================================================
+    def extract_image(self, file_path: str) -> ExtractedContent:
+        """OCR image using Google Cloud Vision"""
+        with open(file_path, 'rb') as f:
+            content = f.read()
+        
+        image = vision.Image(content=content)
+        
+        # Use document_text_detection for dense text (forms, documents)
+        response = self.vision_client.document_text_detection(image=image)
+        
+        if response.error.message:
+            raise Exception(response.error.message)
+        
+        text = response.full_text_annotation.text
+        
+        # Extract layout information
+        pages = response.full_text_annotation.pages
+        layout_info = []
+        for page in pages:
+            for block in page.blocks:
+                for paragraph in block.paragraphs:
+                    para_text = ""
+                    for word in paragraph.words:
+                        word_text = "".join([symbol.text for symbol in word.symbols])
+                        para_text += word_text + " "
+                    layout_info.append({
+                        'text': para_text.strip(),
+                        'confidence': paragraph.confidence,
+                        'bbox': [(v.x, v.y) for v in paragraph.bounding_box.vertices]
+                    })
+        
+        # Calculate average confidence
+        confidences = [p['confidence'] for p in layout_info]
+        avg_confidence = sum(confidences) / len(confidences) if confidences else 0.9
+        
+        return ExtractedContent(
+            text=text,
+            tables=[],  # Vision API has separate table detection
+            images=[content],
+            metadata={'layout': layout_info},
+            is_scanned=True,
+            ocr_confidence=avg_confidence
+        )
+    
+    # =================================================================
+    # STEP 4: WORD DOCUMENT EXTRACTION
+    # =================================================================
+    def extract_word(self, file_path: str) -> ExtractedContent:
+        """Extract from DOC/DOCX"""
+        ext = os.path.splitext(file_path)[1].lower()
+        
+        if ext == '.docx':
+            # Modern format - use python-docx or docx2txt
+            text = docx2txt.process(file_path)
+            
+            # Extract more metadata with python-docx
+            from docx import Document
+            doc = Document(file_path)
+            
+            metadata = {
+                'paragraphs': len(doc.paragraphs),
+                'tables': len(doc.tables),
+                'headings': [p.text for p in doc.paragraphs if p.style.name.startswith('Heading')]
+            }
+            
+            # Extract tables
+            tables = []
+            for table in doc.tables:
+                table_data = []
+                for row in table.rows:
+                    row_data = [cell.text for cell in row.cells]
+                    table_data.append(row_data)
+                tables.append(table_data)
+            
+            return ExtractedContent(
+                text=text,
+                tables=tables,
+                images=[],  # Would need to extract from docx zip
+                metadata=metadata,
+                is_scanned=False,
+                ocr_confidence=1.0
+            )
+        
+        elif ext == '.doc':
+            # Legacy format - need antiword or LibreOffice
+            try:
+                result = subprocess.run(
+                    ['antiword', file_path],
+                    capture_output=True,
+                    text=True,
+                    timeout=30
+                )
+                text = result.stdout
+            except FileNotFoundError:
+                # Fallback to LibreOffice
+                with tempfile.TemporaryDirectory() as tmpdir:
+                    subprocess.run([
+                        'libreoffice', '--headless', '--convert-to', 'txt',
+                        '--outdir', tmpdir, file_path
+                    ], check=True, timeout=60)
+                    
+                    txt_path = os.path.join(tmpdir, os.path.basename(file_path).replace('.doc', '.txt'))
+                    with open(txt_path, 'r', encoding='utf-8', errors='ignore') as f:
+                        text = f.read()
+            
+            return ExtractedContent(
+                text=text,
+                tables=[],  # Lost in conversion
+                images=[],
+                metadata={'converted': True},
+                is_scanned=False,
+                ocr_confidence=1.0
+            )
+    
+    # =================================================================
+    # STEP 5: EXCEL EXTRACTION
+    # =================================================================
+    def extract_excel(self, file_path: str) -> ExtractedContent:
+        """Extract from Excel/CSV"""
+        ext = os.path.splitext(file_path)[1].lower()
+        
+        if ext == '.csv':
+            df = pd.read_csv(file_path, encoding='utf-8', on_bad_lines='skip')
+            
+            # Convert to text representation
+            lines = [" | ".join(str(c) for c in df.columns)]
+            for _, row in df.iterrows():
+                lines.append(" | ".join(str(v) for v in row.values))
+            text = "\n".join(lines)
+            
+            return ExtractedContent(
+                text=text,
+                tables=[df.values.tolist()],
+                images=[],
+                metadata={'rows': len(df), 'columns': len(df.columns)},
+                is_scanned=False,
+                ocr_confidence=1.0
+            )
+        
+        elif ext in ['.xlsx', '.xls']:
+            # Read all sheets
+            xls = pd.ExcelFile(file_path)
+            all_text = []
+            all_tables = []
+            
+            for sheet_name in xls.sheet_names:
+                df = pd.read_excel(xls, sheet_name=sheet_name)
+                
+                # Text representation
+                sheet_text = f"\n\n=== Sheet: {sheet_name} ===\n"
+                sheet_text += " | ".join(str(c) for c in df.columns) + "\n"
+                for _, row in df.iterrows():
+                    sheet_text += " | ".join(str(v) for v in row.values) + "\n"
+                
+                all_text.append(sheet_text)
+                all_tables.append(df.values.tolist())
+            
+            return ExtractedContent(
+                text="\n".join(all_text),
+                tables=all_tables,
+                images=[],
+                metadata={'sheets': xls.sheet_names},
+                is_scanned=False,
+                ocr_confidence=1.0
+            )
+    
+    # =================================================================
+    # STEP 6: UNIVERSAL FALLBACK
+    # =================================================================
+    def extract_unknown(self, file_path: str) -> ExtractedContent:
+        """Last resort - try to read as text"""
+        try:
+            with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                text = f.read()
+            return ExtractedContent(
+                text=text,
+                tables=[],
+                images=[],
+                metadata={'fallback': 'text_read'},
+                is_scanned=False,
+                ocr_confidence=1.0
+            )
+        except Exception as e:
+            return ExtractedContent(
+                text=f"[EXTRACTION_FAILED: {e}]",
+                tables=[],
+                images=[],
+                metadata={'error': str(e)},
+                is_scanned=False,
+                ocr_confidence=0.0
+            )
+    
+    # =================================================================
+    # MAIN ENTRY POINT - Routes to correct method
+    # =================================================================
+    def extract(self, file_path: str) -> ExtractedContent:
+        """Route to correct extractor based on detected format"""
+        fmt = self.detect_format(file_path)
+        print(f"Detected format: {fmt}")
+        
+        extractors = {
+            'pdf': self.extract_pdf,
+            'jpeg': self.extract_image,
+            'png': self.extract_image,
+            'bmp': self.extract_image,
+            'docx': self.extract_word,
+            'doc': self.extract_word,
+            'xlsx': self.extract_excel,
+            'xls': self.extract_excel,
+            'csv': self.extract_excel,
+            'text': self.extract_unknown,
+        }
+        
+        extractor = extractors.get(fmt, self.extract_unknown)
+        return extractor(file_path)
+```
+
+---
+
+Approach 2: LangChain Loaders (Detailed)
+
+```python
+# langchain_extraction.py
+"""
+LangChain extraction - same results, 90% less code
+"""
+
+import os
+from typing import List
+from langchain_core.documents import Document
+
+# Import ONLY the loaders you need
+from langchain_community.document_loaders import (
+    # PDF loaders
+    PyPDFLoader,                    # Fast native text
+    UnstructuredPDFLoader,          # Universal (native + OCR + tables)
+    PDFPlumberLoader,               # Best for tables
+    
+    # Image loaders
+    UnstructuredImageLoader,        # OCR with layout
+    
+    # Office loaders
+    UnstructuredWordDocumentLoader, # DOC/DOCX
+    UnstructuredExcelLoader,        # XLS/XLSX
+    CSVLoader,                      # CSV
+    
+    # Text loaders
+    TextLoader,                     # TXT
+    UnstructuredMarkdownLoader,     # MD
+    JSONLoader,                     # JSON
+    BSHTMLLoader,                   # HTML
+    
+    # Universal fallback
+    UnstructuredFileLoader,         # Handles ANY file
+)
+
+
+class LangChainDocumentExtractor:
+    """
+    Complete extraction using ONLY LangChain loaders.
+    Each loader handles format detection, parsing, OCR, tables automatically.
+    """
+    
+    def __init__(self):
+        # No need to initialize any API clients!
+        # LangChain handles Vision API, LibreOffice, etc. internally
+        pass
+    
+    # =================================================================
+    # SINGLE METHOD: Get loader based on extension
+    # =================================================================
+    def get_loader(self, file_path: str):
+        """
+        Returns appropriate loader. 
+        LangChain handles all complexity internally.
+        """
+        ext = os.path.splitext(file_path)[1].lower()
+        
+        # PDF - Unstructured handles BOTH native and scanned
+        if ext == '.pdf':
+            return UnstructuredPDFLoader(
+                file_path,
+                mode="elements",        # Preserves structure (headers, paragraphs, tables)
+                strategy="hi_res",      # Uses OCR for scanned pages automatically
+                extract_images_in_pdf=True,  # Extracts embedded images
+                # Internally uses: pdf2image + pytesseract / pdfplumber
+            )
+            # Alternative fast path:
+            # return PyPDFLoader(file_path)  # Only native text, no OCR
+        
+        # Images - OCR with layout detection
+        elif ext in {'.jpg', '.jpeg', '.png', '.tiff', '.tif', '.bmp', '.gif'}:
+            return UnstructuredImageLoader(
+                file_path,
+                strategy="hi_res",      # Uses OCR (Tesseract or EasyOCR)
+                # Internally uses: PIL + pytesseract / easyocr
+            )
+        
+        # Word - handles both .docx and .doc (via antiword/libreoffice)
+        elif ext in {'.docx', '.doc'}:
+            return UnstructuredWordDocumentLoader(
+                file_path,
+                mode="elements",        # Preserves headings, paragraphs, lists
+                # Internally uses: python-docx / antiword / libreoffice
+            )
+        
+        # Excel - preserves sheet structure
+        elif ext in {'.xlsx', '.xls'}:
+            return UnstructuredExcelLoader(
+                file_path,
+                mode="elements",        # Preserves cell structure
+                # Internally uses: pandas / openpyxl / xlrd
+            )
+        
+        # CSV
+        elif ext == '.csv':
+            return CSVLoader(
+                file_path,
+                encoding="utf-8",
+                csv_args={"delimiter": ",", "quotechar": '"'},
+                # Internally uses: csv module
+            )
+        
+        # Plain text
+        elif ext == '.txt':
+            return TextLoader(file_path, encoding="utf-8")
+        
+        # Markdown
+        elif ext == '.md':
+            return UnstructuredMarkdownLoader(
+                file_path,
+                mode="elements",
+                # Internally uses: markdown parser
+            )
+        
+        # HTML
+        elif ext in {'.html', '.htm'}:
+            return BSHTMLLoader(
+                file_path,
+                open_encoding="utf-8",
+                # Internally uses: BeautifulSoup
+            )
+        
+        # JSON
+        elif ext == '.json':
+            return JSONLoader(
+                file_path,
+                jq_schema=".",  # Adjust to your structure
+                # Internally uses: jq
+            )
+        
+        # PowerPoint
+        elif ext in {'.pptx', '.ppt'}:
+            from langchain_community.document_loaders import UnstructuredPowerPointLoader
+            return UnstructuredPowerPointLoader(
+                file_path,
+                mode="elements",
+                # Internally uses: python-pptx
+            )
+        
+        # XML
+        elif ext == '.xml':
+            from langchain_community.document_loaders import UnstructuredXMLLoader
+            return UnstructuredXMLLoader(file_path)
+        
+        # EPUB
+        elif ext == '.epub':
+            from langchain_community.document_loaders import UnstructuredEPubLoader
+            return UnstructuredEPubLoader(file_path)
+        
+        # UNIVERSAL FALLBACK - handles literally ANY file
+        else:
+            print(f"Unknown extension {ext}, using universal fallback")
+            return UnstructuredFileLoader(
+                file_path,
+                mode="elements",
+                strategy="hi_res",      # Will try OCR if needed
+                # Internally detects format and uses appropriate parser
+            )
+    
+    # =================================================================
+    # SINGLE METHOD: Extract everything
+    # =================================================================
+    def extract(self, file_path: str) -> List[Document]:
+        """
+        ONE method handles ALL formats.
+        Returns list of Document objects with rich metadata.
+        """
+        loader = self.get_loader(file_path)
+        
+        # This single call does EVERYTHING:
+        # - Format detection
+        # - Native text extraction OR OCR
+        # - Table extraction
+        # - Image extraction
+        # - Structure preservation (headers, paragraphs)
+        # - Metadata extraction
+        documents = loader.load()
+        
+        # Each Document contains:
+        # - page_content: The extracted text
+        # - metadata: Rich metadata including:
+        #   - source: file path
+        #   - page_number: page number (for PDFs)
+        #   - category: Title, NarrativeText, ListItem, Table, etc.
+        #   - element_id: Unique element identifier
+        #   - parent_id: Parent element (for hierarchy)
+        #   - text_as_html: HTML representation (for tables)
+        
+        return documents
+
+
+# =================================================================
+# EVEN SIMPLER: Using DirectoryLoader for batch processing
+# =================================================================
+from langchain_community.document_loaders import DirectoryLoader
+
+def batch_extract_directory(directory_path: str) -> List[Document]:
+    """
+    Process entire directory with ONE loader.
+    Automatically detects format of each file.
+    """
+    loader = DirectoryLoader(
+        directory_path,
+        glob="**/*",                    # All files
+        loader_cls=UnstructuredFileLoader,  # Universal loader
+        loader_kwargs={
+            "mode": "elements",
+            "strategy": "hi_res"
+        },
+        show_progress=True,
+        use_multithreading=True,        # Parallel processing
+        max_concurrency=8               # 8 parallel workers
+    )
+    
+    # Single load() processes ALL files in directory
+    return loader.load()
+```
+
+---
+
+🔍 What Actually Happens Inside LangChain Loaders
+
+`UnstructuredPDFLoader(strategy="hi_res")` - Step by Step
+
+```python
+# What LangChain does internally when you call loader.load():
+
+# 1. Detect if PDF is scanned or native
+pdf_info = pdf2image.pdfinfo_from_path(file_path)
+# Checks for text layer
+
+# 2. If native text exists:
+if has_text_layer:
+    text = pdfplumber.open(file_path).extract_text()
+    # OR pypdf.PdfReader(file_path).extract_text()
+
+# 3. If NO text (scanned):
+else:
+    # Convert PDF to images
+    images = pdf2image.convert_from_path(
+        file_path,
+        dpi=300,
+        fmt='png'
+    )
+    
+    # OCR each image
+    for image in images:
+        # Option A: Tesseract (local)
+        text += pytesseract.image_to_string(image, lang='eng')
+        
+        # Option B: EasyOCR (GPU accelerated)
+        # text += easyocr.Reader(['en']).readtext(image)
+        
+        # Option C: Google Vision API (if configured)
+        # text += vision_client.document_text_detection(image=image).text
+
+# 4. Extract tables (separate from text)
+with pdfplumber.open(file_path) as pdf:
+    for page in pdf.pages:
+        tables = page.extract_tables()
+        # Convert to structured HTML
+        for table in tables:
+            html_table = "<table>...</table>"
+            documents.append(Document(
+                page_content=html_table,
+                metadata={"category": "Table"}
+            ))
+
+# 5. Extract structure
+elements = partition_pdf(
+    file_path,
+    strategy="hi_res",
+    include_page_breaks=True
+)
+# Returns: Title, NarrativeText, ListItem, Table, FigureCaption, etc.
+
+# 6. Build Document objects
+for element in elements:
+    documents.append(Document(
+        page_content=str(element),
+        metadata={
+            "source": file_path,
+            "category": element.category,  # "Title", "NarrativeText", etc.
+            "element_id": element.id,
+            "page_number": element.metadata.page_number,
+            "text_as_html": element.metadata.text_as_html if hasattr(element, 'text_as_html') else None
+        }
+    ))
+
+# 7. Return list of Document objects
+return documents
+```
+
+---
+
+📊 Output Comparison
+
+Custom Extraction Output
+
+```python
+# Custom approach returns your custom class
+result = CustomDocumentExtractor().extract("report.pdf")
+
+print(result)
+# ExtractedContent(
+#     text="--- Page 1 ---\nIntroduction\nThis is the report...\n\n--- Page 2 ---\nTable 1: Data\n...",
+#     tables=[[["Header1", "Header2"], ["Value1", "Value2"]]],
+#     images=[b'\x89PNG...', b'\x89PNG...'],
+#     metadata={'title': 'Annual Report', 'pages': 5},
+#     is_scanned=True,
+#     ocr_confidence=0.94
+# )
+
+# YOU must manually convert to LangChain Document
+from langchain_core.documents import Document
+doc = Document(
+    page_content=result.text,
+    metadata={
+        "tables": result.tables,
+        "is_scanned": result.is_scanned,
+        # ... manually map all fields
+    }
+)
+```
+
+LangChain Extraction Output
+
+```python
+# LangChain returns ready-to-use Documents
+documents = LangChainDocumentExtractor().extract("report.pdf")
+
+for doc in documents:
+    print(doc)
+    
+# Document(
+#     page_content='Introduction',
+#     metadata={
+#         'source': 'report.pdf',
+#         'category': 'Title',           # ← Structure preserved!
+#         'element_id': 'abc123',
+#         'page_number': 1,
+#         'text_as_html': None,
+#         'file_directory': '/path',
+#         'filename': 'report.pdf',
+#         'filetype': 'application/pdf',
+#         'languages': ['eng'],
+#         'last_modified': '2026-07-09T10:00:00'
+#     }
+# )
+# Document(
+#     page_content='This is the report content...',
+#     metadata={
+#         'source': 'report.pdf',
+#         'category': 'NarrativeText',  # ← Content type identified!
+#         'element_id': 'def456',
+#         'page_number': 1,
+#         'parent_id': 'abc123'          # ← Hierarchy preserved!
+#     }
+# )
+# Document(
+#     page_content='<table><tr><th>Header1</th><th>Header2</th></tr>...</table>',
+#     metadata={
+#         'source': 'report.pdf',
+#         'category': 'Table',           # ← Table detected!
+#         'element_id': 'ghi789',
+#         'page_number': 2,
+#         'text_as_html': '<table>...</table>'  # ← HTML table!
+#     }
+# )
+```
+
+---
+
+🎯 Complete Decision Matrix
+
+Your Need	Use Custom	Use LangChain	
+Speed of development	❌ Slow (write everything)	✅ Fast (single `load()` call)	
+Maintenance burden	❌ High (you fix bugs)	✅ Low (community fixes)	
+Format coverage	❌ Limited (what you implement)	✅ 200+ formats	
+OCR accuracy	✅ Same (both use Tesseract/Vision)	✅ Same	
+Table extraction	❌ Manual (pdfplumber)	✅ Automatic (Unstructured)	
+Structure preservation	❌ Manual regex	✅ Automatic (Title, Heading, etc.)	
+Error handling	❌ Custom per format	✅ Built-in fallback	
+Performance tuning	✅ Full control	⚠️ Limited to loader params	
+Custom preprocessing	✅ Easy	⚠️ Need custom loader	
+Debugging	✅ Easy (your code)	⚠️ Black box (loader internals)	
+Cost optimization	✅ Full control	⚠️ Loader may do extra work	
+
+---
+
+🏆 My Final Recommendation for Your Use Case
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    RECOMMENDED HYBRID APPROACH                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  PRIMARY: LangChain Loaders (90% of files)                          │
+  │                                                                     │
+  │  • UnstructuredPDFLoader(strategy="hi_res") for ALL PDFs          │
+  │  • UnstructuredImageLoader for ALL images                           │
+  │  • UnstructuredWordDocumentLoader for ALL docs                    │
+  │  • UnstructuredExcelLoader for ALL spreadsheets                     │
+  │  • UnstructuredFileLoader as universal fallback                     │
+  │                                                                     │
+  │  Why: Reliable, handles edge cases, automatic OCR, rich metadata   │
+  └─────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+                    ┌─────────────────┐
+                    │  Quality Check   │
+                    │  (post-extraction)│
+                    │                  │
+                    │  • Is text > 100 chars? │
+                    │  • Is OCR confidence > 0.8? │
+                    │  • Are tables detected?   │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+              ▼              ▼              ▼
+           PASS          LOW QUALITY      FAIL
+              │              │              │
+              ▼              ▼              ▼
+         Continue     Custom Enhancement   Manual Review
+         to chunking  (e.g., re-OCR with   Queue
+                     different params)     (Pub/Sub DLQ)
+```
+
+Implementation:
+
+```python
+# production_hybrid.py
+
+from langchain_community.document_loaders import (
+    UnstructuredPDFLoader,
+    UnstructuredImageLoader,
+    UnstructuredFileLoader,
+)
+from langchain_core.documents import Document
+from typing import List, Optional
+
+class HybridExtractor:
+    """
+    Primary: LangChain loaders
+    Fallback: Custom logic only when LangChain fails
+    """
+    
+    def extract(self, file_path: str) -> List[Document]:
+        """Extract with LangChain first"""
+        try:
+            # Try LangChain universal loader
+            loader = UnstructuredFileLoader(
+                file_path,
+                mode="elements",
+                strategy="hi_res"
+            )
+            documents = loader.load()
+            
+            # Quality check
+            if self._quality_check(documents):
+                return documents
+            
+            # Low quality - try format-specific loader
+            return self._fallback_extract(file_path)
+            
+        except Exception as e:
+            print(f"LangChain failed: {e}")
+            return self._fallback_extract(file_path)
+    
+    def _quality_check(self, documents: List[Document]) -> bool:
+        """Check if extraction quality is acceptable"""
+        if not documents:
+            return False
+        
+        total_text = sum(len(d.page_content) for d in documents)
+        if total_text < 100:
+            return False  # Too little text
+        
+        # Check OCR confidence if available
+        for doc in documents:
+            if doc.metadata.get('category') == 'UncategorizedText':
+                # Might be OCR failure
+                pass
+        
+        return True
+    
+    def _fallback_extract(self, file_path: str) -> List[Document]:
+        """Custom fallback for edge cases"""
+        # Your custom logic here (from previous approach)
+        # Only for files that LangChain can't handle
+        pass
+```
+
+Bottom line: For 1.5-2 lakh files/day from 450 websites, LangChain loaders are the pragmatic choice. You get reliability, broad format support, and automatic OCR without writing 400+ lines of custom code. Keep custom logic as a thin fallback layer (<50 lines) for the 1-2% edge cases.
