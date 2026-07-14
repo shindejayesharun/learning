@@ -1,0 +1,165 @@
+Here are the detailed interview questions for Category 4: Django & Django REST Framework:
+
+---
+
+1. Django ORM Deep-Dive
+
+1. How does Django's ORM translate Python code to SQL? Explain the QuerySet API and lazy evaluation.
+2. What's the difference between `filter()` and `exclude()`? How do they handle `Q` objects for complex queries?
+3. Explain `select_related()` vs `prefetch_related()` — when do you use each, and what SQL do they generate?
+4. How do you identify and fix N+1 query problems? What tools do you use beyond Django Debug Toolbar?
+5. What are `annotate()` and `aggregate()`? Give examples of complex aggregations you've written.
+6. How does Django handle database transactions? `atomic()`, `savepoint()`, `on_commit()`?
+7. What's the difference between `get()`, `first()`, `last()`, and `latest()`? What exceptions can each raise?
+8. Explain `F()` expressions and `Q()` objects — when are they indispensable?
+9. How do you implement raw SQL in Django? `raw()`, `cursor()`, `extra()` — when is each appropriate?
+10. What's `Subquery` and `OuterRef`? How do you write correlated subqueries in Django ORM?
+11. How do you implement database-level constraints in Django? `CheckConstraint`, `UniqueConstraint`, `ExclusionConstraint`?
+12. What's `defer()` and `only()`? When do they improve performance, and when do they hurt it?
+13. How does Django ORM handle connection pooling? What settings control database connections?
+14. Explain `bulk_create()` and `bulk_update()` — limitations, batch sizes, when not to use them.
+15. How do you implement soft deletes in Django? `QuerySet` override vs `Manager` vs third-party packages?
+
+---
+
+2. Django Signals
+
+16. What are Django signals? How does the `Signal` dispatcher work internally?
+17. Explain the built-in signals: `pre_save`, `post_save`, `pre_delete`, `post_delete`, `m2m_changed`.
+18. When should you use signals vs overriding model methods vs custom managers?
+19. Why are signals often considered an anti-pattern? What are the alternatives?
+20. How do you disconnect a signal for testing? Why is this important?
+21. What's the difference between `sender` and `sender_model` in signal handlers?
+22. How do you implement async signals in Django 4.2+? What are the limitations?
+23. Can signals cause circular imports? How do you prevent this?
+24. How do you debug signal execution order when multiple handlers are connected?
+25. What's `dispatch_uid` and why should you always use it?
+
+---
+
+3. Django REST Framework (DRF)
+
+26. What's the difference between `APIView`, `GenericAPIView`, `ViewSet`, and `ModelViewSet`?
+27. Explain DRF serializers: `Serializer` vs `ModelSerializer` — when would you choose the more verbose option?
+28. How do you handle nested serializers in DRF? What's the N+1 problem here?
+29. What's `SerializerMethodField`? When is it appropriate vs when does it become a performance bottleneck?
+30. Explain DRF's permission system: `BasePermission`, `IsAuthenticated`, custom permissions.
+31. How do you implement object-level permissions in DRF? `has_object_permission()`?
+32. What's `DEFAULT_AUTHENTICATION_CLASSES` vs `DEFAULT_PERMISSION_CLASSES`? How do they interact?
+33. How do you implement pagination in DRF? Cursor pagination vs offset pagination — when to use each?
+34. Explain DRF throttling: `AnonRateThrottle`, `UserRateThrottle`, custom scope-based throttling.
+35. What's `django-filter` integration with DRF? How do you implement complex filtering?
+36. How do you handle file uploads in DRF? `MultipartParser`, `FileUploadParser`, S3 direct upload?
+37. What's `action` decorator in `ViewSet`? How do you add custom endpoints?
+38. How do you implement API versioning in DRF? URL path, query parameter, or Accept header?
+39. Explain DRF's `BrowsableAPIRenderer` — when is it useful, when should you disable it?
+40. How do you optimize DRF response serialization for large datasets?
+
+---
+
+4. Django Migrations
+
+41. How do Django migrations work? What's the difference between `makemigrations` and `migrate`?
+42. Explain the migration file structure: `dependencies`, `operations`, `atomic`.
+43. What happens when two developers create conflicting migrations on the same app?
+44. How do you squash migrations? When is it safe to delete old migration files?
+45. What's a data migration vs schema migration? How do you write a data migration?
+46. How do you handle migrations for large tables without locking? `CONCURRENTLY` index creation?
+47. What's `RunSQL` and `RunPython`? When do you need them?
+48. How do you make migrations reversible? `reverse_code` in `RunPython`?
+49. What's `SeparateDatabaseAndState`? When is it necessary for zero-downtime deployments?
+50. How do you handle migrations across multiple databases in Django?
+
+---
+
+5. Django Async Support
+
+51. What async features does Django 4.x+ support? Views, middleware, ORM?
+52. How do you write an async view in Django? `async def` with `HttpResponse`?
+53. What's `sync_to_async` and `async_to_sync`? When do you need them?
+54. Can Django ORM be used in async views? What's the current state and limitations?
+55. How does Django Channels differ from native async support? When do you still need Channels?
+56. What's `ASGI` vs `WSGI` in Django context? How do you configure both?
+57. How do you handle async middleware in Django? What can and can't be async?
+58. What's the performance benefit of async views in Django? When is it negligible?
+59. How do you implement WebSockets in Django? Native async vs Django Channels?
+60. Can Celery tasks be called from async views? What's the best practice?
+
+---
+
+6. Django Security
+
+61. What are Django's built-in security features? CSRF, XSS, SQL injection protection?
+62. How does Django's CSRF protection work? Can you disable it for API endpoints?
+63. What's the difference between `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE`?
+64. How do you implement Content Security Policy (CSP) in Django?
+65. What's Django's password hashing? How do you upgrade old hashes?
+66. How do you implement rate limiting in Django without DRF? Middleware vs decorator?
+67. What's `SECURE_SSL_REDIRECT` and `SECURE_HSTS_SECONDS`? When do you use them?
+68. How do you handle secrets in Django settings? `django-environ`, AWS Secrets Manager?
+69. What's `ALLOWED_HOSTS` and why is it critical for security?
+70. How do you audit Django security? `python manage.py check --deploy`?
+
+---
+
+7. Django Performance Optimization
+
+71. How do you profile Django application performance? Django Silk, Django Debug Toolbar, py-spy?
+72. What's database query optimization beyond `select_related`/`prefetch_related`?
+73. How do you implement caching in Django? Per-view, template fragment, low-level cache API?
+74. What's the difference between `cache_page` decorator and `CacheMiddleware`?
+75. How do you use Redis as Django's cache backend? Connection pooling considerations?
+76. What's `django-cachalot`? When does automatic query caching help or hurt?
+77. How do you optimize Django template rendering? Template inheritance overhead?
+78. What's `CONN_MAX_AGE`? How does persistent database connections affect performance?
+79. How do you handle static files in production? Whitenoise vs CDN vs Nginx?
+80. What's `django-compressor` or `django-pipeline`? Do you use them for asset optimization?
+
+---
+
+8. Django Testing
+
+81. How do you structure tests in Django? `TestCase`, `TransactionTestCase`, `LiveServerTestCase`?
+82. What's the difference between `setUp()`, `setUpTestData()`, and `setUpClass()`?
+83. How do you test Django views? Client vs RequestFactory — when to use each?
+84. What's `APITestCase` in DRF? How does it differ from Django's `TestCase`?
+85. How do you mock external API calls in Django tests? `responses`, `httmock`, `unittest.mock`?
+86. How do you test Celery tasks in Django? Eager mode vs running a test broker?
+87. What's `override_settings` and `modify_settings`? When do you use each?
+88. How do you test database migrations? Forward, backward, data integrity?
+89. What's `pytest-django`? Why would you use pytest over Django's test runner?
+90. How do you measure test coverage in Django? `coverage.py` integration with `pytest`?
+
+---
+
+9. Django Architecture & Patterns
+
+91. How do you structure a large Django project? Monolithic app vs multiple apps?
+92. What's the Repository pattern in Django? Custom managers vs service layer?
+93. How do you implement CQRS (Command Query Responsibility Segregation) in Django?
+94. What's the Unit of Work pattern? How does Django's `atomic()` relate to it?
+95. How do you implement event-driven architecture in Django? Signals vs message queue?
+96. What's clean architecture / hexagonal architecture in Django? Domain models vs ORM models?
+97. How do you handle multi-tenancy in Django? Shared schema vs isolated schema?
+98. What's Django's `AppConfig`? How do you use it for app initialization?
+99. How do you implement custom Django management commands? `BaseCommand` vs `Command`?
+100. What's your approach to Django project documentation? ADRs, API docs, architecture diagrams?
+
+---
+
+10. Django Deployment & DevOps
+
+101. How do you deploy Django in production? Gunicorn vs Uvicorn vs Daphne?
+102. What's `collectstatic` and why is it necessary? How do you automate it in CI/CD?
+103. How do you handle database migrations in production? Zero-downtime deployment strategy?
+104. What's `django-health-check`? How do you implement health endpoints?
+105. How do you configure Django logging for production? Structured logging with JSON?
+106. What's `SENTRY_DSN` integration? How do you track Django errors in production?
+107. How do you scale Django horizontally? Shared nothing architecture, database read replicas?
+108. What's `django-storages`? How do you configure S3/Cloud Storage for media files?
+109. How do you implement blue-green deployments for Django?
+110. What's your Django monitoring stack? Prometheus, Grafana, New Relic, Datadog?
+
+---
+
+Want me to continue with Category 5: Databases & Data Layer next?

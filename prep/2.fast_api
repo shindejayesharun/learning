@@ -1,0 +1,155 @@
+Here are the detailed interview questions for Category 2: FastAPI & Web Frameworks:
+
+---
+
+1. FastAPI Dependency Injection
+
+1. How does FastAPI's dependency injection system work under the hood? Explain `Depends()` and the dependency resolution graph.
+2. What's the difference between `Depends()`, `Security()`, and `Header()` in FastAPI? When would you use each?
+3. How do you implement nested dependencies in FastAPI? Can dependencies depend on other dependencies?
+4. How do you override dependencies for testing? Explain `app.dependency_overrides`.
+5. Can dependencies be async? What happens if you mix sync and async dependencies?
+6. How do you implement class-based dependencies in FastAPI? What are the benefits over function-based ones?
+7. Explain dependency caching with `use_cache=True` — when is it useful, and when can it cause bugs?
+8. How would you implement a dependency that requires cleanup (like a database connection pool)?
+9. Can you inject dependencies at the router level vs endpoint level? What's the scope difference?
+10. How do you handle dependencies that need to run both before and after the request (like transaction management)?
+
+---
+
+2. ASGI vs WSGI & Server Architecture
+
+11. What's the fundamental difference between ASGI and WSGI? Why can't WSGI handle WebSockets?
+12. Explain the ASGI application interface — what does `__call__(self, scope, receive, send)` receive?
+13. Why does FastAPI use Uvicorn by default? What's the role of Gunicorn with Uvicorn workers?
+14. When would you use Uvicorn directly vs Gunicorn + Uvicorn workers? What are the trade-offs?
+15. How does Uvicorn handle the event loop per worker? What happens with `loop="auto"`?
+16. What's the difference between `uvicorn.run()` and running Uvicorn from the command line?
+17. How do you configure Gunicorn with Uvicorn workers for production? What settings matter most?
+18. Explain HTTP/2 support in Uvicorn — is it available? What are the limitations?
+19. How does ASGI handle backpressure? What happens if a client sends data faster than the server can process?
+20. Can you write a pure ASGI application without FastAPI? What would that look like?
+
+---
+
+3. Pydantic v2
+
+21. What's new in Pydantic v2 compared to v1? What are the breaking changes?
+22. Explain `BaseModel` vs `dataclasses` with `pydantic.dataclasses` — when would you choose one over the other?
+23. How does Pydantic v2's Rust core improve performance? What operations are faster?
+24. What's `model_config = ConfigDict(...)`? What are the most important configuration options?
+25. How do you write custom validators in Pydantic v2? What's the difference between `@field_validator` and `@model_validator`?
+26. Explain `ValidationError` — how do you handle and format validation errors for API responses?
+27. How does Pydantic handle type coercion? Can you disable it? When would you want to?
+28. What's `computed_field` in Pydantic v2? How is it different from a regular property?
+29. How do you implement partial updates (PATCH) with Pydantic models? What's the `exclude_unset` pattern?
+30. Explain `TypeAdapter` in Pydantic v2 — when is it useful compared to `BaseModel`?
+
+---
+
+4. Middleware in FastAPI
+
+31. How does middleware work in FastAPI/Starlette? Explain the request/response lifecycle.
+32. What's the difference between `Middleware` class and `@app.middleware("http")` decorator?
+33. How do you implement authentication middleware that runs before every request?
+34. Can you modify the request body in middleware? What are the challenges?
+35. How do you handle exceptions in middleware? What happens if middleware raises an exception?
+36. Explain the order of middleware execution — how does Starlette stack them?
+37. How would you implement request ID logging across all middleware layers?
+38. Can you have conditional middleware that only applies to certain routes?
+39. How do you implement CORS middleware? What headers does it add and why?
+40. What's the performance impact of middleware? How many is too many?
+
+---
+
+5. Background Tasks vs Celery
+
+41. When should you use FastAPI's `BackgroundTasks` vs Celery? What's the decision criteria?
+42. How does `BackgroundTasks` work internally? Does it run in the same process?
+43. What happens if the server crashes while a background task is running?
+44. How do you pass database sessions or other dependencies to background tasks?
+45. Can background tasks be async? What are the limitations?
+46. How would you implement a background task that needs to retry on failure?
+47. What's the maximum recommended execution time for a `BackgroundTasks` task?
+48. How do you monitor and log background tasks in production?
+49. Can you cancel a running background task? How?
+50. How do you handle background tasks that need to run on a schedule (like cron jobs)?
+
+---
+
+6. GraphQL (Strawberry / Ariadne)
+
+51. What's the difference between schema-first (Ariadne) and code-first (Strawberry) GraphQL?
+52. How do you handle the N+1 problem in GraphQL? Explain DataLoader pattern.
+53. What's GraphQL introspection? When would you disable it in production?
+54. How do you implement authentication and authorization in GraphQL?
+55. Explain GraphQL subscriptions — how do they work with WebSockets in Python?
+56. What's the difference between queries, mutations, and subscriptions in GraphQL?
+57. How do you handle file uploads in GraphQL?
+58. What's GraphQL federation? Have you worked with multiple GraphQL services?
+59. How do you implement pagination in GraphQL? Cursor-based vs offset-based?
+60. What are the performance challenges of GraphQL compared to REST? How do you mitigate them?
+
+---
+
+7. WebSockets in FastAPI
+
+61. How does FastAPI handle WebSocket connections? Explain `WebSocket` class methods.
+62. What's the difference between HTTP long-polling, Server-Sent Events (SSE), and WebSockets?
+63. How do you manage WebSocket connection state across multiple server instances?
+64. How would you implement a broadcast system for WebSockets (like a chat room)?
+65. Can you authenticate WebSocket connections? How do you pass JWT tokens?
+66. How do you handle WebSocket disconnections and reconnections gracefully?
+67. What's the maximum number of concurrent WebSocket connections a single Uvicorn worker can handle?
+68. How do you integrate WebSockets with Redis pub/sub for multi-instance scaling?
+69. Explain backpressure in WebSockets — what happens if the client can't keep up?
+70. How do you test WebSocket endpoints in FastAPI? What tools do you use?
+
+---
+
+8. gRPC (grpcio)
+
+71. What's the difference between REST, GraphQL, and gRPC? When would you choose gRPC?
+72. Explain Protocol Buffers (protobuf) — how does schema evolution work?
+73. How do you define a gRPC service in Python? Walk me through the `.proto` file and generated code.
+74. What are the four types of gRPC communication patterns?
+75. How does gRPC handle streaming? What's the difference between client streaming, server streaming, and bidirectional?
+76. How do you implement error handling in gRPC? What are gRPC status codes?
+77. What's gRPC interceptors? How do you implement logging, authentication, or retry logic?
+78. How does gRPC handle deadlines and timeouts?
+79. What's the difference between `grpcio` and `grpcio-tools`?
+80. How do you integrate gRPC with FastAPI? Can they coexist in the same application?
+
+---
+
+9. Starlette Fundamentals
+
+81. What's the relationship between FastAPI and Starlette? What does FastAPI add on top?
+82. Explain Starlette's `Request` and `Response` classes — how do they differ from Flask's?
+83. How does Starlette handle routing? What's the difference between `Route` and `Mount`?
+84. What are Starlette's `HTTPEndpoint` and `WebSocketEndpoint` classes?
+85. How does Starlette's `TestClient` work? Is it actually making HTTP requests?
+86. Explain Starlette's lifespan events — how do you handle startup and shutdown?
+87. What's `StreamingResponse` in Starlette? When would you use it over `JSONResponse`?
+88. How does Starlette handle static files? What's `StaticFiles`?
+89. Can you use Starlette middleware in FastAPI? Are they compatible?
+90. What's `TemplateResponse` in Starlette? Do you use server-side rendering with FastAPI?
+
+---
+
+10. FastAPI Advanced Patterns
+
+91. How do you implement API versioning in FastAPI? URL-based vs header-based?
+92. What's the best way to structure a large FastAPI project? Monolithic vs modular routers?
+93. How do you implement rate limiting in FastAPI? Redis-based token bucket algorithm?
+94. Explain how you'd implement a plugin architecture in FastAPI.
+95. How do you handle database transactions per request in FastAPI? Dependency-based approach?
+96. What's the best practice for handling file uploads in FastAPI? Streaming vs in-memory?
+97. How do you implement API key authentication alongside OAuth2 in FastAPI?
+98. How do you generate and serve OpenAPI documentation with custom branding?
+99. What's `APIRouter` in FastAPI? How do you organize routes across multiple files?
+100. How do you handle request validation for complex nested JSON structures in FastAPI?
+
+---
+
+Want me to continue with Category 3: AI/ML & LLM Integration next?

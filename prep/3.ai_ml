@@ -1,0 +1,155 @@
+Here are the detailed interview questions for Category 3: AI/ML & LLM Integration:
+
+---
+
+1. LangChain Architecture
+
+1. Walk me through LangChain's core components: chains, agents, tools, memory, and prompts. How do they interact?
+2. What's the difference between `LLMChain`, `SequentialChain`, and `RouterChain`? When would you use each?
+3. How does LangChain's `Agent` work? Explain the ReAct pattern and how the agent decides which tool to use.
+4. What's the difference between `ZeroShotAgent`, `ConversationalAgent`, and `OpenAIFunctionsAgent`?
+5. How do you implement custom tools in LangChain? What interface must they follow?
+6. Explain LangChain's memory types: `ConversationBufferMemory`, `ConversationBufferWindowMemory`, `VectorStoreRetrieverMemory`. When would you choose each?
+7. What's the difference between `load_qa_chain` and `RetrievalQA`? How do they handle context?
+8. How does LangChain handle token limits? Explain `StuffDocumentsChain`, `MapReduceDocumentsChain`, `RefineDocumentsChain`.
+9. What are the biggest limitations you've hit with LangChain? When would you avoid it?
+10. How does LangChain's `Runnable` interface (LangChain Expression Language / LCEL) work? What's the `|` operator?
+
+---
+
+2. RAG Pipelines
+
+11. What is RAG (Retrieval-Augmented Generation)? Why not just use the LLM's knowledge directly?
+12. Walk me through your document chunking strategy for AgentSpace. What chunk size, overlap, and strategy did you use?
+13. What are the different chunking strategies? Fixed-size, semantic, recursive, agentic — when do you use each?
+14. How do you handle documents with tables, images, or mixed content in a RAG pipeline?
+15. What's the difference between embedding-based retrieval and keyword-based retrieval (BM25)? When would you combine them?
+16. Explain the two-stage retrieval pattern: coarse retrieval + reranking. What reranking models have you used?
+17. How do you evaluate RAG pipeline quality? Metrics like hit rate, MRR, NDCG, and answer relevance.
+18. What's query expansion? How do you implement HyDE (Hypothetical Document Embeddings)?
+19. How do you handle hallucinations in RAG? What guardrails did you implement?
+20. What's the "lost in the middle" problem in LLM context windows? How do you mitigate it?
+
+---
+
+3. Vector Databases (Milvus / Pinecone / pgvector)
+
+21. How does a vector database differ from a traditional database? What makes it fast for similarity search?
+22. Explain the indexing algorithms: Flat (brute-force), IVF, HNSW, and PQ (Product Quantization). Trade-offs?
+23. What's the difference between cosine similarity, dot product, and Euclidean distance for embeddings? When do you use each?
+24. How did you choose Milvus over Pinecone or pgvector for AgentSpace? What were the decision factors?
+25. Explain HNSW parameters: `M`, `efConstruction`, `efSearch`. How do they affect recall vs latency?
+26. How do you handle metadata filtering alongside vector search? Pre-filtering vs post-filtering?
+27. What's the difference between in-memory vector stores (FAISS, Annoy) and persistent ones (Milvus, Pinecone)?
+28. How do you handle vector database migrations when you change embedding models?
+29. What's multi-tenancy in vector databases? How do you isolate different users' data?
+30. How do you monitor vector database performance? What metrics matter most?
+
+---
+
+4. LLM Orchestration & API Integration
+
+31. How do you handle rate limits when calling OpenAI or Gemini APIs? What's your retry strategy?
+32. What's token counting and why does it matter? How do you estimate costs before making a call?
+33. Explain function calling (tool use) in OpenAI vs Gemini. How do you define schemas?
+34. How do you implement streaming responses from LLMs in FastAPI? SSE vs WebSocket?
+35. What's prompt engineering? Give examples of techniques: few-shot, chain-of-thought, self-consistency.
+36. How do you version and manage prompts in production? Do you use a prompt registry?
+37. What's the difference between temperature, top_p, and top_k? How do you tune them?
+38. How do you handle long-running LLM operations? Async with Celery? Streaming progress?
+39. What's structured output from LLMs? How do you enforce JSON schema compliance?
+40. How do you implement fallback strategies when the primary LLM is down or rate-limited?
+
+---
+
+5. HuggingFace Transformers
+
+41. How do you load a model from HuggingFace? What's the difference between `from_pretrained` and local loading?
+42. Explain model quantization: INT8, INT4, GPTQ, AWQ. When would you use each?
+43. What's the difference between `AutoModel`, `AutoModelForCausalLM`, and `AutoModelForSequenceClassification`?
+44. How do you implement batch inference for better throughput? What batch size considerations?
+45. What's the difference between inference with `transformers` pipeline vs direct model forward pass?
+46. How do you handle model versioning in production? Pinning commit hashes vs using `latest`?
+47. Explain `accelerate` and `device_map="auto"` — how does multi-GPU inference work?
+48. What's model distillation? Have you used distilled models for latency improvements?
+49. How do you deploy HuggingFace models in production? ONNX, TensorRT, vLLM, TGI?
+50. What's the difference between fine-tuning and parameter-efficient fine-tuning (LoRA, QLoRA, adapters)?
+
+---
+
+6. Sentence Transformers & Embeddings
+
+51. What are sentence transformers? How do they differ from word embeddings like Word2Vec?
+52. Explain the difference between bi-encoders and cross-encoders. When do you use each?
+53. How do you choose an embedding model? MTEB leaderboard, domain relevance, multilingual support?
+54. What's the maximum sequence length for embedding models? How do you handle longer documents?
+55. How do you fine-tune a sentence transformer for a specific domain?
+56. What's the difference between `sentence-transformers` and `transformers` for embeddings?
+57. How do you implement asymmetric search (short query → long document)? What models support this?
+58. What's Matryoshka embeddings? How do they enable flexible dimensionality?
+59. How do you evaluate embedding quality for your specific use case?
+60. How do you handle embedding model updates without re-embedding your entire corpus?
+
+---
+
+7. Fine-Tuning & Model Training
+
+61. What's the difference between pre-training, fine-tuning, and in-context learning?
+62. Explain LoRA (Low-Rank Adaptation) — how does it reduce memory usage during fine-tuning?
+63. What's QLoRA? How does 4-bit quantization enable fine-tuning on consumer GPUs?
+64. How do you prepare a dataset for fine-tuning? Formatting, tokenization, padding strategies?
+65. What's the difference between full fine-tuning and adapter-based methods? When would you choose each?
+66. How do you prevent catastrophic forgetting during fine-tuning?
+67. What's instruction tuning vs supervised fine-tuning (SFT)?
+68. How do you evaluate a fine-tuned model? Automatic metrics vs human evaluation?
+69. What's RLHF (Reinforcement Learning from Human Feedback)? How does it improve model alignment?
+70. How do you deploy a fine-tuned model? Merge adapters or keep them separate?
+
+---
+
+8. AI Safety & Hallucination Mitigation
+
+71. What are hallucinations in LLMs? Why do they happen at the architecture level?
+72. How do you detect hallucinations? Self-consistency, fact-checking, retrieval verification?
+73. What's retrieval grounding? How does it reduce but not eliminate hallucinations?
+74. How do you implement guardrails for LLM outputs? Input filtering, output filtering, both?
+75. What's prompt injection? How do you defend against direct and indirect prompt injection?
+76. How do you implement content moderation for LLM inputs and outputs?
+77. What's the difference between deterministic and probabilistic outputs? Can you make LLMs deterministic?
+78. How do you handle sensitive data in LLM prompts? PII detection, data masking?
+79. What's red-teaming? How would you approach it for an LLM application?
+80. How do you implement audit logging for LLM interactions in a regulated environment?
+
+---
+
+9. ML Pipelines & MLOps
+
+81. How do you structure an end-to-end ML pipeline from data ingestion to model deployment?
+82. What's the difference between batch inference and real-time inference? When do you choose each?
+83. How do you monitor model performance in production? Concept drift, data drift?
+84. What's model versioning? How do you track experiments and artifacts?
+85. Explain feature stores — what problem do they solve? Have you used Feast or Tecton?
+86. How do you implement A/B testing for LLM-powered features?
+87. What's the difference between online and offline feature computation?
+88. How do you handle model retraining pipelines? Scheduled vs trigger-based?
+89. What's MLflow or Weights & Biases? How do you use them for experiment tracking?
+90. How do you implement model explainability? SHAP, LIME, attention visualization?
+
+---
+
+10. AI/ML Integration in Production
+
+91. How do you handle the cold start problem for embedding models in serverless environments?
+92. What's the latency budget for your AI features? How do you optimize end-to-end?
+93. How do you implement caching for LLM responses? Semantic caching vs exact match?
+94. What's the cost structure of running LLMs in production? How do you optimize spend?
+95. How do you handle user feedback on AI-generated content? Implicit vs explicit signals?
+96. What's the difference between synchronous and asynchronous AI processing in your backend?
+97. How do you implement request batching for embedding generation?
+98. What's model serving? TensorFlow Serving, TorchServe, Triton Inference Server — have you used any?
+99. How do you handle model failures gracefully? Fallback responses, degradation strategies?
+100. What's your approach to testing AI/ML components? Unit tests, integration tests, model evaluation tests?
+
+---
+
+Want me to continue with Category 4: Django & Django REST Framework next?

@@ -1,0 +1,165 @@
+Here are the detailed interview questions for Category 5: Databases & Data Layer:
+
+---
+
+1. PostgreSQL Core
+
+1. How does PostgreSQL handle MVCC (Multi-Version Concurrency Control)? What are the implications for long-running transactions?
+2. Explain the difference between `VARCHAR`, `TEXT`, and `CHAR` in PostgreSQL. Is there a performance difference?
+3. What are PostgreSQL's isolation levels? Read phenomena: dirty read, non-repeatable read, phantom read — which levels prevent which?
+4. How do `EXPLAIN` and `EXPLAIN ANALYZE` differ? What do you look for in a query plan?
+5. What are the different join methods PostgreSQL can use? Nested loop, hash join, merge join — when does the optimizer choose each?
+6. How does PostgreSQL's query planner use statistics? `ANALYZE`, `autovacuum`, histograms?
+7. What's the difference between a `B-tree`, `Hash`, `GIN`, `GiST`, `SP-GiST`, and `BRIN` index? When do you use each?
+8. How do partial indexes work? When are they beneficial and when do they hurt?
+9. What's a covering index? How does `INCLUDE` in PostgreSQL 11+ help?
+10. How do you handle `VACUUM` and `autovacuum` tuning? What happens if autovacuum can't keep up?
+11. What's table bloat? How do you detect and fix it?
+12. Explain PostgreSQL's `TOAST` mechanism — when does it kick in, and how does it affect performance?
+13. What's the difference between `pg_dump` and `pg_basebackup`? When do you use each for backups?
+14. How does PostgreSQL handle replication? Streaming replication vs logical replication?
+15. What's a hot standby vs warm standby? How do you implement read replicas?
+
+---
+
+2. pg_stat_statements & Query Analysis
+
+16. How does `pg_stat_statements` work? What overhead does it add?
+17. What metrics do you track from `pg_stat_statements`? Calls, total_time, mean_time, stddev_time?
+18. How do you identify the slowest queries in production? What's your threshold for investigation?
+19. What's `pg_stat_user_tables` and `pg_stat_user_indexes`? How do you use them together?
+20. How do you find missing indexes? `seq_scan` vs `idx_scan` ratio?
+21. What's `pg_stat_activity`? How do you identify blocking queries and deadlocks?
+22. How do you analyze a query plan with `Buffers: shared hit=... read=...`? What does it tell you about cache efficiency?
+23. What's the difference between `cost` and `actual time` in `EXPLAIN ANALYZE` output?
+24. How do you force PostgreSQL to use a specific index? `SET enable_seqscan = off` — when is this justified?
+25. What's `auto_explain`? How do you configure it to log slow queries automatically?
+
+---
+
+3. SQLAlchemy 2.0
+
+26. What's new in SQLAlchemy 2.0 compared to 1.4? Major syntax and API changes?
+27. Explain the two styles in SQLAlchemy 2.0: Core vs ORM. When do you use each?
+28. What's `select()` in SQLAlchemy 2.0? How does it differ from the 1.x `query()` API?
+29. How does `Session` work in SQLAlchemy? Explain the unit of work pattern it implements.
+30. What's the difference between `Session.execute()` and `Session.scalars()`?
+31. How do you implement eager loading in SQLAlchemy 2.0? `selectinload`, `joinedload`, `subqueryload`?
+32. What's `async_sessionmaker` and `AsyncSession`? How does async ORM differ from sync?
+33. How do you handle database migrations with Alembic? What's the relationship between SQLAlchemy and Alembic?
+34. What's `autogenerate` in Alembic? When does it fail to detect changes?
+35. How do you write a data migration in Alembic? `op.execute()` vs ORM operations?
+36. What's `connection pooling` in SQLAlchemy? `QueuePool`, `NullPool`, `StaticPool` — when to use each?
+37. How do you implement soft deletes in SQLAlchemy? `Query` filter vs `mapper` event?
+38. What's `hybrid_property` and `hybrid_method`? How do they bridge Python and SQL?
+39. How do you implement optimistic locking in SQLAlchemy? `version_id_col`?
+40. What's `event.listen()` in SQLAlchemy? How do you implement audit logging with it?
+
+---
+
+4. MongoDB
+
+41. How does MongoDB's document model differ from relational databases? When do you choose one over the other?
+42. What's the difference between embedded documents and references? How do you decide?
+43. How does MongoDB handle indexing? Single field, compound, multi-key, text, geospatial?
+44. What's the aggregation pipeline in MongoDB? How does it compare to SQL `GROUP BY`?
+45. How do you implement transactions in MongoDB? Multi-document ACID — limitations?
+46. What's sharding in MongoDB? How do you choose a shard key?
+47. How does MongoDB replication work? Primary, secondary, arbiter?
+48. What's the Oplog? How do you use it for change streams?
+49. How do you handle schema migrations in MongoDB? No schema, but documents evolve?
+50. What's MongoDB's WiredTiger storage engine? Compression, cache sizing?
+
+---
+
+5. Redis
+
+51. What data structures does Redis support? Strings, hashes, lists, sets, sorted sets, streams, bitmaps, hyperloglogs?
+52. How do you implement caching strategies? Cache-aside, write-through, write-behind, read-through?
+53. What's the difference between `EXPIRE`, `TTL`, and `PERSIST`? How do you handle cache invalidation?
+54. How do you implement distributed locking with Redis? `SET key value NX EX` — Redlock algorithm?
+55. What's Redis Pub/Sub? How does it differ from Kafka? When do you choose each?
+56. Explain Redis Streams — how do they implement event sourcing and consumer groups?
+57. What's Redis Sentinel? How does it provide high availability?
+58. How does Redis Cluster work? Hash slots, resharding, node failures?
+59. What's Redis persistence? RDB snapshots vs AOF — trade-offs, when to use both?
+60. How do you handle memory pressure in Redis? Eviction policies: `allkeys-lru`, `volatile-lru`, `noeviction`?
+
+---
+
+6. Elasticsearch
+
+61. What is an inverted index? How does Elasticsearch use it for full-text search?
+62. Explain Elasticsearch's cluster architecture: nodes, indices, shards, replicas.
+63. What's the difference between a text field and a keyword field? When do you use `multi-fields`?
+64. How does Elasticsearch relevance scoring work? TF/IDF, BM25 — how do you customize it?
+65. What's an Elasticsearch mapping? Dynamic mapping vs explicit mapping?
+66. How do you implement autocomplete? Edge n-grams, completion suggesters, search-as-you-type?
+67. What's the Query DSL? `must`, `should`, `filter`, `must_not` — boolean query structure?
+68. How do you implement faceted search in Elasticsearch? Aggregations: terms, date histogram, nested?
+69. What's index aliases? How do you use them for zero-downtime reindexing?
+70. How do you monitor Elasticsearch cluster health? `/_cluster/health`, `/_cat/indices`?
+
+---
+
+7. Database Transactions & Consistency
+
+71. What's ACID? Explain each property with a real-world example.
+72. What's the difference between pessimistic locking and optimistic locking? When do you use each?
+73. How do you handle distributed transactions? Two-phase commit, Saga pattern?
+74. What's the CAP theorem? Where does PostgreSQL fall? Where does MongoDB fall?
+75. What's eventual consistency? How do you handle it in application code?
+76. How do you implement idempotency in database operations? Idempotency keys?
+77. What's a deadlock? How do you detect and prevent deadlocks in PostgreSQL?
+78. What's read committed snapshot isolation (RCSI) vs snapshot isolation?
+79. How do you handle write skew? Serializable isolation vs explicit locking?
+80. What's `SELECT FOR UPDATE`? When does it block, and when does it not?
+
+---
+
+8. Database Design & Modeling
+
+81. How do you design a normalized database schema? 1NF, 2NF, 3NF, BCNF — when do you denormalize?
+82. What's the difference between a surrogate key and a natural key? When do you use each?
+83. How do you handle many-to-many relationships? Junction tables vs array fields?
+84. What's the Entity-Attribute-Value (EAV) pattern? When is it appropriate, when is it an anti-pattern?
+85. How do you implement hierarchical data in SQL? Adjacency list, nested sets, closure table?
+86. What's temporal database design? How do you track historical changes to records?
+87. How do you handle time-series data? Time-based partitioning, hypertables (TimescaleDB)?
+88. What's the difference between OLTP and OLAP? How does schema design differ?
+89. How do you implement audit trails in databases? Trigger-based vs application-level vs temporal tables?
+90. What's your approach to database schema documentation? ERDs, Data Catalog, DBML?
+
+---
+
+9. Database Performance & Scaling
+
+91. How do you scale a PostgreSQL database vertically? Connection limits, work_mem, shared_buffers tuning?
+92. What's connection pooling? PgBouncer — transaction pooling vs session pooling vs statement pooling?
+93. How do you implement read replicas in PostgreSQL? Load balancing queries between primary and replicas?
+94. What's database sharding? Horizontal partitioning — how do you shard by tenant, by hash, by range?
+95. How do you handle hot spots in databases? Write amplification, read amplification?
+96. What's query result caching? Redis vs PostgreSQL's own query cache (removed in 9.6)?
+97. How do you optimize bulk inserts in PostgreSQL? `COPY`, `INSERT ... ON CONFLICT`, batching?
+98. What's parallel query execution in PostgreSQL? When does it help, when does it hurt?
+99. How do you handle large JSON/JSONB columns in PostgreSQL? Indexing with GIN, querying performance?
+100. What's your disaster recovery strategy? RPO, RTO, backup testing, point-in-time recovery?
+
+---
+
+10. Database DevOps & Tooling
+
+101. How do you version control database schemas? Migration files, schema dumps, declarative vs imperative?
+102. What's database branching? Tools like PlanetScale, Neon, Flyway for branch-based development?
+103. How do you implement database CI/CD? Automated migration testing in pipelines?
+104. What's schema diff tooling? `migra`, `apgdiff`, `sqlc` — how do you validate migrations?
+105. How do you anonymize production data for staging/development environments?
+106. What's database linting? `sqlfluff`, `squawk` — how do you enforce SQL style?
+107. How do you monitor database performance in production? Prometheus postgres_exporter, pgwatch2?
+108. What's slow query log analysis? `pgBadger`, `pt-query-digest` — how do you use them?
+109. How do you implement database security? Row-level security (RLS), column-level encryption?
+110. What's your approach to database capacity planning? Growth projections, storage, connection scaling?
+
+---
+
+Want me to continue with Category 6: Microservices & System Design next?
