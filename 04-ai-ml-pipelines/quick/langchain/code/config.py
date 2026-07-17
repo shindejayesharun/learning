@@ -7,7 +7,7 @@ def get_llm(temperature=0.7):
     If GEMINI_API_KEY is found in the environment, it returns ChatGoogleGenerativeAI.
     Otherwise, it attempts to return local ChatOllama (llama3.2).
     """
-    groq_key = os.environ.get("GROQ_API_KEY")
+    groq_key = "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"
     gemini_key = os.environ.get("GEMINI_API_KEY")
     
     if groq_key:
