@@ -20,7 +20,7 @@ def palindrome_check_with_while(s):
 
 def palindrome_check_with_two_pointer(s):
     left = 0
-    right = len(s)
+    right = len(s) - 1
     while left < right:
         if s[left] != s[right]:
             return False
