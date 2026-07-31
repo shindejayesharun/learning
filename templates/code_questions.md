@@ -14,9 +14,9 @@
 8. Create a program to find the greatest of three numbers using nested if-else.
 9. Write a program to check if a character is a vowel or consonant.
 10. Implement a number guessing game where the user guesses a random number between 1 and 100.
-11. Write a program to reverse a number (e.g., 1234 → 4321).
+*11. Write a program to reverse a number (e.g., 1234 → 4321).
 12. Check if a number is an Armstrong number (sum of cubes of digits equals the number).
-13. Write a program to find the factorial of a number using both iterative and recursive approaches.
+*13. Write a program to find the factorial of a number using both iterative and recursive approaches.
 14. Generate the Fibonacci sequence up to n terms using iteration, recursion, and generator.
 15. Write a program to check if a number is prime. Optimize it using the Sqrt(n) approach.
 16. Print all prime numbers in a given range using the Sieve of Eratosthenes.
@@ -29,8 +29,8 @@
 
 ## 2. Strings & String Manipulation
 
-1. Reverse a string without using slicing or the `reversed()` function.
-2. Check if a string is a palindrome (case-insensitive, ignoring spaces/punctuation).
+*1. Reverse a string without using slicing or the `reversed()` function.
+*2. Check if a string is a palindrome (case-insensitive, ignoring spaces/punctuation).
 3. Count the number of vowels, consonants, digits, and special characters in a string.
 4. Write a program to check if two strings are anagrams of each other (optimal O(n) solution).
 5. Find the first non-repeating character in a string.
