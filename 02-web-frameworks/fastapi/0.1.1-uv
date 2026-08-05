@@ -1,0 +1,417 @@
+article🛠web_search:1#0🛠web_search:1#6🛠web_search:1#9🎨
+
+`uv` is Astral's Rust-powered Python package & project manager — a single tool that replaces `pip`, `venv`, `pip-tools`, `pipx`, and even `pyenv`. For FastAPI projects, it is now the officially recommended workflow by the FastAPI documentation itself. 
+
+Here is a complete, detailed guide on using `uv` for FastAPI projects.
+
+---
+
+1. What is `uv` and Why Use It for FastAPI?
+
+`uv` consolidates the entire Python toolchain into one CLI:
+
+Old Tools	What `uv` Replaces	
+`pip`	`uv pip` / `uv add`	
+`venv`	Auto-created `.venv`	
+`pip-tools`	`uv lock` / `uv sync`	
+`pipx`	`uv tool install`	
+`pyenv`	`uv python install`	
+`requirements.txt`	`pyproject.toml` + `uv.lock`	
+
+Why it matters for FastAPI:
+- Speed: Dependency resolution and installation are 10–100x faster than pip.
+- Lockfiles: `uv.lock` guarantees identical environments across local, staging, and production.
+- No activation needed: `uv run` automatically uses the project's `.venv` — no more `source .venv/bin/activate`.
+- Built-in FastAPI runner: `uv run fastapi dev` works out of the box. 
+
+---
+
+2. Install `uv`
+
+macOS / Linux:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Homebrew:
+
+```bash
+brew install uv
+```
+
+Verify:
+
+```bash
+uv --version
+```
+
+---
+
+3. Initialize a FastAPI Project
+
+`uv` supports two project types. Choose based on your goal:
+
+Option A: Simple Application (`--app` / default)
+For APIs, scripts, and internal services. This is what you want 90% of the time.
+
+```bash
+mkdir my-fastapi-app && cd my-fastapi-app
+uv init --app
+```
+
+Option B: Packaged Application (`--package` / `--lib`)
+For libraries you plan to publish to PyPI or install into other projects. Uses `src/` layout.
+
+```bash
+uv init --package my-fastapi-app
+cd my-fastapi-app
+```
+
+What `uv init` creates automatically:
+
+```
+my-fastapi-app/
+├── .python-version      # Pins Python version (e.g., 3.12)
+├── pyproject.toml       # Project metadata + dependencies
+├── README.md
+├── .gitignore
+└── main.py              # Hello-world starter
+```
+
+---
+
+4. Add FastAPI Dependencies
+
+Add FastAPI with Standard Extras
+The `--extra standard` flag installs everything FastAPI recommends: `uvicorn`, `pydantic`, `starlette`, `typing-extensions`, etc.
+
+```bash
+uv add fastapi --extra standard
+```
+
+This single command does all of the following:
+1. Resolves the dependency tree.
+2. Updates `pyproject.toml`.
+3. Creates/regenerates `uv.lock` (the lockfile).
+4. Creates `.venv` automatically if missing.
+5. Installs packages into `.venv`.
+
+Your `pyproject.toml` will look like this:
+
+```toml
+[project]
+name = "my-fastapi-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.115.0",
+]
+```
+
+Add Development Dependencies
+
+```bash
+uv add --dev pytest ruff httpx
+```
+
+These go into a separate `[dependency-groups]` section in `pyproject.toml` and are only installed when you explicitly include dev dependencies.
+
+---
+
+5. Project Structure for FastAPI
+
+For a clean, scalable FastAPI app, restructure like this:
+
+```
+my-fastapi-app/
+├── pyproject.toml
+├── uv.lock
+├── .python-version
+├── .venv/                  # Auto-managed by uv
+├── app/
+│   ├── __init__.py
+│   ├── main.py             # FastAPI app instance
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   ├── users.py
+│   │   └── items.py
+│   ├── dependencies.py
+│   └── internal/
+│       ├── __init__.py
+│       └── admin.py
+└── tests/
+    └── test_main.py
+```
+
+`app/main.py`:
+
+```python
+from fastapi import FastAPI
+from app.routers import items, users
+
+app = FastAPI(title="My FastAPI App")
+
+app.include_router(users.router, prefix="/users", tags=["users"])
+app.include_router(items.router, prefix="/items", tags=["items"])
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello from uv + FastAPI!"}
+```
+
+---
+
+6. Running the FastAPI Application
+
+Development Mode (Hot Reload)
+`uv run` automatically detects the project's `.venv` and uses it — no activation needed.
+
+```bash
+# Built-in FastAPI runner (recommended)
+uv run fastapi dev
+
+# Or explicitly with uvicorn
+uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The `fastapi dev` command is a convenience wrapper that sets up reload, logging, and docs automatically. 
+
+Production Mode
+
+```bash
+uv run fastapi run app/main.py --host 0.0.0.0 --port 80
+```
+
+Or with uvicorn directly:
+
+```bash
+uv run uvicorn app.main:app --host 0.0.0.0 --port 80 --workers 4
+```
+
+---
+
+7. The `uv.lock` File — Reproducibility Explained
+
+This is arguably `uv`'s most important feature.
+
+- `pyproject.toml` = your recipe ("I need FastAPI").
+- `uv.lock` = your exact grocery receipt ("FastAPI 0.115.0, installed with pydantic 2.9.1, starlette 0.40.0, etc.").
+
+Why it matters:
+- Anyone cloning your repo runs `uv sync` and gets the exact same environment.
+- No more "works on my machine."
+- CI/CD pipelines are deterministic.
+
+Key commands:
+
+```bash
+uv lock          # Generate/update uv.lock from pyproject.toml
+uv sync          # Install dependencies from uv.lock into .venv
+uv sync --dev    # Install including dev dependencies
+uv sync --no-dev # Install only production dependencies
+```
+
+Commit `uv.lock` to Git. It should be treated as a source file. 
+
+---
+
+8. Managing Python Versions
+
+`uv` can install and pin Python versions without `pyenv`:
+
+```bash
+uv python list              # See available versions
+uv python install 3.12      # Download Python 3.12
+uv python pin 3.12          # Pin it for this project
+```
+
+The `.python-version` file tracks this, so your team always uses the same interpreter.
+
+---
+
+9. Docker Deployment with `uv`
+
+Using `uv` in Docker keeps builds fast and images small. Here is the official Astral-recommended Dockerfile for FastAPI:
+
+```dockerfile
+FROM python:3.12-slim
+
+# Install uv into the container
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Copy application code
+COPY . /app
+WORKDIR /app
+
+# Install dependencies using the lockfile (fast, reproducible, no cache bloat)
+RUN uv sync --frozen --no-cache
+
+# Run the application
+CMD ["/app/.venv/bin/fastapi", "run", "app/main.py", "--port", "80", "--host", "0.0.0.0"]
+```
+
+Key flags explained:
+- `--frozen`: Uses `uv.lock` exactly as-is; fails if it doesn't match `pyproject.toml`.
+- `--no-cache`: Keeps the Docker image layer small by not caching wheels.
+
+Build & run:
+
+```bash
+docker build -t fastapi-uv-app .
+docker run -p 8000:80 fastapi-uv-app
+```
+
+For multi-stage builds (smaller production images), you can separate the build environment from the runtime:
+
+```dockerfile
+# Stage 1: Build
+FROM python:3.12-slim AS builder
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY . /app
+WORKDIR /app
+RUN uv sync --frozen --no-cache
+
+# Stage 2: Runtime
+FROM python:3.12-slim
+COPY --from=builder /app /app
+WORKDIR /app
+CMD ["/app/.venv/bin/fastapi", "run", "app/main.py", "--port", "80", "--host", "0.0.0.0"]
+```
+
+---
+
+10. CI/CD with GitHub Actions
+
+Astral provides an official GitHub Action. This workflow installs `uv`, syncs dependencies from the lockfile, and runs tests:
+
+```yaml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Run tests
+        run: uv run pytest tests/
+
+      - name: Run linting
+        run: uv run ruff check .
+```
+
+Because `uv` is Rust-based, the `uv sync` step is typically 10–30 seconds even for large dependency trees.
+
+---
+
+11. `uv` vs `pip` — Side-by-Side Comparison
+
+Task	Old Way (`pip` + `venv`)	New Way (`uv`)	
+Create project	`mkdir proj && cd proj && python -m venv .venv && source .venv/bin/activate`	`uv init`	
+Install FastAPI	`pip install fastapi uvicorn`	`uv add fastapi --extra standard`	
+Add dev deps	`pip install pytest ruff` (into same env)	`uv add --dev pytest ruff`	
+Freeze deps	`pip freeze > requirements.txt`	Automatic `uv.lock`	
+Recreate env	`pip install -r requirements.txt`	`uv sync`	
+Run app	`source .venv/bin/activate && uvicorn main:app --reload`	`uv run fastapi dev`	
+Python version	`pyenv install 3.12`	`uv python install 3.12`	
+Speed	Slow (pure Python resolver)	Extremely fast (Rust)	
+
+---
+
+12. VS Code Integration
+
+`uv` works seamlessly inside VS Code's integrated terminal:
+
+1. Open your project folder in VS Code.
+2. Open Terminal → New Terminal.
+3. Run commands directly:
+   
+```bash
+   uv add sqlalchemy
+   uv run fastapi dev
+   ```
+
+For IntelliSense / Pylance: VS Code usually auto-detects the `.venv` folder. If not, set the Python interpreter path to `./.venv/bin/python` (or `.\.venv\Scripts\python.exe` on Windows).
+
+---
+
+13. Common Commands Cheat Sheet
+
+```bash
+# Project setup
+uv init --app                    # New app project
+uv init --package                # New package project
+
+# Dependencies
+uv add <package>                 # Add runtime dependency
+uv add <package> --dev           # Add dev dependency
+uv add <package> --extra <name>  # Add with extras (e.g., fastapi[standard])
+uv remove <package>              # Remove dependency
+uv sync                          # Install from lockfile
+uv sync --no-dev                 # Production only
+uv lock                          # Regenerate lockfile
+
+# Running
+uv run python script.py          # Run script in project env
+uv run pytest                    # Run tests
+uv run fastapi dev               # Dev server with reload
+uv run fastapi run app/main.py   # Production server
+uv run uvicorn app.main:app      # Direct uvicorn
+
+# Python versions
+uv python install 3.12           # Install Python
+uv python pin 3.12               # Pin for project
+
+# Tools (like pipx)
+uv tool install ruff             # Install global CLI tool
+uvx ruff check .                 # Run tool without installing
+```
+
+---
+
+14. When to Use `uv pip` vs `uv add`
+
+If you're migrating an existing project or prefer the old mental model:
+
+```bash
+uv venv                          # Create .venv
+source .venv/bin/activate        # Activate (optional)
+uv pip install fastapi uvicorn   # Install like pip
+uv pip freeze                    # List installed
+```
+
+This is useful for quick scripts or when you don't need a `pyproject.toml` project structure. For anything serious (especially FastAPI services), prefer the `uv init` + `uv add` workflow.
+
+---
+
+Summary
+
+For FastAPI projects, `uv` gives you:
+
+1. One command to initialize, add dependencies, and run (`uv init` → `uv add fastapi --extra standard` → `uv run fastapi dev`).
+2. Automatic lockfiles (`uv.lock`) for bulletproof reproducibility across teams and CI/CD.
+3. No environment activation — `uv run` handles the `.venv` transparently.
+4. Blazing fast installs and resolutions, even in Docker.
+5. Official endorsement from the FastAPI documentation itself.
+
+If you're just starting out with FastAPI, `uv` is the modern, recommended way to manage your entire project lifecycle — from local development to Docker deployment.
