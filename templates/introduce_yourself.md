@@ -33,3 +33,16 @@ I'm now looking for an opportunity where I can contribute as a Lead Python Devel
 
 Thank you.
 "
+
+
+
+
+
+.....
+
+
+"Good [morning/afternoon], everyone. My name is Jayesh Shinde, and I am a Python Lead Developer based in Pune, with over eight years of hands-on experience in designing and scaling backend systems.
+Over the course of my career, I have developed deep expertise in Python frameworks — particularly FastAPI and Django — and I have built a strong specialization in architecting microservices and production-grade AI/ML pipelines. I don't just write code; I focus on building systems that are robust, scalable, and aligned with real business outcomes.
+Currently, I serve as the Python Lead at Valiance Solutions, where I lead a team responsible for end-to-end backend architecture. My day-to-day involves designing microservices, optimizing system performance, and bridging the gap between data science and engineering — essentially taking machine learning models from experimentation to reliable, high-throughput production environments.
+What drives me is the challenge of solving complex technical problems with clean, maintainable architecture. Whether it's reducing API latency, designing event-driven systems, or ensuring seamless model deployment, I enjoy building infrastructure that teams can depend on.
+Outside of the technical stack, I believe in mentoring teams, enforcing best practices, and fostering a culture of clean code and continuous learning. I'm excited to be here today, and I look forward to contributing to — and learning from — this discussion.
