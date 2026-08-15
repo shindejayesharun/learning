@@ -32,10 +32,26 @@
 ### PostgreSQL Overview
 ```
 PostgreSQL = Object-Relational Database Management System (ORDBMS)
-- ACID Compliant
-- MVCC Architecture
-- Extensible (Custom types, functions, operators)
-- Open Source (PostgreSQL License - similar to BSD/MIT)
+- ACID Compliant - 
+    Atomicity: All or nothing.
+    Consistency: Rules are always followed.
+    Isolation: Independant Execution.
+    Durability: Saved changes are permanent.
+- MVCC Architecture - 
+    Multi-Version Concurrency Control
+    - No read locks for writes
+    - No write locks for reads
+    - Multiple versions of rows
+    - Snapshot isolation by default 
+- Extensible (Custom types, functions, operators) -
+    - Custom Data Types: Beyond standard types (JSON, Arrays, Range, GIS).
+    - User-Defined Functions: Logic extending SQL capabilities.
+    - Custom Operators: Define new operators and their precedence.
+    - Procedural Languages: PL/pgSQL, PL/Python, PL/Perl, PL/Tcl.
+- Open Source (PostgreSQL License - similar to BSD/MIT) -  
+    - PostgreSQL license is very permissive, similar to BSD/MIT.
+    - You can use, modify, and distribute PostgreSQL for free, even in commercial products.
+    - No need to release your source code if you modify PostgreSQL.
 - 35+ years of active development
 ```
 
@@ -69,10 +85,26 @@ PostgreSQL = Object-Relational Database Management System (ORDBMS)
 │  └──────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
 ```
+PostgreSQL Architecture:
+1. Query Processor: 
+    - Parse: Converts SQL query to parse tree.
+    - Rewrite: Transforms parse tree into query tree.
+    - Planner: Generates optimal execution plan.
+    - Executor: Executes the plan and returns results.
+2. Storage Manager: 
+    - Heap: Stores table data in pages.
+    - Index: Stores index data in B-trees.
+    - TOAST: Stores large objects.
+3. Transaction Manager: 
+    - MVCC: Multi-Version Concurrency Control.
+4. WAL: Write-Ahead Logging.
+    - Write logs to disk before writing to disk.
+    
 
 ### Query Execution Flow
 ```sql
 -- Step 1: Understand how query is processed
+
 EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT) 
 SELECT * FROM users WHERE id = 1;
 
