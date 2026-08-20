@@ -145,6 +145,7 @@ I'll research the latest Python trends, best practices, and industry standards f
 
 ```bash
 # 1. Install uv
+
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # 2. Create a new project
