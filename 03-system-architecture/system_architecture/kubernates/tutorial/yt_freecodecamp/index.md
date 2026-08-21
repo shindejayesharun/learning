@@ -45,9 +45,22 @@ For the detailed, diagram-rich internal working guide of virtual machines, kerne
 
 ---
 
-## 3. Next Steps & Course Topics
+## 3. Kubernetes Tooling: Kubelet, Kubeadm & Kubectl (Overview)
+
+To build and interact with a cluster, we use three core binaries:
+* **kubelet**: The node agent that runs on every machine to manage container lifecycles.
+* **kubeadm**: The bootstrapping CLI used to initialize the control plane and join worker nodes.
+* **kubectl**: The command-line REST client used by developers and admins to talk to the API Server.
+
+For the comprehensive, deep-dive article detailing these tools, their internal mechanisms, and their production/local/managed alternatives, see:
+👉 **[Detailed Kubelet, Kubeadm & Kubectl Overview](file:///c:/Users/hp/Documents/jayesh/learning/03-system-architecture/system_architecture/kubernates/tutorial/yt_freecodecamp/3_kubelet_kubeadm_kubectl.md)**
+
+---
+
+## 4. Next Steps & Course Topics
 - [ ] Core Concepts & Architecture (Pods, Nodes, Services)
 - [ ] Deployments & Replicas
 - [ ] Networking & Service Discovery
 - [ ] Configuration & Secret Management
 - [ ] Storage & Persistent Volumes
+
