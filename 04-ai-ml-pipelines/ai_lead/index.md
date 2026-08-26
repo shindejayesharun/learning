@@ -20,19 +20,19 @@
 
 - [1.1 Programming Fundamentals](phase-01-prerequisites/1.1-programming-fundamentals.md)
 - [1.2 Mathematics for AI](phase-01-prerequisites/1.2-mathematics-for-ai.md)
-- [1.3 Tools & Environment Setup](phase-01-prerequisites/1.3-tools-and-environment-setup.md)
+- [1.3 Tools and Environment Setup](phase-01-prerequisites/1.3-tools-and-environment-setup.md)
 
 ---
 
 # 🤖 PHASE 2: MACHINE LEARNING FUNDAMENTALS (8-10 Weeks)
 
-- [2.1 ML Introduction & Concepts](phase-02-machine-learning-fundamentals/2.1-ml-introduction-and-concepts.md)
+- [2.1 ML Introduction and Concepts](phase-02-machine-learning-fundamentals/2.1-ml-introduction-and-concepts.md)
 - [2.2 Data Preprocessing](phase-02-machine-learning-fundamentals/2.2-data-preprocessing.md)
 - [2.3 Feature Engineering](phase-02-machine-learning-fundamentals/2.3-feature-engineering.md)
 - [2.4 Supervised Learning - Regression](phase-02-machine-learning-fundamentals/2.4-supervised-learning-regression.md)
 - [2.5 Supervised Learning - Classification](phase-02-machine-learning-fundamentals/2.5-supervised-learning-classification.md)
 - [2.6 Unsupervised Learning](phase-02-machine-learning-fundamentals/2.6-unsupervised-learning.md)
-- [2.7 Model Evaluation & Tuning](phase-02-machine-learning-fundamentals/2.7-model-evaluation-and-tuning.md)
+- [2.7 Model Evaluation and Tuning](phase-02-machine-learning-fundamentals/2.7-model-evaluation-and-tuning.md)
 
 ---
 
