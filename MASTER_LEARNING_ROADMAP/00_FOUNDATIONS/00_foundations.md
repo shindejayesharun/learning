@@ -1,0 +1,952 @@
+```markdown
+# 00_FOUNDATIONS - Master Index
+
+---
+
+## 00_1_DSA_Data_Strucures
+
+### Arrays_Strings
+
+- Array Fundamentals
+  - What is an Array
+  - Memory Layout
+  - Static vs Dynamic Arrays
+  - Operations & Complexity
+  - Amortized Analysis
+  - Multi-dimensional Arrays
+  - Python List Internals
+  - Dart List Internals
+- String Fundamentals
+  - String Internals
+  - Encoding (ASCII, Unicode, UTF-8, UTF-16)
+  - Immutability
+  - Operations & Complexity
+  - String Building Optimization
+- Single Pointer Traversal
+  - Left to Right
+  - Right to Left
+  - In-place Modifications
+  - Edge Cases
+- Frequency Counting
+  - Using Hash Map
+  - Using Array
+  - Using Counter
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Two_Pointer_Technique
+
+- Fundamentals
+  - What is Two Pointer
+  - When to Use
+  - Common Mistakes
+- Same Direction (Slow-Fast)
+  - Remove Duplicates
+  - Partition Problems
+  - In-place Modifications
+- Opposite Direction (Left-Right)
+  - Sorted Array Pairs
+  - Palindrome Problems
+  - Container Problems
+  - Two Sum Sorted
+- Different Arrays
+  - Merge Two Sorted
+  - Intersection Problems
+  - Compare Strings
+- Three Pointers
+  - 3Sum Pattern
+  - Skip Duplicates
+- String Two Pointers
+  - Backspace Compare
+  - Reverse Vowels
+  - Word Reversal
+- Pattern Templates
+  - Python Templates
+  - Dart Templates
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Sliding_Window
+
+- Fundamentals
+  - What is Sliding Window
+  - When to Use
+  - Types Overview
+- Fixed Size Window
+  - Concept
+  - Template
+  - Max Sum of K Consecutive
+  - Max Average of K Consecutive
+- Variable Size - Maximum Window
+  - Concept
+  - Template
+  - Longest Substring Without Repeating
+  - Longest Subarray with Condition
+- Variable Size - Minimum Window
+  - Concept
+  - Template
+  - Minimum Size Subarray Sum
+  - Minimum Window Substring
+- With Hash Map
+  - Frequency Tracking
+  - Need vs Have Pattern
+  - Anagram-Based Windows
+  - Count-Based Windows
+  - At Most K Distinct
+  - Exactly K Distinct
+- Monotonic Queue/Deque
+  - Concept
+  - Sliding Window Maximum
+  - Sliding Window Minimum
+- Advanced Patterns
+  - Multiple Conditions
+  - Prefix Sum + Sliding Window
+  - Binary Search on Answer + Sliding Window
+- Pattern Templates
+  - Python Templates
+  - Dart Templates
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Prefix_Sum
+
+- Fundamentals
+  - What is Prefix Sum
+  - Building Prefix Sum Array
+  - Range Sum Query
+  - When to Use
+- 1D Prefix Sum
+  - Range Sum Queries
+  - Equilibrium Index
+  - Product of Array Except Self
+- 2D Prefix Sum
+  - Building 2D Prefix
+  - Range Sum in Matrix
+  - Submatrix Sum
+- Prefix Sum + Hash Map
+  - Subarray Sum Equals K
+  - Continuous Subarray Sum
+  - Number of Subarrays with Sum
+- Advanced Patterns
+  - Prefix XOR
+  - Prefix Minimum/Maximum
+  - Difference Array
+- Pattern Templates
+  - Python Templates
+  - Dart Templates
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Linked_Lists
+
+- Fundamentals
+  - What is Linked List
+  - Node Structure
+  - Singly Linked List
+  - Memory Layout vs Array
+  - Operations & Complexity
+  - When to Use Over Array
+- Singly Linked List
+  - Creation
+  - Traversal
+  - Insertion (Head, Tail, Middle)
+  - Deletion (Head, Tail, Middle)
+  - Search
+  - Length
+  - Reverse
+- Doubly Linked List
+  - Node Structure
+  - Operations
+  - When to Use
+- Circular Linked List
+  - Structure
+  - Detection
+  - Use Cases
+- Fast & Slow Pointer
+  - Concept
+  - Find Middle
+  - Detect Cycle
+  - Find Cycle Start
+  - Find Intersection
+- Linked List Patterns
+  - Dummy Node
+  - Runner Technique
+  - Recursive vs Iterative
+  - Merge Two Sorted
+  - Sort List
+  - Remove Nth From End
+  - Palindrome Check
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Stacks_Queues
+
+- Stack Fundamentals
+  - What is Stack
+  - LIFO Principle
+  - Operations (Push, Pop, Peek, IsEmpty)
+  - Array vs Linked List Implementation
+  - When to Use
+- Stack Applications
+  - Balanced Parentheses
+  - Infix to Postfix
+  - Postfix Evaluation
+  - Function Call Stack
+  - Undo/Redo
+  - Browser Back Button
+- Monotonic Stack
+  - Concept
+  - Increasing Monotonic Stack
+  - Decreasing Monotonic Stack
+  - Next Greater Element
+  - Previous Greater Element
+  - Largest Rectangle in Histogram
+  - Trapping Rain Water (Stack Approach)
+- Queue Fundamentals
+  - What is Queue
+  - FIFO Principle
+  - Operations (Enqueue, Dequeue, Front, Rear)
+  - Array vs Linked List Implementation
+  - Circular Queue
+  - When to Use
+- Queue Applications
+  - BFS
+  - Task Scheduling
+  - Print Queue
+  - Buffer
+- Deque
+  - What is Deque
+  - Double-ended Operations
+  - Implementations
+  - Use Cases
+  - Sliding Window Maximum with Deque
+- Priority Queue (Preview)
+  - Concept
+  - Min Heap as Priority Queue
+  - Max Heap as Priority Queue
+  - Use Cases
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Trees
+
+- Tree Fundamentals
+  - What is Tree
+  - Terminology (Root, Node, Edge, Leaf, Height, Depth, Level)
+  - Tree vs Graph
+  - Tree vs Binary Tree
+  - Properties
+- Binary Tree
+  - Structure
+  - Types (Full, Complete, Perfect, Balanced, Degenerate)
+  - Node Count vs Height Relation
+- Tree Traversals
+  - Depth First
+    - Inorder (Left, Root, Right)
+    - Preorder (Root, Left, Right)
+    - Postorder (Left, Right, Root)
+    - Recursive Implementation
+    - Iterative Implementation
+  - Breadth First
+    - Level Order
+    - Using Queue
+    - Level-wise Processing
+  - When to Use Which Traversal
+  - Morris Traversal (O(1) Space)
+- Binary Search Tree (BST)
+  - BST Property
+  - Search in BST
+  - Insert in BST
+  - Delete in BST
+  - BST Traversals (Inorder = Sorted)
+  - Validate BST
+  - LCA in BST
+  - Kth Smallest/Largest
+  - Convert Sorted Array to BST
+  - Floor and Ceil
+- Tree Construction
+  - From Inorder & Preorder
+  - From Inorder & Postorder
+  - From Level Order
+- Tree Problems Patterns
+  - Path Sum Problems
+  - Diameter Problems
+  - Max Depth/Height
+  - Symmetric Tree
+  - Flatten Tree to LinkedList
+  - Lowest Common Ancestor
+  - Serialize/Deserialize
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Graphs
+
+- Graph Fundamentals
+  - What is Graph
+  - Terminology (Vertex, Edge, Degree, Path, Cycle, Connected)
+  - Types (Directed, Undirected, Weighted, Unweighted)
+  - Graph vs Tree
+- Graph Representations
+  - Adjacency Matrix
+  - Adjacency List
+  - Edge List
+  - Comparison (Space, Time)
+  - When to Use Which
+- BFS (Breadth First Search)
+  - Concept
+  - Algorithm Steps
+  - Implementation (Queue-based)
+  - Level-wise Traversal
+  - Shortest Path in Unweighted Graph
+  - Time & Space Complexity
+  - When to Use BFS
+- DFS (Depth First Search)
+  - Concept
+  - Algorithm Steps
+  - Recursive Implementation
+  - Iterative Implementation (Stack-based)
+  - Time & Space Complexity
+  - When to Use DFS
+- Shortest Path Algorithms
+  - BFS for Unweighted
+  - Dijkstra's Algorithm
+    - Concept
+    - Priority Queue Based
+    - Time Complexity
+    - Limitations
+  - Bellman-Ford
+    - Concept
+    - Negative Weight Handling
+    - Time Complexity
+  - Floyd-Warshall
+    - Concept
+    - All Pairs Shortest Path
+    - Time Complexity
+- Topological Sort
+  - Concept
+  - DAG Requirement
+  - Kahn's Algorithm (BFS-based)
+  - DFS-based Approach
+  - Applications
+  - Cycle Detection with Topological Sort
+- Minimum Spanning Tree
+  - Concept
+  - Cut Property
+  - Kruskal's Algorithm
+    - Sort Edges + Union Find
+    - Time Complexity
+  - Prim's Algorithm
+    - Priority Queue Based
+    - Time Complexity
+  - When to Use Which
+- Union Find (Disjoint Set)
+  - Concept
+  - Find Operation
+  - Union Operation
+  - Path Compression
+  - Union by Rank/Size
+  - Time Complexity Analysis
+  - Applications
+    - Connected Components
+    - Cycle Detection
+    - Kruskal's MST
+    - Network Connectivity
+- Cycle Detection
+  - In Undirected Graph (DFS, Union Find)
+  - In Directed Graph (DFS with colors/states)
+- Graph Problems Patterns
+  - Number of Islands
+  - Clone Graph
+  - Course Schedule
+  - Word Ladder
+  - Graph Bipartite Check
+  - Strongly Connected Components (Kosaraju's)
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Heaps_Priority_Queues
+
+- Heap Fundamentals
+  - What is Heap
+  - Complete Binary Tree Property
+  - Min Heap vs Max Heap
+  - Heap Property
+  - Array Representation
+- Heap Operations
+  - Insert (Bubble Up / Heapify Up)
+  - Extract Min/Max (Bubble Down / Heapify Down)
+  - Peek
+  - Build Heap (Heapify)
+  - Time Complexity of Each Operation
+- Priority Queue
+  - Concept
+  - Using Min Heap as Max Priority Queue
+  - Python: heapq Module
+  - Dart: Implementing Priority Queue
+  - Custom Comparators
+- Heap Applications
+  - Top K Elements
+  - Kth Largest/Smallest
+  - Median from Data Stream
+  - Merge K Sorted Lists
+  - Task Scheduling
+  - Huffman Coding
+- Heap Patterns
+  - Two Heap Pattern (Min + Max)
+  - K-Way Merge with Heap
+  - Sliding Window with Heap
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Hashing
+
+- Hash Table Fundamentals
+  - What is Hash Table
+  - Key-Value Pairs
+  - Average O(1) Operations
+  - When to Use
+- Hash Function
+  - Properties of Good Hash Function
+  - Common Hash Functions
+  - Collision Handling
+    - Chaining (Linked List)
+    - Open Addressing
+      - Linear Probing
+      - Quadratic Probing
+      - Double Hashing
+  - Load Factor
+  - Rehashing
+- Hash Map vs Hash Set
+  - Difference
+  - When to Use Which
+- Hash Map Operations
+  - Put/Insert
+  - Get/Search
+  - Delete
+  - Contains Key/Value
+  - Iterate
+- Hashing Applications
+  - Two Sum
+  - Frequency Counting
+  - Group Anagrams
+  - Subarray Sum Equals K
+  - First Unique Character
+  - Longest Consecutive Sequence
+- Hashing Patterns
+  - Count Frequency Pattern
+  - Grouping Pattern
+  - Prefix Sum + Hash Map
+  - Sliding Window + Hash Map
+  - Two Sum Pattern
+- Collision Resolution Deep Dive
+  - Chaining Analysis
+  - Open Addressing Analysis
+  - Worst Case O(n) Scenarios
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Dynamic_Programming
+
+- DP Fundamentals
+  - What is Dynamic Programming
+  - Overlapping Subproblems
+  - Optimal Substructure
+  - When to Use DP
+  - DP vs Greedy vs Divide & Conquer
+- Top-Down (Memoization)
+  - Recursion + Caching
+  - How to Identify State
+  - Memo Table
+  - Time & Space Complexity
+  - Stack Overflow Considerations
+- Bottom-Up (Tabulation)
+  - Iterative Approach
+  - Table Filling Order
+  - Space Optimization
+  - When to Prefer Over Memoization
+- 1D DP Problems
+  - Fibonacci
+  - Climbing Stairs
+  - Min Cost Climbing Stairs
+  - House Robber
+  - Coin Change (Minimum Coins)
+  - Longest Increasing Subsequence
+  - Decode Ways
+  - Word Break
+- 2D DP Problems (Grid)
+  - Unique Paths
+  - Minimum Path Sum
+  - Triangle
+  - Grid Traveller
+  - Cherry Pickup
+- String DP
+  - Longest Common Subsequence (LCS)
+  - Longest Palindromic Subsequence
+  - Edit Distance
+  - Longest Common Substring
+  - Palindrome Partitioning
+  - Regular Expression Matching
+  - Wildcard Matching
+- Knapsack Patterns
+  - 0/1 Knapsack
+  - Unbounded Knapsack
+  - Fractional Knapsack (Greedy)
+  - Subset Sum
+  - Equal Subset Sum Partition
+  - Target Sum
+  - Partition Equal K Subsets
+- Interval DP
+  - Matrix Chain Multiplication
+  - Burst Balloons
+  - Minimum Cost to Merge Stones
+- DP Optimization
+  - Space Optimization (1D Array)
+  - State Reduction
+  - Bitmask DP
+  - DP with Binary Search
+- DP Problem Identification
+  - Ask: Is there Optimal Substructure?
+  - Ask: Are there Overlapping Subproblems?
+  - Define State
+  - Define Transition
+  - Define Base Case
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Recursion_Backtracking
+
+- Recursion Fundamentals
+  - What is Recursion
+  - Base Case
+  - Recursive Case
+  - Call Stack
+  - Stack Frames
+  - Time & Space Analysis
+  - Recursion Tree Method
+- Recursion Patterns
+  - Linear Recursion
+  - Binary Recursion
+  - Tail Recursion
+  - Mutual Recursion
+- Backtracking Fundamentals
+  - What is Backtracking
+  - Decision Tree
+  - Explore → Backtrack → Unchoose
+  - When to Use Backtracking
+  - Backtracking vs DFS
+- Subsets Pattern
+  - Generate All Subsets
+  - Subsets with Duplicates
+  - Subsets of Size K
+- Permutations Pattern
+  - Generate All Permutations
+  - Permutations with Duplicates
+  - Permutations of Size K
+  - Next Permutation
+- Combinations Pattern
+  - Generate Combinations
+  - Combinations Sum
+  - Letter Combinations of Phone Number
+- Backtracking on Grid
+  - Word Search
+  - N-Queens
+  - Sudoku Solver
+  - Rat in a Maze
+- Backtracking Optimization
+  - Pruning Invalid States
+  - Early Termination
+  - Ordering Decisions
+  - Memoization with Backtracking
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Advanced_Data_Structures
+
+- Bit Manipulation
+  - Binary Number System
+  - Bit Operations (AND, OR, XOR, NOT, Shift)
+  - Common Bit Tricks
+    - Check if Number is Even/Odd
+    - Check if Power of 2
+    - Count Set Bits
+    - Get/Set/Clear ith Bit
+    - Reverse Bits
+  - Bitmask Techniques
+  - Applications in DP
+  - Applications in Graphs
+- Sparse Matrix
+  - Concept
+  - Representations (COO, CSR, CSC)
+  - Operations
+  - When to Use
+- Bloom Filter
+  - Concept
+  - Hash Functions
+  - False Positive Rate
+  - When to Use
+  - Applications
+- LRU Cache
+  - Concept
+  - Hash Map + Doubly Linked List
+  - Get Operation
+  - Put Operation
+  - O(1) Operations
+  - Applications
+- Skip List
+  - Concept
+  - Structure
+  - Search, Insert, Delete
+  - vs Balanced Tree
+  - Applications (Redis)
+- Segment Tree
+  - Concept
+  - Structure
+  - Build
+  - Query (Range Sum, Min, Max)
+  - Update
+  - Lazy Propagation
+  - When to Use
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+### Algorithm_Paradigms
+
+- Sorting Algorithms
+  - Bubble Sort
+    - Concept, Implementation, Complexity, When Stable
+  - Selection Sort
+    - Concept, Implementation, Complexity
+  - Insertion Sort
+    - Concept, Implementation, Complexity, When Useful
+  - Merge Sort
+    - Concept, Implementation, Complexity, Stable
+    - Divide and Conquer Pattern
+  - Quick Sort
+    - Concept, Implementation, Complexity
+    - Partition Schemes (Lomuto, Hoare)
+    - Worst Case Analysis
+  - Heap Sort
+    - Concept, Implementation, Complexity
+  - Counting Sort
+    - Concept, Implementation, Complexity
+    - When to Use (Small Range)
+  - Radix Sort
+    - Concept, Implementation, Complexity
+    - When to Use
+  - Bucket Sort
+    - Concept, Implementation, Complexity
+  - Sorting Comparison Table
+  - Stable vs Unstable
+  - In-place vs Not In-place
+  - Python/Dart Built-in Sort (Timsort)
+- Binary Search Variations
+  - Standard Binary Search
+  - Lower Bound (First Element >= Target)
+  - Upper Bound (First Element > Target)
+  - Binary Search on Answer
+  - Binary Search in Rotated Array
+  - Binary Search in 2D Matrix
+  - When to Use Binary Search
+  - Common Mistakes
+- Greedy Algorithms
+  - What is Greedy
+  - Greedy Choice Property
+  - Optimal Substructure
+  - When Greedy Works
+  - When Greedy Fails
+  - Activity Selection
+  - Fractional Knapsack
+  - Huffman Coding
+  - Job Sequencing
+  - Interval Problems
+- Divide and Conquer
+  - What is D&C
+  - Steps (Divide, Conquer, Combine)
+  - Merge Sort as Example
+  - Quick Sort as Example
+  - Closest Pair of Points
+  - Strassen's Matrix Multiplication
+  - vs Dynamic Programming
+- Problems_Practice
+  - Easy
+  - Medium
+  - Hard
+
+---
+
+## 00_2_DSA_Algorithms
+
+### Searching
+- Linear Search
+- Binary Search
+- Ternary Search
+- Jump Search
+- Exponential Search
+- Interpolation Search
+- Problems_Practice
+
+### Sorting
+- All Sorting Algorithms (Reference to 00_1)
+- Sorting Stability Analysis
+- Sorting in Practice
+- Problems_Practice
+
+### Mathematical
+- GCD & LCM
+- Prime Numbers
+  - Sieve of Eratosthenes
+  - Primality Testing
+- Modular Arithmetic
+- Fast Exponentiation
+- Factorial & Combinations
+- Pascals Triangle
+- Matrix Exponentiation
+- Problems_Practice
+
+### Geometric
+- Line Intersection
+- Convex Hull
+- Closest Pair of Points
+- Problems_Practice
+
+### Problems_By_Difficulty
+- Easy
+- Medium
+- Hard
+
+---
+
+## 00_3_System_Design
+
+### Fundamentals
+- Scalability Basics
+  - Vertical vs Horizontal Scaling
+  - Scale Up vs Scale Out
+  - When to Scale
+- Capacity Estimation
+  - QPS/TPS Calculations
+  - Storage Estimation
+  - Bandwidth Estimation
+  - Memory Estimation
+  - Example Calculations
+- Latency vs Throughput
+  - Definitions
+  - Trade-offs
+  - Common Latency Numbers
+- Consistency vs Availability vs Partition
+  - CAP Theorem
+  - Strong vs Eventual Consistency
+  - When to Choose What
+- Load Balancing
+  - What is Load Balancer
+  - Algorithms (Round Robin, Least Connections, IP Hash)
+  - L4 vs L7
+  - Health Checks
+
+### Components
+- Load Balancers
+  - Types
+  - Algorithms
+  - Placement
+  - HAProxy, Nginx, AWS ALB
+- API Gateways
+  - What is API Gateway
+  - Responsibilities
+  - Rate Limiting
+  - Authentication
+  - Logging
+  - Kong, AWS API Gateway
+- CDN
+  - What is CDN
+  - How it Works
+  - Cache Invalidation
+  - Edge Locations
+  - CloudFront, Cloudflare
+- Caches
+  - Why Cache
+  - Cache Strategies
+    - Cache Aside
+    - Read Through
+    - Write Through
+    - Write Behind
+  - Cache Invalidation
+  - Eviction Policies (LRU, LFU, FIFO)
+  - Distributed Caching
+  - Redis, Memcached
+- Message Queues
+  - Why Message Queues
+  - Decoupling
+  - Async Processing
+  - Retry & Dead Letter
+  - Kafka, RabbitMQ, SQS
+- Database Sharding
+  - What is Sharding
+  - Sharding Strategies
+    - Hash-based
+    - Range-based
+    - Directory-based
+  - Challenges
+    - Cross-shard Queries
+    - Resharding
+    - Join Operations
+- Replication
+  - What is Replication
+  - Master-Slave
+  - Master-Master
+  - Synchronous vs Asynchronous
+  - Failover
+  - Read Replicas
+- Microservices Decomposition
+  - When to Decompose
+  - Bounded Contexts
+  - Service Boundaries
+  - Data Ownership
+
+### Design_Patterns
+- Creational Patterns
+  - Singleton
+  - Factory Method
+  - Abstract Factory
+  - Builder
+  - Prototype
+- Structural Patterns
+  - Adapter
+  - Bridge
+  - Composite
+  - Decorator
+  - Facade
+  - Flyweight
+  - Proxy
+- Behavioral Patterns
+  - Chain of Responsibility
+  - Command
+  - Iterator
+  - Mediator
+  - Memento
+  - Observer
+  - State
+  - Strategy
+  - Template Method
+  - Visitor
+- Concurrency Patterns
+  - Producer-Consumer
+  - Read-Write Lock
+  - Thread Pool
+  - Future/Promise
+- Distributed Systems Patterns
+  - Circuit Breaker
+  - Bulkhead
+  - Retry
+  - Timeout
+  - Fallback
+  - Saga
+  - CQRS
+  - Event Sourcing
+  - Outbox
+  - Sidecar
+  - Ambassador
+  - Strangler Fig
+
+### Case_Studies
+- Design YouTube
+  - Requirements
+  - High-level Design
+  - Core Components
+  - Video Upload Flow
+  - Video Streaming
+  - Metadata Storage
+  - CDN for Thumbnails
+  - Scalability
+- Design Twitter
+  - Requirements
+  - High-level Design
+  - Feed Generation
+  - Fan-out on Write vs Read
+  - Timeline Storage
+  - Search
+  - Notifications
+- Design Chat System
+  - Requirements
+  - Real-time Messaging
+  - WebSocket vs Long Polling
+  - Message Storage
+  - Presence
+  - Group Chat
+  - Message Queue
+- Design URL Shortener
+  - Requirements
+  - Encoding Schemes
+  - Base62 Encoding
+  - Hash Collision Handling
+  - Analytics
+  - Scalability
+- Design Ride Sharing
+  - Requirements
+  - Geospatial Search
+  - Quadtree
+  - Google S2
+  - Matching Algorithm
+  - Real-time Tracking
+- Design Real-Time Analytics
+  - Requirements
+  - Data Ingestion
+  - Stream Processing
+  - Aggregation
+  - Storage
+  - Visualization
+  - Kafka + Flink/Spark
+
+---
+
+## Daily_Schedule_Template
+
+- Morning (2 hrs): Learn New Concept
+- Afternoon (2 hrs): Solve Problems
+- Evening (1 hr): Review & Revise
+- Weekly: Mock Interviews, Weak Areas
+
+---
+
+## Progress_Tracking
+
+- Topic Completion %
+- Problems Solved Count
+- Weak Areas List
+- Revision Schedule
+
+---
+
+## Resource_Links
+
+- Books
+- Online Courses
+- YouTube Channels
+- Practice Platforms
+- Cheat Sheets
+```

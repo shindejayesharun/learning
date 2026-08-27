@@ -1,0 +1,1535 @@
+```markdown
+# 02_DART_CORE - Master Index
+
+---
+
+## 02_1_Dart_Basics
+
+### Variables_Data_Types
+- Variables
+  - var Keyword
+  - Type Annotations
+  - Dynamic vs var
+  - Late Initialization (late)
+  - Final Variables (final)
+  - Const Variables (const)
+  - Null-aware Assignment (??=)
+  - Multiple Declarations
+  - Naming Conventions
+- Primitive Data Types
+  - int
+    - 64-bit (Native)
+    - Arbitrary Precision (Web)
+    - Operations
+    - Bit Operations
+    - Parsing (int.parse, int.tryParse)
+  - double
+    - 64-bit IEEE 754
+    - Special Values (NaN, Infinity)
+    - Precision Issues
+    - Parsing
+  - num (Supertype)
+    - int and double Both Extend num
+    - When to Use num
+  - bool
+    - true and false
+    - Truthy/Falsy (Not in Dart)
+    - Must Be Explicit Bool in Conditions
+  - String
+    - Unicode
+    - UTF-16 Code Units
+    - Immutability
+    - Raw Strings (r'')
+    - Multi-line Strings (''' or """)
+    - String Interpolation ($var, ${expr})
+    - Adjacent String Literals
+  - Symbol
+    - #symbolName
+    - Rarely Used
+- Type Checking
+  - runtimeType Property
+  - is Keyword
+  - is! Keyword
+  - as Keyword (Type Cast)
+  - Type Cast vs Type Check
+- Type Conversion
+  - int.toString()
+  - double.toString()
+  - int.parse()
+  - double.parse()
+  - num.toInt()
+  - num.toDouble()
+  - .tryParse() vs .parse()
+  - Safe Conversion Patterns
+- Null Safety Basics
+  - Non-nullable by Default
+  - Nullable Types (Type?)
+  - Null Awareness Operators
+  - Late Variables
+  - Required Keyword
+
+### Functions_Closures
+- Function Definition
+  - Named Function Syntax
+  - Return Type
+  - Void Return Type
+  - Implicit Return (Arrow =>)
+  - Function Body
+- Parameters
+  - Required Positional
+  - Optional Positional ([])
+  - Default Values
+  - Named Parameters ({})
+  - Required Named Parameters (required)
+  - Default Named Values
+  - Mixing Positional and Named
+  - Parameter Order Rules
+- Function Types
+  - Function as Type
+  - typedef (Legacy)
+  - Inline Function Types
+  - Return Function from Function
+  - Function as Parameter
+- Anonymous Functions (Closures)
+  - (parameters) { body }
+  - (parameters) => expression
+  - When to Use Arrow vs Block Body
+- Closures
+  - What is Closure in Dart
+  - Capturing Variables
+  - Variable Binding (Captured by Reference)
+  - Closure Variable Mutation
+  - Use Cases
+- First-Class Functions
+  - Assign to Variable
+  - Store in List/Map
+  - Pass as Argument
+  - Return from Function
+- Main Function
+  - main()
+  - main(List<String> args)
+  - Entry Point
+- Top-level vs Local Functions
+  - Scope Differences
+  - Closures from Local Functions
+  - Recursion in Local Functions
+
+### Control_Flow
+- If-Else Statements
+  - if Statement
+  - if-else Statement
+  - if-else if-else Chain
+  - Nested if
+  - No Ternary for Statements (Only Expressions)
+- Conditional Expressions
+  - Ternary (condition ? a : b)
+  - If-null (a ?? b)
+  - Null-aware Assignment (a ??= b)
+  - Comparison with Other Languages
+- For Loops
+  - Standard for Loop
+    - for (init; condition; update)
+    - When to Use
+  - for-in Loop
+    - for (var item in iterable)
+    - Iterating Collections
+  - forEach() Method
+    - list.forEach((item) {})
+    - No break/continue
+    - vs for-in
+- While Loops
+  - while Loop
+  - do-while Loop
+  - Infinite Loop Patterns
+- Break and Continue
+  - break Statement
+  - continue Statement
+  - Labeled break/continue
+    - outerLoop: for ...
+    - break outerLoop
+    - Use Cases
+- Switch Statement
+  - Basic Syntax
+  - case Clauses
+  - default Clause
+  - break Required (No Fall-through)
+  - Empty case (Fall-through Allowed)
+  - continue as Jump to Case Label
+  - Switch Expressions (Dart 3)
+- Assert
+  - assert(condition)
+  - assert(condition, message)
+  - Only Runs in Debug Mode
+  - When to Use
+- Pattern Matching in Control Flow
+  - if (case ...) (Dart 3)
+  - switch with Patterns (Dart 3)
+  - for with Patterns (Dart 3)
+
+### Classes_Objects
+- Class Definition
+  - class Keyword
+  - Class Body
+  - Members
+- Objects/Instances
+  - Creating Objects (Constructor Call)
+  - new Keyword (Optional)
+  - Object Identity
+- Instance Variables (Fields)
+  - Declaration
+  - Default Values
+  - Nullable Fields
+  - late Fields
+  - final Fields
+  - Implicit Getters and Setters
+- Constructors
+  - Default Constructor
+  - Named Constructors
+    - ClassName.named()
+    - Multiple Constructors
+    - Redirecting Constructors
+  - Parameterized Constructors
+    - Positional Parameters
+    - Named Parameters
+    - this. Parameter Syntax
+    - this.field Syntax
+  - Const Constructors
+    - const ClassName()
+    - All Fields Must Be final
+    - Compile-time Constants
+    - Canonical Instances
+  - Factory Constructors
+    - factory Keyword
+    - Cannot Use this
+    - Must Return Instance
+    - Use Cases (Caching, Subtype Return)
+  - Redirecting Constructors
+    - : this.otherConstructor()
+- this Keyword
+  - Refers to Current Instance
+  - Disambiguate Parameters
+  - this() for Constructor Chaining
+- Object Creation Process
+  - Memory Allocation
+  - Instance Variable Initialization
+  - Constructor Body
+  - Order Matters
+
+### Constructors
+- Default Constructor
+  - No-arg Constructor
+  - When Implicitly Created
+- Generative Constructors
+  - Standard Constructor
+  - Initializing Formals (this.x)
+  - Initializer List
+    - : field = value
+    - Before Constructor Body
+    - Use Cases (Validation, final Fields, Super)
+    - assert in Initializer List
+- Named Constructors
+  - Syntax
+  - Common Patterns
+    - fromJson
+    - fromString
+    - copyWith
+    - unnamed / private
+- Factory Constructors
+  - Declaration
+  - Return Requirement
+  - Caching/Singleton Pattern
+  - Parsing Pattern (fromJson)
+  - Returning Subtype
+  - vs Static Methods
+- Const Constructors
+  - Declaration
+  - Requirements (final fields)
+  - Creating Const Instances
+  - Canonical Instances (== Same)
+  - Use in Flutter (const Widgets)
+  - Const Lists and Maps
+- Redirecting Constructors
+  - Syntax (: this.other())
+  - Use Cases
+- Super Constructors
+  - Implicit super()
+  - Explicit super() Call
+  - super.parameter
+  - Super in Initializer List
+
+### Collections
+- Lists
+  - List Types
+    - List<E> (Growable)
+    - Fixed-length List (List.filled)
+  - Creating Lists
+    - Literal []
+    - List()
+    - List.filled()
+    - List.generate()
+    - List.of()
+    - List.unmodifiable()
+  - Properties
+    - length
+    - isEmpty / isNotEmpty
+    - first / last
+    - reversed
+  - Methods
+    - add()
+    - addAll()
+    - insert()
+    - insertAll()
+    - remove()
+    - removeAt()
+    - removeLast()
+    - removeWhere()
+    - clear()
+    - indexOf()
+    - lastIndexOf()
+    - contains()
+    - sublist()
+    - getRange()
+    - shuffle()
+    - sort()
+    - asMap()
+  - List Operators
+    - []
+    - []=
+    - +
+    - == (Element-wise Not Built-in)
+  - Spread Operator (...)
+    - In List Literals
+    - Null-aware Spread (...?)
+    - Nested Spreads
+  - Collection if/for
+    - [if (condition) item]
+    - [for (var x in list) transform(x)]
+  - Unmodifiable Lists
+    - List.unmodifiable()
+    - const []
+- Sets
+  - Set Types
+    - Set<E>
+    - LinkedHashSet (Default, Maintains Order)
+    - HashSet (No Order Guarantee)
+  - Creating Sets
+    - Literal {}
+    - Set()
+    - Set.from()
+    - Set.of()
+    - Set.unmodifiable()
+  - Properties
+    - length
+    - isEmpty / isNotEmpty
+    - first / last
+  - Methods
+    - add()
+    - addAll()
+    - remove()
+    - removeWhere()
+    - clear()
+    - contains()
+    - containsAll()
+    - intersection()
+    - union()
+    - difference()
+    - lookup()
+  - Set Operators
+    - | (union)
+    - & (intersection)
+    - - (difference)
+  - When to Use Set vs List
+    - Unique Elements
+    - O(1) Contains Check
+    - No Duplicates
+- Maps
+  - Map Types
+    - Map<K, V>
+    - LinkedHashMap (Default, Maintains Order)
+    - HashMap (No Order Guarantee)
+  - Creating Maps
+    - Literal {key: value}
+    - Map()
+    - Map.from()
+    - Map.of()
+    - Map.fromEntries()
+    - Map.unmodifiable()
+  - Properties
+    - length
+    - isEmpty / isNotEmpty
+    - keys
+    - values
+    - entries
+  - Methods
+    - operator []
+    - operator []=
+    - putIfAbsent()
+    - update()
+    - remove()
+    - removeWhere()
+    - clear()
+    - containsKey()
+    - containsValue()
+    - forEach()
+    - map()
+    - addEntries()
+    - updateAll()
+  - Map Operators
+    - Spread in Map Literals
+    - Null-aware Spread
+    - if/for in Map Literals
+- Iterable
+  - What is Iterable
+  - Lazy vs Eager
+  - Iterable vs List
+  - Methods
+    - map()
+    - where() / whereType()
+    - expand()
+    - fold()
+    - reduce()
+    - every()
+    - any()
+    - firstWhere() / lastWhere()
+    - singleWhere()
+    - take() / takeWhile()
+    - skip() / skipWhile()
+    - join()
+    - toList()
+    - toSet()
+    - toMap()
+    - forEach()
+    - length (May Iterate)
+  - Chaining Operations
+  - Custom Iterables
+    - Implementing Iterable
+    - Iterator Class
+- Collection Comparison
+  - List vs Set vs Map
+  - When to Use Which
+  - Performance Characteristics
+
+---
+
+## 02_2_Dart_Intermediate
+
+### Inheritance_Mixins
+- Inheritance Fundamentals
+  - extends Keyword
+  - Single Inheritance Only
+  - Superclass Access (super)
+  - Subtype Relationship
+  - is Check
+- Method Overriding
+  - @override Annotation
+  - Covariant Return Types
+  - override Keyword (Dart 3.12+ Preview)
+  - Calling Super Method
+- super Keyword
+  - super.method()
+  - super in Constructors
+  - Super in Initializer List
+- Preventing Override
+  - No Built-in Way (Dart Philosophy)
+  - Workarounds
+- Mixins Fundamentals
+  - What is Mixin
+  - mixin Keyword
+  - with Keyword
+  - Multiple Mixins
+  - Mixin Application Order
+- Mixin Class
+  - mixin class Keyword (Dart 3)
+  - Can Be Used as Mixin or Class
+  - When to Use
+- Mixin Constraints
+  - on Keyword
+  - Restricting Where Mixin Can Be Used
+  - Accessing Super Class Members
+  - Multiple on Clauses
+- Mixin Methods
+  - Regular Methods
+  - Abstract Methods in Mixin
+  - Calling super in Mixin
+  - Linearization of super
+- Mixin vs Inheritance vs Interface
+  - When to Use Mixin
+  - When to Use Inheritance
+  - When to Use Interface
+  - Comparison Table
+- Practical Mixin Patterns
+  - Logging Mixin
+  - Validation Mixin
+  - Serialization Mixin
+  - Disposable Mixin
+  - Equality Mixin
+
+### Interfaces_Abstract_Classes
+- Dart's Implicit Interface
+  - Every Class Defines Interface
+  - implements Keyword
+  - Must Implement All Members
+  - No extends, Only implements
+- implements Keyword
+  - Syntax
+  - Implementing Multiple Interfaces
+  - Implementing Class vs Interface
+  - Difference from extends
+- Abstract Classes
+  - abstract Keyword
+  - Cannot Instantiate
+  - Can Have Concrete Methods
+  - Can Have Abstract Methods (No Body)
+  - Factory Constructors in Abstract Classes
+- Abstract Methods
+  - No Method Body
+  - Must Be Overridden
+  - In Abstract or Regular Class
+- Interface vs Abstract Class
+  - Interface: Contract Only
+  - Abstract Class: Contract + Partial Implementation
+  - Multiple Interfaces vs Single Inheritance
+  - When to Use Which
+- Comparison
+  - extends vs implements
+  - Abstract Class vs Mixin
+  - Interface vs Mixin
+  - Decision Matrix
+
+### Generics
+- What Are Generics
+  - Parameterized Types
+  - Type Safety
+  - Code Reuse
+  - Eliminate Casts
+- Generic Classes
+  - class Box<T> {}
+  - Multiple Type Parameters
+  - Type Parameter Constraints
+- Generic Functions
+  - T function<T>(T value) {}
+  - Inferred Type Arguments
+  - Explicit Type Arguments
+- Type Parameter Constraints
+  - extends Keyword
+  - T extends SomeClass
+  - Multiple Constraints
+  - Using Constraint Type in Body
+- Generic Collections
+  - List<String>
+  - Map<String, int>
+  - Set<int>
+  - Why Not Raw Types
+- Bounded Generics
+  - Upper Bounds
+  - Using Type Parameter Methods
+- Generic Methods in Classes
+  - Instance Methods with Type Params
+  - Static Methods with Type Params
+- Limitations
+  - No Lower Bounds
+  - No Type Variance Annotations (Yet)
+  - Runtime Type Erasure
+- Practical Examples
+  - Repository<T>
+  - Result<T, E>
+  - Either<L, R>
+  - Response<T>
+  - PaginatedResult<T>
+
+### Extension_Methods
+- What Are Extensions
+  - Add Methods to Existing Types
+  - No Modification to Original
+  - Static Dispatch
+- Extension Syntax
+  - extension Name on Type {}
+  - Extension on Specific Type
+  - Extension Methods
+  - Extension Properties (Getters/Setters)
+- Extension on Nullable Types
+  - extension on String? {}
+  - Null-aware Calls
+- Extension Methods as Properties
+  - Getter Syntax
+  - Setter Syntax
+- Generic Extensions
+  - extension on Iterable<T> {}
+  - Using T in Extension Body
+- Extension Conflicts
+  - When Multiple Extensions Define Same Method
+  - Resolution Order
+  - Hiding with Import Prefix
+- Static Extensions (Dart 3)
+  - Extension Types
+  - Static Dispatch Context
+- Practical Examples
+  - String Extensions
+    - capitalize
+    - toBool
+    - isEmail
+    - isUrl
+  - Num Extensions
+    - toCurrency
+    - toFileSize
+    - between
+    - clamp
+  - DateTime Extensions
+    - isToday
+    - isYesterday
+    - format
+  - Iterable Extensions
+    - groupBy
+    - chunk
+    - distinctBy
+    - unzip
+  - BuildContext Extensions (Flutter)
+- When to Use vs Avoid
+  - Good Use Cases
+  - Bad Use Cases
+  - vs Utility Functions
+  - vs Subclassing
+
+### Enumerations
+- Enum Basics (Dart 2)
+  - enum Keyword
+  - Enum Values
+  - Enum.index
+  - Enum.values
+  - switch on Enum
+  - Enum in Collections
+- Enhanced Enums (Dart 2.17+)
+  - Enum with Fields
+  - Enum with Constructors
+  - Enum with Methods
+  - Const Constructor Requirement
+  - Implementing Interfaces
+- Enum Properties
+  - name (Dart 2.15+)
+  - index
+  - values
+- Enum Methods
+  - Custom Methods
+  - Override toString()
+  - Static Helper Methods
+- Enum in Switch
+  - Exhaustive Checking
+  - No default Needed
+  - Pattern Matching (Dart 3)
+- Enum in Flutter
+  - Theme Enums
+  - State Enums
+  - Button Type Enums
+- Practical Examples
+  - Status Enum
+  - HTTP Method Enum
+  - Priority Enum
+  - Result Type Enum
+  - Color Enum with Hex
+- Enum vs Sealed Class
+  - When to Use Which
+  - Enum: Fixed Set of Values
+  - Sealed: More Flexible Subtypes
+
+### Exceptions
+- Exception Hierarchy
+  - Exception Class
+  - Error Class
+  - Difference Exception vs Error
+  - Built-in Exception Types
+    - FormatException
+    - TimeoutException
+    - StateError
+    - RangeError
+    - ArgumentError
+    - UnsupportedError
+    - ConcurrentModificationError
+- Throwing Exceptions
+  - throw Keyword
+  - throw Exception('message')
+  - throw 'string' (Error, Not Exception)
+  - throwing Custom Objects
+  - Re-throwing (rethrow)
+- try-catch Block
+  - Basic Syntax
+  - Catching Specific Type
+  - on Keyword
+  - Multiple catch Blocks
+  - Catch All
+  - Stack Trace (stackTrace)
+- try-catch-finally
+  - finally Always Runs
+  - Cleanup Code
+  - Even with return
+- try-on-catch-finally
+  - on ExceptionType catch (e)
+  - Order Matters
+- Custom Exceptions
+  - Extending Exception
+  - Adding Properties
+  - Adding Methods
+  - Exception Hierarchy Design
+- Exception Best Practices
+  - Be Specific
+  - Don't Catch All Silently
+  - Don't Use for Control Flow
+  - Provide Useful Messages
+  - Log Exceptions
+- AssertionError
+  - assert Throws
+  - Debug vs Release
+- Never Type
+  - Return Type for Functions That Never Return
+  - throw Always Returns Never
+  - infinite loops Return Never
+
+### Libraries_Packages
+- Library Organization
+  - library Directive
+  - part Directive
+  - part of Directive
+  - When to Use parts
+  - Modern Approach (Prefer Files)
+- Import Statements
+  - import 'package:...'
+  - import 'dart:...'
+  - show Keyword
+  - hide Keyword
+  - as Keyword (Prefix)
+  - Deferred Imports
+    - import '...' deferred as name;
+    - name.loadLibrary()
+    - When to Use
+- Export Statements
+  - export 'file.dart';
+  - export with show/hide
+  - Barrel Files
+  - Library Facade Pattern
+- Package Structure
+  - lib/
+  - src/ (Implementation Files)
+  - test/
+  - pubspec.yaml
+  - example/
+- pubspec.yaml
+  - name
+  - version
+  - description
+  - environment (sdk)
+  - dependencies
+  - dev_dependencies
+  - dependency_overrides
+- Pub Commands
+  - pub get
+  - pub upgrade
+  - pub outdated
+  - pub deps
+  - pub publish
+  - pub add
+  - pub remove
+- Packages vs Libraries
+  - Library: Single Dart File
+  - Package: Collection of Libraries
+  - When to Create Package
+
+---
+
+## 02_3_Dart_Advanced
+
+### Null_Safety_Deep_Dive
+- Null Safety Introduction
+  - What Problem It Solves
+  - Sound Null Safety
+  - Non-nullable by Default
+  - Migration History
+- Nullable Types
+  - Type? Syntax
+  - What Nullable Means
+  - Using Nullable Variables
+- Non-nullable Types
+  - Must Be Initialized
+  - Cannot Be Null
+  - Compiler Enforcement
+- Null Awareness Operators
+  - ?. (Null-aware Access)
+  - ?? (Null Coalescing)
+  - ??= (Null-aware Assignment)
+  - ?.. (Null-aware Cascade)
+  - ! (Null Assertion / Bang Operator)
+    - When to Use
+    - Risks
+    - Runtime Error
+- Late Variables
+  - late Keyword
+  - late final
+  - Guaranteed Initialization
+  - Lazy Initialization
+  - When to Use
+  - Pitfalls
+- Required Named Parameters
+  - required Keyword
+  - Before Null Safety (optional)
+  - After Null Safety (explicit required)
+- Null Safety and Collections
+  - List<String?> vs List<String>?
+  - nullable element vs nullable list
+  - Operations on Nullable Collections
+- Null Safety and Generics
+  - Type? in Generics
+  - Nullable Type Parameters
+- Null Safety and this.field
+  - Initializing Formal Parameters
+  - Nullable Fields
+- Null Safety and Constructors
+  - Const Constructors
+  - Factory Constructors
+  - Redirecting Constructors
+- Null Safety and Override
+  - Covariant Return Types
+  - Parameter Nullability
+- Common Null Safety Patterns
+  - Early Return
+  - Default Value
+  - Nullable with Empty Default
+  - Value Objects
+- Migration Considerations
+  - Mixed Mode Programs
+  - Sound vs Unsound
+  - Analyzing Code
+
+### Streams_Async_Await
+- Asynchronous Programming Overview
+  - Why Async
+  - Dart's Async Model
+  - Single-threaded Event Loop
+  - Futures and Streams
+- Futures
+  - What is Future
+  - Future<T> Type
+  - Future.value()
+  - Future.error()
+  - Future.delayed()
+  - Future.wait()
+  - Future.any()
+  - Future.microtask()
+- async and await
+  - async Function Modifier
+  - await Expression
+  - How It Works (Suspends, Not Blocks)
+  - Return Value
+  - Error Handling with try-catch
+  - async Functions Always Return Future
+- then() and catchError()
+  - Future.then()
+  - Future.catchError()
+  - Future.whenComplete()
+  - Chaining
+  - vs async/await
+- Error Handling in Async
+  - try-catch with await
+  - catchError()
+  - Future.error()
+  - Uncaught Errors
+  - Zone Error Handling
+- Streams Fundamentals
+  - What is Stream
+  - Stream<T> Type
+  - Single Subscription vs Broadcast
+  - Events (Data, Error, Done)
+- Creating Streams
+  - Stream.fromIterable()
+  - Stream.periodic()
+  - Stream.fromFuture()
+  - Stream.value()
+  - Stream.empty()
+  - Stream.error()
+  - async* Generator
+  - StreamController
+- StreamController
+  - Creating Controller
+  - Adding Events (add, addError, close)
+  - Stream Property
+  - sink Property
+  - onListen Callback
+  - onPause / onResume / onCancel
+  - Single Subscription vs Broadcast
+  - Closing Controller
+- Listening to Streams
+  - listen() Method
+    - onData
+    - onError
+    - onDone
+    - cancelOnError
+  - Subscription Object
+    - pause()
+    - resume()
+    - cancel()
+- Stream Transformation
+  - map()
+  - where()
+  - expand()
+  - take()
+  - takeWhile()
+  - skip()
+  - skipWhile()
+  - distinct()
+  - toList()
+  - toSet()
+  - length (Future)
+  - Single Subscription vs Broadcast Requirements
+- async* and yield
+  - async* Function
+  - yield Keyword
+  - yield* (Delegating)
+  - Recursive async*
+  - vs StreamController
+- Broadcast Streams
+  - StreamController.broadcast()
+  - Multiple Listeners
+  - Events Before Listen (Lost)
+  - Use Cases
+- Stream Utilities (dart:async)
+  - StreamGroup
+  - StreamTransformer
+  - StreamSubscription
+- Practical Stream Patterns
+  - Search with Debounce
+  - Progress Updates
+  - Real-time Data
+  - Event Bus
+  - State Streams
+- Streams in Flutter
+  - StreamBuilder
+  - BLoC Pattern
+  - RxDart (Concepts)
+- Common Mistakes
+  - Unsubscribed Streams (Memory Leak)
+  - Broadcasting to No Listener
+  - Async Gap (Missing await)
+  - Sync Inside Async
+
+### Futures_Completers
+- Future Deep Dive
+  - Future States (Uncompleted, Completed with Value, Completed with Error)
+  - Future Chain
+  - Microtask Queue
+  - Event Queue
+  - Scheduling Order
+- Completer<T>
+  - What is Completer
+  - Completer()
+  - completer.future
+  - completer.complete(value)
+  - completer.completeError(error)
+  - completer.isCompleted
+  - When to Use vs async/await
+- Practical Completer Use Cases
+  - Bridging Callback APIs
+  - Testing
+  - Manual Future Control
+  - Integration with StreamController
+- Future Timeout
+  - Future.timeout()
+  - TimeoutException
+  - Practical Patterns
+- Future Scheduling
+  - Future.microtask()
+  - Future.sync()
+  - Future(() {})
+  - scheduleMicrotask()
+- Zone (Advanced)
+  - Zone Concept
+  - runZoned()
+  - Error Handling
+  - Zone Values
+  - Zone Fork
+  - When to Use
+
+### Isolates_Concurrency
+- Dart Concurrency Model
+  - Single Threaded by Default
+  - Event Loop
+  - No Shared Memory Between Isolates
+  - Why Isolates (Not Threads)
+- What is Isolate
+  - Separate Memory Heap
+  - No Shared State
+  - Communication via Messages
+  - Own Event Loop
+- Isolate.spawn()
+  - Basic Syntax
+  - Entry Point Function
+  - Sending Message
+  - Receiving Message
+  - Receiving Port
+  - Limitations (Single Message)
+- Isolate.spawnUri()
+  - Spawning from URI
+  - When to Use
+- ReceivePort
+  - Creating Port
+  - listen() Callback
+  - first Property (Future)
+  - close()
+- SendPort
+  - Obtained from ReceivePort
+  - send() Method
+  - Sending to Another Isolate
+- Bidirectional Communication
+  - Two ReceivePorts
+  - Exchanging SendPorts
+  - Request-Response Pattern
+- compute() Function
+  - Simplified Isolate API
+  - Single Computation
+  - Return Value
+  - When to Use vs spawn
+  - Limitations
+- Complex Isolate Patterns
+  - Long-running Worker Isolate
+  - Multiple Messages
+  - Isolate Pool
+  - Stream Between Isolates
+- Isolate.exit()
+  - Clean Shutdown
+  - Sending Final Message
+- Practical Use Cases
+  - Image Processing
+  - JSON Parsing (Large)
+  - Cryptographic Operations
+  - File Processing
+  - Heavy Computation
+- Isolates in Flutter
+  - compute() for Widget Work
+  - Background Parsing
+  - Isolate in BLoC
+  - Isolate for Image Processing
+- Common Pitfalls
+  - Sending Non-sendable Objects
+  - Closure Capture Issues
+  - Not Closing Ports
+  - Memory Leaks
+  - Debug Mode Performance
+- Isolate Debugging
+  - DevTools Isolate View
+  - Logging
+  - Error Handling
+- Isolate vs Thread
+  - Comparison Table
+  - When to Use Which
+
+### Dart_FFI
+- What is FFI
+  - Foreign Function Interface
+  - Call C/C++ from Dart
+  - No Wrappers Needed
+  - Performance Critical Code
+- FFI Setup
+  - dart:ffi Library
+  - Dynamic Library Loading
+  - DynamicLibrary.open()
+  - Platform-specific Paths
+- Basic Types Mapping
+  - Dart int ↔ C int/int32_t/int64_t
+  - Dart double ↔ C double
+  - Dart Pointer ↔ C pointers
+  - Dart Void ↔ C void
+  - Dart Uint8 ↔ C uint8_t
+  - Type Sizes and Alignment
+- Pointer<T>
+  - Creating Pointers
+  - Pointer<T>.fromAddress()
+  - Pointer.address
+  - Pointer.value (Dereference)
+  - Pointer.elementAt()
+  - Pointer.cast()
+  - Pointer.asFunction()
+- Memory Allocation
+  - malloc.alloc()
+  - calloc()
+  - malloc.free()
+  - Memory Leaks
+  - Using Extension Methods
+- Calling C Functions
+  - Looking Up Function
+  - Function Type Definition
+  - asFunction<F>()
+  - Calling with Dart Types
+  - Return Types
+- Structs
+  - Struct Class in Dart
+  - @Packed() Annotation
+  - Field Annotations
+  - Nested Structs
+  - Struct Pointers
+  - Array Fields in Structs
+  - Anonymous Structs
+- Callbacks
+  - Dart Function → C Function Pointer
+  - NativeCallable.isolateLocal
+  - NativeCallable.listener
+  - Closure Context
+  - Lifetime Management
+- Strings
+  - char* ↔ String
+  - Utf8.toUtf16()
+  - Pointer<Utf8>.toDartString()
+  - String to Utf8 Pointer
+  - Memory Management for Strings
+- Arrays
+  - Pointer as Array
+  - elementAt() Access
+  - asTypedList()
+  - Passing Arrays to C
+- Practical Examples
+  - Calling C Math Functions
+  - C Struct Manipulation
+  - C Callback to Dart
+  - File Operations via C
+  - Custom C Library Integration
+- FFI in Flutter
+  - Platform Channel vs FFI
+  - When to Use FFI
+  - FFI Plugin Development
+  - Cross-platform Considerations
+- Common Pitfalls
+  - Memory Leaks
+  - Type Mismatches
+  - Alignment Issues
+  - Null Pointers
+  - Isolate Safety
+- FFI Best Practices
+  - RAII Pattern
+  - Extension Methods for Safety
+  - Error Handling
+  - Platform Abstraction
+
+### Callables_Invocations
+- Callable Classes
+  - call() Method
+  - Making Objects Callable
+  - Syntax: object()
+  - vs Regular Method
+- Practical Use Cases
+  - Configuration Objects
+  - Middleware
+  - Transformers
+  - Validators
+- Function Class
+  - Function Type
+  - apply() Method
+  - Generic Call
+- Invocation Class
+  - noSuchMethod()
+  - Invocation Object
+  - Member Name
+  - Arguments
+  - Implementing Dynamic Dispatch
+
+### Zone_Error_Handling
+- What is Zone
+  - Execution Context
+  - Error Handling Scope
+  - Value Storage
+  - Callback Registration
+- Zone Hierarchy
+  - Root Zone
+  - Forked Zones
+  - Zone Values Inheritance
+- runZoned()
+  - Basic Usage
+  - onError Callback
+  - zoneValues
+  - zoneSpecification
+- Zone Error Handling
+  - Catching Uncaught Errors
+  - Error Boundaries
+  - Global Error Handler Pattern
+- Zone Values
+  - Storing Context
+  - zone[key]
+  - Practical Uses (Logging, Tracing)
+- Zone Specification
+  - Custom Behavior
+  - Intercepting Calls
+  - Advanced Use Cases
+- Practical Patterns
+  - Global Error Handler
+  - Request Tracing
+  - Logging Context
+  - Timeout Zones
+- When to Use Zones
+  - Error Handling
+  - Context Propagation
+  - Testing
+  - Advanced Scenarios
+
+---
+
+## 02_4_Dart_3_Modern_Features
+
+### Records
+- What are Records
+  - Anonymous Immutable Value Types
+  - Positional Fields
+  - Named Fields
+  - No Extends
+  - No Mutability
+- Record Syntax
+  - Positional Record: (int, String)
+  - Named Record: ({int x, int y})
+  - Mixed: (int, {String name})
+  - Single Field: (int,) (Trailing Comma)
+- Record Types
+  - Type Annotation
+  - Record Fields as Types
+  - Generic Records
+- Accessing Fields
+  - Positional: $1, $2, $3...
+  - Named: record.name
+  - Destructuring (in Patterns)
+- Record Equality
+  - Structural Equality
+  - Field-by-field Comparison
+  - == and hashCode
+- Record in Collections
+  - Map Keys
+  - Set Elements
+  - List Contains
+- Record vs Class
+  - When to Use Record
+  - When to Use Class
+  - Comparison Table
+- Record vs Tuple (Other Languages)
+- Practical Examples
+  - Multiple Return Values
+  - Composite Keys
+  - Configuration Pairs
+  - Error Results
+  - Positional Data
+- Records in Flutter
+  - Widget Config
+  - Theme Data
+  - Navigation Arguments
+
+### Pattern_Matching
+- What is Pattern Matching
+  - Matching Values Against Patterns
+  - Destructuring
+  - Type Checking + Casting
+  - Binding Variables
+- Pattern Types
+  - Constant Pattern
+  - Variable Pattern
+  - Wildcard Pattern (_)
+  - Type Test Pattern
+  - Cast Pattern
+  - Null-check Pattern
+  - Logical Patterns (&&, ||, !)
+  - Relational Patterns (<, >, <=, >=)
+  - List Pattern
+  - Map Pattern
+  - Record Pattern
+  - Object Pattern
+- Patterns in if Statements
+  - if (case pattern) {}
+  - Guard Clauses
+  - Combined with Logical Operators
+- Patterns in switch
+  - switch (expression) { case pattern: }
+  - Exhaustive Checking
+  - Default Not Needed if Exhaustive
+  - Switch Expressions
+  - Pattern Guards (when)
+- Patterns in for Loops
+  - for (var (a, b) in pairs)
+  - Destructuring in Iteration
+- Patterns in Variable Declaration
+  - var (name, age) = getPerson();
+  - Destructuring Assignment
+- Patterns in catch
+  - catch (e) vs on Pattern
+- Destructuring
+  - Lists
+  - Maps
+  - Records
+  - Classes (Object Pattern)
+  - Nested Destructuring
+- Refutable vs Irrefutable Patterns
+  - Irrefutable: Always Matches
+  - Refutable: May Not Match
+  - Where Each is Allowed
+- Practical Examples
+  - JSON Parsing
+  - State Matching
+  - Error Handling
+  - UI State
+  - API Response Handling
+
+### Sealed_Classes
+- What are Sealed Classes
+  - Restricted Hierarchy
+  - All Subtypes Known at Compile Time
+  - Cannot Be Extended Outside Library
+- Sealed Class Syntax
+  - sealed class Keyword
+  - Subclasses (in Same Library)
+  - Direct Subtypes Only
+- Sealed vs Abstract
+  - Sealed: Known Subtypes
+  - Abstract: Unknown Subtypes
+  - When to Use Which
+- Exhaustive Checking
+  - switch on Sealed Class
+  - No default Needed
+  - Compiler Enforces
+  - Adding New Subtype = Compile Error
+- Sealed Classes with Records
+  - Sealed Class as Base
+  - Records as Leaf Types
+  - Pattern Matching on Sealed
+- Sealed vs Enum
+  - Enum: No Fields (or Simple Fields)
+  - Sealed: Complex Subtypes
+  - When to Use Which
+- Sealed vs Regular Class
+  - Sealed: Closed Hierarchy
+  - Regular: Open Hierarchy
+- Practical Examples
+  - Result Type (Success, Failure, Loading)
+  - Network State
+  - Auth State
+  - UI State
+  - Command Pattern
+  - Event Types
+- Sealed Classes in Flutter
+  - State Management (BLoC States)
+  - Navigation States
+  - Form States
+  - Async Operation States
+
+### Class_Modifiers
+- Overview of Class Modifiers
+  - Dart 3.0+ Modifiers
+  - Why Modifiers
+  - Modifier Combinations
+- base Modifier
+  - Base Class
+  - Can Be Extended, Not Implemented
+  - Subclass Can Be Further Extended
+  - Use Cases
+- interface Modifier
+  - Interface Class
+  - Can Be Implemented, Not Extended
+  - All Members Are Interface
+  - Use Cases
+- final Modifier
+  - Final Class
+  - Cannot Be Extended or Implemented
+  - Leaf Class
+  - Use Cases
+- sealed Modifier
+  - (Covered in Sealed Classes)
+- mixin Modifier (Class)
+  - mixin class
+  - Can Be Used as Both
+- Modifier Combinations
+  - base interface
+  - base mixin
+  - final interface
+  - Allowed Combinations
+  - Disallowed Combinations
+- Modifier Summary Table
+- When to Use Which Modifier
+  - Decision Flowchart
+  - Practical Guidelines
+
+### Macros_Preview
+- What are Macros
+  - Compile-time Code Generation
+  - Dart 3.x Preview
+  - Current Status
+- Types of Macros
+  - Declaration Macros
+  - Definition Macros
+- Built-in Macro Examples
+  - @JsonSerializable (Concept)
+  - @freezed (Concept)
+  - Current Limitations
+- Macro vs Annotation Processing
+  - build_runner Approach
+  - Native Macro Approach
+  - Future Direction
+- When to Follow Macros
+  - Dart Language Updates
+  - Migration Path
+
+### Switch_Expressions
+- Switch Expression Syntax
+  - switch (value) { case pattern => result }
+  - Expression vs Statement
+  - No break Needed
+  - No Fall-through
+- Exhaustive Checking
+  - Sealed Classes
+  - Enums
+  - Boolean
+  - Null
+- Pattern Matching in Switch
+  - All Pattern Types
+  - Guards (when)
+  - Default (default or _)
+- Switch Expression vs Statement
+  - When to Use Expression
+  - When to Use Statement
+- Practical Examples
+  - Mapping Values
+  - State to Widget
+  - Type to String
+  - Nested Expressions
+
+---
+
+## 02_5_Dart_Tooling
+
+### Dart_Analyze
+- What is dart analyze
+  - Static Analysis
+  - Finds Errors, Warnings, Lints
+  - Uses Analysis Options
+- Running Analysis
+  - dart analyze
+  - dart analyze path/
+  - Exit Codes
+- Analysis Options File
+  - analysis_options.yaml
+  - include Directive
+  - analyzer Plugin
+- Error vs Warning vs Info
+  - Severity Levels
+  - Fatal Errors
+- Integration
+  - IDE Integration
+  - CI Integration
+  - Pre-commit
+
+### Custom_Lint_Package
+- What is custom_lint
+  - Write Custom Lint Rules
+  - Beyond Built-in Analysis
+  - Plugin Architecture
+- Setting Up custom_lint
+  - Package Dependencies
+  - Plugin Package Structure
+- Writing Lint Rules
+  - Rule Class
+  - AST Visitor
+  - Reporting Issues
+  - Quick Fixes
+- Custom Lint in Flutter
+  - Riverpod Lint
+  - Freezed Lint
+  - Other Popular Lints
+- Integration
+  - CLI
+  - IDE
+  - CI
+
+### Dart_Code_Metrics
+- What is dart_code_metrics
+  - Code Quality Metrics
+  - Complexity Analysis
+  - Anti-pattern Detection
+- Metrics Provided
+  - Cyclomatic Complexity
+  - Lines of Code
+  - Number of Parameters
+  - Nesting Level
+  - Maintainability Index
+- Running Metrics
+  - CLI Command
+  - HTML Report
+  - JSON Output
+- Configuration
+  - analysis_options.yaml
+  - Thresholds
+  - Exclusions
+- Integration
+  - CI Pipeline
+  - Quality Gates
+
+### Dart_Format
+- What is dart format
+  - Code Formatter
+  - Opinionated
+  - Few Options
+- Running Formatter
+  - dart format
+  - dart format --set-exit-if-changed
+  - dart format --output=show
+- Format Options
+  - Line Length (80 default)
+  - Indent (2 spaces)
+- Integration
+  - IDE (Auto-format on Save)
+  - Pre-commit Hook
+  - CI Check
+- dart fix
+  - dart fix --apply
+  - Automated Fixes
+  - Migration Assistance
+
+### Doc_Comments
+- Documentation Comments
+  - /// Style
+  - /** */ Style
+  - When to Use Which
+- Doc Comment Features
+  - Markdown Support
+  - [Class] References
+  - [method] References
+  - Code Blocks
+  - Lists
+- dart doc
+  - Generating Documentation
+  - HTML Output
+  - Package Documentation
+- Best Practices
+  - Document Public API
+  - First Sentence Summary
+  - Parameters
+  - Return Values
+  - Exceptions
+  - Examples
+  - See Also
+
+### Pub_Dependencies
+- Dependency Types
+  - dependencies
+  - dev_dependencies
+  - dependency_overrides
+- Version Constraints
+  - any
+  - ^1.2.3 (Caret)
+  - >=1.0.0 <2.0.0
+  - Exact Version
+- Dependency Resolution
+  - Pub Get
+  - Version Resolution Algorithm
+  - pub.lock File
+  - Transitive Dependencies
+- Private Packages
+  - hosted: with Custom URL
+  - git: Dependencies
+  - path: Dependencies
+- Publishing
+  - pub publish
+  - pub publish --dry-run
+  - Publishing Checklist
+  - Semantic Versioning
+- Dependency Management Tools
+  - pub upgrade
+  - pub outdated
+  - pub deps
+  - melos (Monorepo)
+```

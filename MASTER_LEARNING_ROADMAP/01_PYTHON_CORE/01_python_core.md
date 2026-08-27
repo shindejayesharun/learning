@@ -1,0 +1,1729 @@
+```markdown
+# 01_PYTHON_CORE - Master Index
+
+---
+
+## 01_1_Python_Basics
+
+### Variables_Data_Types
+- Variables
+  - What is Variable
+  - Naming Conventions (PEP 8)
+  - Dynamic Typing
+  - Variable Assignment
+  - Multiple Assignment
+  - Swap Variables
+  - Unpacking
+- Primitive Data Types
+  - int
+    - Definition
+    - Size (Arbitrary Precision)
+    - Operations
+    - Base Conversions (bin, oct, hex)
+  - float
+    - Definition
+    - IEEE 754
+    - Precision Issues
+    - Decimal Module
+  - complex
+    - Definition
+    - Real and Imaginary Parts
+    - Operations
+  - bool
+    - Definition
+    - Truthy and Falsy Values
+    - bool() Constructor
+    - Implicit Conversion
+- Type Checking
+  - type() Function
+  - isinstance() Function
+  - type() vs isinstance()
+- Type Conversion
+  - Implicit Conversion
+  - Explicit Conversion (Casting)
+  - int(), float(), str(), bool()
+  - Loss of Precision
+- None Type
+  - What is None
+  - None vs 0 vs "" vs []
+  - Checking for None (is vs ==)
+
+### Operators_Expressions
+- Arithmetic Operators
+  - Addition (+)
+  - Subtraction (-)
+  - Multiplication (*)
+  - Division (/) - Always Float
+  - Floor Division (//)
+  - Modulus (%)
+  - Exponent (**)
+  - Operator Precedence
+- Comparison Operators
+  - Equal (==)
+  - Not Equal (!=)
+  - Greater Than (>)
+  - Less Than (<)
+  - Greater Than or Equal (>=)
+  - Less Than or Equal (<=)
+  - Chained Comparisons
+  - Comparing Different Types
+- Logical Operators
+  - and
+  - or
+  - not
+  - Short-circuit Evaluation
+  - Truth Tables
+- Bitwise Operators
+  - AND (&)
+  - OR (|)
+  - XOR (^)
+  - NOT (~)
+  - Left Shift (<<)
+  - Right Shift (>>)
+- Assignment Operators
+  - =
+  - +=
+  - -=
+  - *=
+  - /=
+  - //=
+  - %=
+  - **=
+  - &=
+  - |=
+  - ^=
+  - <<= 
+  - >>=
+- Identity Operators
+  - is
+  - is not
+  - is vs ==
+  - Memory Identity
+- Membership Operators
+  - in
+  - not in
+  - Works on Iterables
+- Walrus Operator (:=)
+  - Assignment Expression
+  - Use Cases
+  - When to Use vs Avoid
+- Expressions
+  - Expression vs Statement
+  - Evaluation Order
+  - Lazy Evaluation
+
+### Control_Flow
+- Conditional Statements
+  - if Statement
+  - if-else Statement
+  - if-elif-else Statement
+  - Nested if
+  - Ternary/Conditional Expression
+  - Match Statement (Python 3.10+)
+- Indentation
+  - Why Indentation Matters
+  - PEP 8 Indentation Rules
+  - Common Mistakes
+- Pass Statement
+  - Placeholder
+  - Syntax Requirement
+- Assert Statement
+  - Debugging Aid
+  - AssertionError
+  - When to Use vs Avoid
+
+### Loops_Iterators
+- for Loop
+  - Syntax
+  - Iterating Over Sequences
+  - range() Function
+    - range(stop)
+    - range(start, stop)
+    - range(start, stop, step)
+    - range() Memory Efficiency
+  - Iterating Over Strings
+  - Iterating Over Lists
+  - Iterating Over Dictionaries
+  - enumerate()
+    - What it Returns
+    - Start Index Parameter
+    - Unpacking
+  - zip()
+    - What it Returns
+    - Multiple Iterables
+    - Unequal Lengths
+  - Nested for Loops
+- while Loop
+  - Syntax
+  - Condition Check
+  - Infinite Loops
+  - while-else
+- Loop Control
+  - break
+    - Exit Loop Immediately
+    - Nested Loops Behavior
+  - continue
+    - Skip Current Iteration
+  - pass
+    - Do Nothing
+- for-else / while-else
+  - When else Executes
+  - When else Does NOT Execute
+  - Use Cases
+- Iterators
+  - Iterable vs Iterator
+  - iter() Function
+  - next() Function
+  - StopIteration
+  - Iterator Protocol
+  - Custom Iterator
+- Common Loop Patterns
+  - Accumulator Pattern
+  - Search Pattern
+  - Filter Pattern
+  - Count Pattern
+  - Nested Iteration
+
+### Functions_Arguments
+- Function Definition
+  - def Keyword
+  - Function Name
+  - Docstrings
+  - Function Body
+  - Return Statement
+  - Implicit Return None
+- Function Calling
+  - Positional Arguments
+  - Keyword Arguments
+  - Mixing Positional and Keyword
+  - Order Rules
+- Parameter Types
+  - Positional-Only Parameters (/)
+  - Regular Parameters
+  - Keyword-Only Parameters (*)
+  - Default Parameters
+    - Mutable Default Pitfall
+    - None as Default
+  - Variable Positional (*args)
+    - Tuple Packing
+    - Unpacking
+  - Variable Keyword (**kwargs)
+    - Dictionary Packing
+    - Unpacking
+- Return Values
+  - Single Return
+  - Multiple Return (Tuple)
+  - Returning Early
+  - No Return (None)
+- Function Objects
+  - Functions are First-Class
+  - Assign to Variable
+  - Store in List/Dict
+  - Pass as Argument
+  - Return from Function
+- Scope
+  - Local Scope
+  - Enclosing Scope
+  - Global Scope
+  - Built-in Scope
+  - LEGB Rule
+  - global Keyword
+  - nonlocal Keyword
+- Recursion
+  - Base Case
+  - Recursive Case
+  - Call Stack
+  - Recursion Limit
+  - sys.setrecursionlimit()
+- Lambda Functions
+  - Anonymous Functions
+  - Single Expression
+  - Use Cases
+  - When to Avoid
+- Common Patterns
+  - Default Argument with None
+  - *args and **kwargs Forwarding
+  - Function Overloading (Type Hints)
+  - Callback Functions
+
+### List_Comprehensions
+- List Comprehension Basics
+  - Syntax
+  - Readability vs map/filter
+  - When to Use
+- Components
+  - Expression
+  - for Clause
+  - if Clause (Filter)
+  - Nested for
+  - Nested if
+- Examples
+  - Squares
+  - Filter Even
+  - Flatten 2D List
+  - Matrix Transpose
+  - Conditional Transform
+- Nested Comprehensions
+  - 2D List Creation
+  - Readability Concerns
+  - When to Use Regular Loop
+- Dict Comprehension
+  - Syntax
+  - Key-Value Expression
+  - Filter
+- Set Comprehension
+  - Syntax
+  - Auto Deduplication
+- Generator Expressions
+  - Syntax (Parentheses)
+  - Lazy Evaluation
+  - Memory Efficiency
+  - vs List Comprehension
+- Comprehension vs Loop
+  - Performance Comparison
+  - Readability Comparison
+  - Debugging Difficulty
+  - Best Practices
+
+### Input_Output
+- print() Function
+  - Parameters
+    - sep
+    - end
+    - file
+    - flush
+  - Formatting
+    - f-strings
+    - format() Method
+    - % Formatting
+  - Printing Multiple Values
+- input() Function
+  - Always Returns String
+  - Type Conversion
+  - Prompt Message
+  - Input Validation Pattern
+- String Formatting Deep Dive
+  - f-strings (Python 3.6+)
+    - Variable Interpolation
+    - Expressions
+    - Formatting Specifiers
+    - Nested f-strings
+    - Debug Mode (=)
+  - str.format()
+    - Positional Arguments
+    - Keyword Arguments
+    - Format Specifiers
+  - % Formatting (Legacy)
+  - Format Specifiers
+    - Alignment (<, >, ^)
+    - Width
+    - Precision
+    - Type (d, f, e, s, x, o, b)
+    - Thousands Separator
+    - Sign
+- File I/O Basics
+  - open() Function
+  - File Modes (r, w, a, x, b, +)
+  - with Statement (Context Manager)
+  - read(), readline(), readlines()
+  - write(), writelines()
+  - File Paths
+    - os.path
+    - pathlib
+  - CSV Reading/Writing
+  - JSON Reading/Writing
+
+---
+
+## 01_2_Python_Intermediate
+
+### OOP_Classes_Objects
+- OOP Fundamentals
+  - What is OOP
+  - Four Pillars Overview
+  - When to Use OOP
+  - Python's OOP Model
+- Class Definition
+  - class Keyword
+  - Class Name Convention
+  - Class Body
+  - Class as Namespace
+- Objects/Instances
+  - Creating Objects
+  - __new__ vs __init__
+  - Object Identity (id())
+  - Object Attributes
+- Instance Attributes
+  - Defined in __init__
+  - Dynamic Attribute Addition
+  - __dict__
+- Class Attributes
+  - Defined at Class Level
+  - Shared Across Instances
+  - Access via self vs ClassName
+  - Mutable Class Attribute Pitfall
+- Methods
+  - Instance Methods
+    - First Parameter: self
+    - Accessing Instance Attributes
+    - Calling Other Methods
+  - self Parameter
+    - What is self
+    - Can Be Named Differently
+    - Automatically Passed
+- __init__ Constructor
+  - Purpose
+  - Called Automatically
+  - Can Take Arguments
+  - Default __init__
+- Object Lifecycle
+  - Creation (__new__)
+  - Initialization (__init__)
+  - Deletion (__del__)
+  - Garbage Collection
+
+### Inheritance_Polymorphism
+- Inheritance Fundamentals
+  - What is Inheritance
+  - Parent/Child Relationship
+  - IS-A Relationship
+  - Code Reuse
+- Single Inheritance
+  - Syntax
+  - super() Function
+  - Method Resolution
+  - Calling Parent Methods
+- Method Overriding
+  - Redefining Parent Method
+  - Calling Overridden Method
+  - Partial Override
+- super() Deep Dive
+  - What super() Returns
+  - super() in __init__
+  - super() in Other Methods
+  - super() with Multiple Inheritance
+- Polymorphism
+  - What is Polymorphism
+  - Duck Typing in Python
+  - Method Overriding as Polymorphism
+  - Polymorphic Functions
+  - Polymorphic Collections
+- isinstance() and issubclass()
+  - Type Checking
+  - Inheritance Checking
+  - When to Use vs Avoid
+- Diamond Problem Preview
+  - What is Diamond Problem
+  - MRO Introduction
+
+### Encapsulation_Abstraction
+- Encapsulation
+  - What is Encapsulation
+  - Data Hiding
+  - Python's Approach (Convention)
+- Access Modifiers (Convention)
+  - Public (no prefix)
+  - Protected (_single underscore)
+    - Convention Only
+    - Name Mangling (Not for _)
+    - When to Use
+  - Private (__double underscore)
+    - Name Mangling
+    - How Mangling Works
+    - Accessing Private Members
+    - When to Use
+- Properties (@property)
+  - Getter
+  - Setter (@x.setter)
+  - Deleter (@x.deleter)
+  - Computed Attributes
+  - Validation
+  - Backing Store Pattern
+- Abstraction
+  - What is Abstraction
+  - Hiding Implementation Details
+  - Abstract Classes (Preview)
+  - Interface-like Behavior
+
+### Magic_Dunder_Methods
+- What are Dunder Methods
+  - Naming Convention (__name__)
+  - Called Implicitly
+  - Overriding Built-in Behavior
+- Object Representation
+  - __str__
+    - User-Friendly String
+    - str() and print()
+  - __repr__
+    - Developer-Friendly String
+    - repr()
+    - Ideally eval()-able
+  - __format__
+  - __bytes__
+- Comparison Methods
+  - __eq__ (==)
+  - __ne__ (!=)
+  - __lt__ (<)
+  - __le__ (<=)
+  - __gt__ (>)
+  - __ge__ (>=)
+  - functools.total_ordering
+- Arithmetic Methods
+  - __add__ (+)
+  - __sub__ (-)
+  - __mul__ (*)
+  - __truediv__ (/)
+  - __floordiv__ (//)
+  - __mod__ (%)
+  - __pow__ (**)
+  - Reflected Versions (__radd__, etc.)
+  - In-Place Versions (__iadd__, etc.)
+- Type Conversion
+  - __int__
+  - __float__
+  - __bool__
+  - __complex__
+- Container Methods
+  - __len__
+  - __getitem__
+  - __setitem__
+  - __delitem__
+  - __contains__ (in operator)
+  - __iter__
+  - __next__
+  - __reversed__
+- Callable
+  - __call__
+  - Making Objects Callable
+  - Use Cases
+- Context Manager
+  - __enter__
+  - __exit__
+- Attribute Access
+  - __getattr__
+  - __getattribute__
+  - __setattr__
+  - __delattr__
+  - __dir__
+- Other Useful Dunders
+  - __hash__
+  - __eq__ Relationship
+  - Making Objects Hashable
+  - __slots__
+    - Memory Optimization
+    - Preventing Dynamic Attributes
+    - Trade-offs
+
+### Decorators
+- Functions as First-Class Objects (Review)
+  - Assign to Variable
+  - Pass as Argument
+  - Return from Function
+  - Store in Data Structure
+- Higher-Order Functions
+  - Takes Function as Argument
+  - Returns Function
+- Closures
+  - What is Closure
+  - Free Variables
+  - __closure__ Attribute
+  - Use Cases
+- Nested Functions
+  - Function Inside Function
+  - Scope Access
+- Decorator Basics
+  - What is Decorator
+  - Syntax (@decorator_name)
+  - Without @ Syntax
+  - Decorator Takes Function
+  - Decorator Returns Wrapper
+- Building a Decorator Step by Step
+  - Wrapper Function
+  - Preserving Metadata (functools.wraps)
+  - Accepting Arguments
+- Decorators with Arguments
+  - Decorator Factory
+  - Three Levels of Nesting
+  - When to Use
+- Common Built-in Decorators
+  - @staticmethod
+    - No self/cls
+    - When to Use
+  - @classmethod
+    - First Parameter: cls
+    - Alternative Constructor
+    - Factory Pattern
+  - @property (Covered in Encapsulation)
+- Practical Decorator Examples
+  - Timing Decorator
+  - Logging Decorator
+  - Retry Decorator
+  - Cache/Memoize Decorator
+  - Validation Decorator
+  - Rate Limiting Decorator
+  - Permission Check Decorator
+- Class as Decorator
+  - __call__ Method
+  - When to Use vs Function Decorator
+- Stacking Decorators
+  - Order of Execution
+  - Bottom-Up Application
+  - Top-Down Execution
+- Common Mistakes
+  - Forgetting functools.wraps
+  - Not Handling Return Value
+  - Not Handling Arguments
+  - Modifying Original Function
+
+### Generators_Iterators
+- Iterator Protocol (Review)
+  - __iter__ Method
+  - __next__ Method
+  - StopIteration
+- Iterators Deep Dive
+  - Iterator vs Iterable
+  - iter() Function
+  - next() Function
+  - Iterator Exhaustion
+  - Single-Use Nature
+- Generator Functions
+  - yield Keyword
+  - How yield Works
+  - Generator Object
+  - State Suspension
+  - Resuming Execution
+- Generator vs Regular Function
+  - Return vs yield
+  - Single vs Multiple Returns
+  - Lazy vs Eager Evaluation
+  - Memory Efficiency
+- Generator Expressions
+  - Syntax
+  - vs List Comprehension
+  - When to Use
+- Generator Methods
+  - generator.send()
+  - generator.throw()
+  - generator.close()
+- Coroutines Preview
+  - yield as Expression
+  - Two-Way Communication
+  - send() Value
+- Practical Uses
+  - Reading Large Files
+  - Processing Streams
+  - Infinite Sequences
+  - Pipeline Processing
+  - Chaining Generators
+- yield from
+  - Delegating to Sub-generator
+  - Flattening Nested Iterables
+  - vs Nested Loop
+
+### Context_Managers
+- Resource Management Problem
+  - Files Not Closed
+  - Locks Not Released
+  - Connections Not Closed
+  - try-finally Approach
+- with Statement
+  - Syntax
+  - How it Works
+  - Multiple Context Managers
+- Context Manager Protocol
+  - __enter__ Method
+    - What to Return
+    - Setup Code
+  - __exit__ Method
+    - Parameters (exc_type, exc_val, exc_tb)
+    - Return True to Suppress Exception
+    - Cleanup Code
+- contextlib Module
+  - @contextmanager Decorator
+    - yield Based
+    - Cleanup in finally
+    - When to Use vs Class
+  - closing()
+  - suppress()
+  - redirect_stdout()
+  - redirect_stderr()
+- Practical Examples
+  - File Handling
+  - Database Connection
+  - Lock Management
+  - Timer Context
+  - Temporary Directory
+  - Environment Variable Change
+- Nested Context Managers
+  - Multiple with
+  - contextlib.ExitStack
+    - Dynamic Number of Contexts
+    - Conditional Contexts
+
+### Exception_Handling
+- Exception vs Error
+  - SyntaxError
+  - Exception (Runtime)
+- Exception Hierarchy
+  - BaseException
+  - Exception
+  - Common Built-in Exceptions
+    - ValueError
+    - TypeError
+    - KeyError
+    - IndexError
+    - AttributeError
+    - RuntimeError
+    - StopIteration
+    - FileNotFoundError
+    - ImportError
+    - ZeroDivisionError
+- try-except Block
+  - Basic Syntax
+  - Catching Specific Exception
+  - Multiple except Blocks
+  - Catching Multiple Types
+  - Exception as e (Binding)
+  - Order Matters (Specific First)
+- else Clause
+  - Executes if No Exception
+  - When to Use
+- finally Clause
+  - Always Executes
+  - Cleanup Code
+  - Even with return/continue/break
+- Raising Exceptions
+  - raise Keyword
+  - Raising Built-in Exceptions
+  - Raising with Message
+  - Re-raising (raise without argument)
+  - Exception Chaining (raise from)
+- Custom Exceptions
+  - Inheriting from Exception
+  - Adding Custom Attributes
+  - Exception Hierarchy Design
+  - When to Create Custom Exceptions
+- Exception Best Practices
+  - Be Specific
+  - Don't Catch Everything
+  - Don't Use for Control Flow
+  - Log Exceptions
+  - Clean Up Resources
+  - Fail Fast
+- Common Anti-patterns
+  - Bare except
+  - Catching and Ignoring
+  - Exception for Normal Flow
+  - Too Broad Catch
+
+### Modules_Packages
+- Modules
+  - What is Module
+  - Any .py File is a Module
+  - Module Namespace
+- Import Statements
+  - import module
+  - from module import name
+  - from module import *
+  - import module as alias
+  - from module import name as alias
+- Module Search Path
+  - sys.path
+  - Current Directory
+  - PYTHONPATH
+  - Site-packages
+- Module Attributes
+  - __name__
+  - __file__
+  - __doc__
+  - __package__
+- if __name__ == "__main__"
+  - Purpose
+  - When it's True vs False
+  - Script vs Import
+- Reloading Modules
+  - importlib.reload()
+  - When Needed
+- Packages
+  - What is Package
+  - __init__.py
+  - Package as Namespace
+  - Relative Imports
+    - from . import module
+    - from .. import module
+    - from .subpkg import module
+  - Absolute Imports
+  - Import Style Guidelines (PEP 8)
+- __all__
+  - Purpose
+  - from module import * Behavior
+  - When to Define
+- Common Built-in Modules
+  - os
+  - sys
+  - json
+  - datetime
+  - math
+  - random
+  - collections
+  - itertools
+  - functools
+  - pathlib
+  - re
+
+---
+
+## 01_3_Python_Advanced
+
+### Metaclasses
+- Class Creation Process
+  - type() as Class Creator
+  - Classes are Objects
+  - type(classname, bases, dict)
+- What is Metaclass
+  - Class of a Class
+  - type is Default Metaclass
+  - Metaclass Controls Class Creation
+- Defining Metaclass
+  - Inheriting from type
+  - __new__ Method
+  - __init__ Method
+  - __prepare__ Method
+  - __call__ Method
+- Using Metaclass
+  - metaclass= Keyword Argument
+  - Metaclass Inheritance
+  - Metaclass Conflict Resolution
+- Metaclass Use Cases
+  - Singleton Pattern
+  - Automatic Property Generation
+  - Interface Enforcement
+  - Validation
+  - Register Subclasses
+  - ORM Field Definition
+- Metaclass vs Class Decorator
+  - When to Use Which
+  - Pros and Cons
+- Practical Considerations
+  - Complexity
+  - Debugging Difficulty
+  - When to Avoid
+
+### Descriptors
+- What is Descriptor
+  - Protocol-based
+  - Attribute Access Control
+  - Foundation for @property
+- Descriptor Protocol
+  - __get__(self, obj, objtype)
+  - __set__(self, obj, value)
+  - __delete__(self, obj)
+- Types of Descriptors
+  - Data Descriptor (has __set__ or __delete__)
+  - Non-Data Descriptor (only __get__)
+  - Priority Difference
+- Descriptor Usage
+  - Managed Attributes
+  - Validation
+  - Lazy Computation
+  - Computed Properties
+- @property as Descriptor
+  - How Property Uses Descriptor Protocol
+  - When to Use Property vs Custom Descriptor
+- Practical Examples
+  - Type-Checked Attribute
+  - Range-Checked Attribute
+  - Lazy Loading Descriptor
+  - Cached Property
+- __set_name__
+  - Python 3.6+
+  - Know Attribute Name
+  - Store Names for Multiple Instances
+
+### Abstract_Base_Classes
+- What is ABC
+  - Abstract Methods
+  - Cannot Instantiate
+  - Enforce Interface
+- abc Module
+  - ABC Class
+  - @abstractmethod Decorator
+  - @abstractclassmethod
+  - @abstractproperty (deprecated)
+  - @abstractstaticmethod
+- Defining ABC
+  - Inheriting from ABC
+  - Abstract Method Declaration
+  - Concrete Methods in ABC
+- Subclassing
+  - Must Implement All Abstract Methods
+  - Failure to Implement Error
+  - Partial Implementation
+- Checking ABC
+  - isinstance() with ABC
+  - issubclass() with ABC
+  - register() for Virtual Subclass
+- ABC vs Interface
+  - Python Doesn't Have Interfaces
+  - ABC as Interface Substitute
+  - Protocol (typing) Alternative
+- ABC vs Mixin
+  - When to Use Which
+- Practical Examples
+  - Plugin System
+  - Strategy Pattern
+  - Template Method Pattern
+
+### Multiple_Inheritance_MRO
+- Multiple Inheritance Syntax
+  - Class(A, B)
+  - Diamond Problem Visualized
+- Method Resolution Order
+  - What is MRO
+  - Why MRO Matters
+  - C3 Linearization Algorithm
+  - MRO Rules
+- Viewing MRO
+  - ClassName.__mro__
+  - ClassName.mro()
+- super() with Multiple Inheritance
+  - How super() Uses MRO
+  - Cooperative Multiple Inheritance
+  - Calling super() in All Classes
+- Diamond Problem Solution
+  - How MRO Solves It
+  - Each Class Called Once
+- Mixin Classes
+  - What is Mixin
+  - Naming Convention (XxxMixin)
+  - Single Responsibility
+  - No Own State
+  - Mixin Composition
+- Practical Patterns
+  - Logging Mixin
+  - Serialization Mixin
+  - Validation Mixin
+  - Comparison Mixin
+- When to Avoid Multiple Inheritance
+  - Complexity
+  - Alternative: Composition
+  - Guidelines
+
+### Functional_Programming
+- What is Functional Programming
+  - Pure Functions
+  - No Side Effects
+  - Immutability
+  - First-Class Functions
+  - Higher-Order Functions
+- Python's FP Support
+  - Not Pure FP Language
+  - FP Features Available
+  - When to Use FP in Python
+- Pure Functions
+  - Definition
+  - Same Input = Same Output
+  - No External State
+  - Benefits
+    - Testability
+    - Predictability
+    - Parallelizable
+- Immutability
+  - Tuples vs Lists
+  - frozenset vs set
+  - Named Tuples
+  - dataclasses (frozen=True)
+  - When to Use
+- map() Function
+  - Syntax
+  - Returns Iterator
+  - vs List Comprehension
+  - Multiple Iterables
+- filter() Function
+  - Syntax
+  - Returns Iterator
+  - vs List Comprehension with if
+  - Predicate Function
+- reduce() Function
+  - functools.reduce()
+  - Syntax
+  - Initial Value
+  - When to Use vs Loop
+- functools Module
+  - partial()
+  - wraps()
+  - lru_cache()
+  - total_ordering()
+  - singledispatch()
+- operator Module
+  - itemgetter()
+  - attrgetter()
+  - methodcaller()
+  - Arithmetic Operators as Functions
+- itertools Module
+  - count()
+  - cycle()
+  - repeat()
+  - chain()
+  - islice()
+  - takewhile()
+  - dropwhile()
+  - groupby()
+  - combinations()
+  - permutations()
+  - product()
+  - compress()
+  - filterfalse()
+
+### Closures
+- What is Closure
+  - Nested Function Remembering Scope
+  - Free Variables
+  - Function + Referenced Environment
+- How Closures Work
+  - __closure__ Attribute
+  - Cell Objects
+  - Lifetime of Variables
+- Closure Use Cases
+  - Data Encapsulation
+  - Callbacks with State
+  - Factory Functions
+  - Decorators (Foundation)
+  - Delayed Execution
+- Closure vs Class
+  - When to Use Which
+  - Pros and Cons
+- Common Pitfalls
+  - Late Binding
+  - Mutable Default Workaround
+  - Variable Shadowing
+
+### Protocol_Type_Hinting
+- Type Hints Introduction
+  - Why Type Hints
+  - Not Enforced at Runtime
+  - Tooling Support
+  - PEP 484
+- Basic Type Annotations
+  - Variable Annotations
+  - Function Parameter Annotations
+  - Return Type Annotations
+  - None Return Type
+- Type Hinting Built-in Types
+  - int, float, str, bool
+  - list, dict, set, tuple
+  - Optional
+  - Union
+  - Literal
+- Collections.abc for Type Hints
+  - Iterable
+  - Sequence
+  - Mapping
+  - MutableMapping
+  - Callable
+  - Iterator
+- Type Aliases
+  - type Keyword (Python 3.12+)
+  - TypeAlias (Legacy)
+  - Readability
+- Generic Types
+  - TypeVar
+  - Generic Class
+  - Generic Function
+  - Bound TypeVar
+  - Constrained TypeVar
+- Protocols (typing)
+  - What is Protocol
+  - Structural Subtyping (Duck Typing)
+  - vs ABC (Nominal Subtyping)
+  - @runtime_checkable
+  - Defining Protocols
+  - When to Use Protocol vs ABC
+- Advanced Type Hints
+  - Any
+  - NoReturn
+  - Never (Python 3.11+)
+  - Self (Python 3.11+)
+  - TypeGuard
+  - TypeIs (Python 3.13+)
+  - ParamSpec
+  - Concatenate
+  - Unpack
+  - TypeVarTuple
+- typing Module Reference
+  - Common Types
+  - Special Forms
+  - Overload
+
+---
+
+## 01_4_Python_Modern
+
+### Type_Hints_Python_310
+- Python 3.10 Type Hint Changes
+  - Union Syntax (X | Y)
+  - TypeAlias Syntax
+  - ParamSpec
+- Python 3.11 Type Hint Changes
+  - Self Type
+  - Never Type
+  - ExceptionGroup Type
+- Python 3.12 Type Hint Changes
+  - type Statement
+  - Type Parameter Syntax
+  - PEP 695
+- Python 3.13 Type Hint Changes
+  - TypeIs
+  - Default Type Parameters
+- Modern Type Hint Style
+  - Old vs New Syntax
+  - Migration Guide
+
+### Dataclasses
+- What is dataclass
+  - @dataclass Decorator
+  - Auto-generates __init__, __repr__, __eq__
+  - Reduces Boilerplate
+- Basic Usage
+  - Defining Fields
+  - Type Annotations Required
+  - Default Values
+  - Field Order (Defaults Last)
+- field() Function
+  - default_factory
+  - init
+  - repr
+  - compare
+  - hash
+  - metadata
+- Generated Methods
+  - __init__
+  - __repr__
+  - __eq__
+  - __lt__, __le__, etc. (order=True)
+  - __hash__ (frozen=True or eq=True, unsafe_hash=True)
+- frozen Parameter
+  - Immutable Instances
+  - Enables __hash__
+  - Raises on Assignment
+- slots Parameter
+  - __slots__ Optimization
+  - Memory Reduction
+  - Python 3.10+
+- kw_only Parameter
+  - Force Keyword-Only Arguments
+  - Python 3.10+
+- match_args Parameter
+  - __match_args__ Generation
+  - Python 3.10+
+- Inheritance
+  - dataclass Inheritance
+  - Field Overriding
+  - MRO Considerations
+- dataclass vs namedtuple
+  - When to Use Which
+  - Pros and Cons
+- dataclass vs Pydantic
+  - Differences
+  - When to Use Which
+- Practical Patterns
+  - Configuration Objects
+  - DTOs (Data Transfer Objects)
+  - Immutable Value Objects
+  - Nested Dataclasses
+  - Serialization with asdict()
+
+### Match_Statement_Pattern_Matching
+- match Statement Basics
+  - Python 3.10+
+  - Syntax
+  - vs if-elif-else
+- Literal Patterns
+  - Matching Values
+  - Multiple Values (|)
+- Capture Patterns
+  - Variable Binding
+  - Wildcard (_)
+- Sequence Patterns
+  - List Matching
+  - Tuple Matching
+  - Length Matching
+  - Unpacking
+  - *rest Pattern
+- Mapping Patterns
+  - Dict Matching
+  - Partial Matching
+  - **rest Pattern
+- Class Patterns
+  - Matching Class Instances
+  - Positional Patterns
+  - Keyword Patterns
+  - Nested Patterns
+- As Patterns
+  - pattern as name
+  - Naming Subpatterns
+- Guard Clauses
+  - if Condition After Pattern
+  - Combining Pattern + Condition
+- Structural Pattern Matching
+  - What is Structural
+  - vs Pattern Matching in Other Languages
+- Practical Examples
+  - AST Processing
+  - Command Parsing
+  - Data Validation
+  - State Machines
+  - Protocol Handling
+- Common Mistakes
+  - Non-exhaustive Matches
+  - Variable Shadowing
+  - Mutable Matching
+
+### Structural_Pattern_Matching
+- Deep Dive into Patterns
+  - Pattern Grammar
+  - Pattern Combinations
+  - Nested Patterns
+- Custom Pattern Matching
+  - __match_args__
+  - __class_getitem__
+- Pattern Matching vs isinstance
+  - When to Use Which
+- Advanced Techniques
+  - Recursive Patterns
+  - Or Patterns (|)
+  - Star Patterns
+
+### Walrus_Operator
+- Assignment Expression (:=)
+  - Syntax
+  - Expressions that Also Assign
+- Use Cases
+  - while Loop Condition
+  - if Condition with Assignment
+  - List Comprehension with Computation
+  - Filter with Assignment
+  - Multiple Walrus in One Expression
+- When to Use
+  - Reduces Duplication
+  - Improves Readability (Sometimes)
+- When to Avoid
+  - Reduces Readability
+  - Over-complex Expressions
+  - Simple Cases
+
+### Python_312_New_Features
+- type Statement
+  - Type Aliases
+  - Generic Type Aliases
+  - PEP 695
+- Type Parameter Syntax
+  - def func[T](x: T) -> T
+  - class MyClass[T]:
+  - PEP 695
+- Improved Error Messages
+  - More Precise
+  - Better Suggestions
+- Other Changes
+  - Buffered Protocol
+  - f-string Improvements
+  - Per-Interpreter GIL (Preview)
+
+### Python_313_New_Features
+- TypeIs
+  - Narrowing Type
+  - vs TypeGuard
+- Default Type Parameters
+- Free-Threaded Mode (No GIL Preview)
+- Other Changes
+  - Improved REPL
+  - Deprecations
+
+---
+
+## 01_5_Concurrency_Parallelism
+
+### Threading
+- Thread_Creation_Management
+  - What is Thread
+  - GIL and Threads
+  - When Threads Help (I/O Bound)
+  - When Threads Don't Help (CPU Bound)
+  - threading Module
+  - Creating Thread
+    - threading.Thread(target=)
+    - Subclassing Thread
+  - Starting Thread (start())
+  - Waiting for Thread (join())
+  - Daemon Threads
+  - Thread Identity (ident, name)
+  - Active Thread Count
+  - Main Thread
+- Thread_Synchronization
+  - Why Synchronization Needed
+  - Race Conditions
+  - Critical Section
+- Locks_RLocks_Semaphores
+  - Lock (threading.Lock)
+    - acquire() and release()
+    - with Statement
+    - Non-blocking acquire
+    - Deadlock Risk
+  - RLock (Reentrant Lock)
+    - Same Thread Can Acquire Multiple Times
+    - acquire() Count
+    - When to Use vs Lock
+  - Semaphore
+    - Limited Concurrent Access
+    - acquire() and release()
+    - Bounded vs Unbounded
+    - Use Cases (Connection Pool)
+  - Event
+    - Thread Signaling
+    - set() and wait()
+    - One-time Event
+  - Condition
+    - Wait for Condition
+    - notify() and notify_all()
+    - Producer-Consumer Pattern
+  - Barrier
+    - Threads Wait at Barrier
+    - Wait for N Threads
+- Thread_Pool_Executor
+  - concurrent.futures.ThreadPoolExecutor
+  - submit() Method
+  - Future Object
+    - result()
+    - done()
+    - cancel()
+    - add_done_callback()
+  - map() Method
+  - as_completed()
+  - Context Manager
+  - max_workers
+  - Shutdown
+- Common_Pitfalls_GIL
+  - What is GIL
+  - Why GIL Exists
+  - Impact on Threads
+  - I/O Bound = Threads OK
+  - CPU Bound = Use Multiprocessing
+  - Releasing GIL (C Extensions)
+
+### Multiprocessing
+- Process_Creation
+  - multiprocessing Module
+  - Creating Process
+    - multiprocessing.Process(target=)
+    - Subclassing Process
+  - Starting Process (start())
+  - Waiting for Process (join())
+  - Daemon Processes
+  - Process Identity (pid, name)
+  - Process vs Thread
+- Inter_Process_Communication
+  - Why IPC Needed
+  - Pipes
+    - multiprocessing.Pipe()
+    - duplex
+    - send() and recv()
+  - Queues
+    - multiprocessing.Queue()
+    - thread-safe
+    - put() and get()
+    - qsize(), empty(), full()
+  - JoinableQueue
+    - task_done()
+    - join()
+- Process_Pool
+  - multiprocessing.Pool
+  - apply()
+  - apply_async()
+  - map()
+  - map_async()
+  - imap()
+  - imap_unordered()
+  - close(), terminate(), join()
+- Shared_Memory
+  - multiprocessing.Value()
+  - multiprocessing.Array()
+  - multiprocessing.RawValue()
+  - multiprocessing.RawArray()
+  - Manager
+    - Manager().dict()
+    - Manager().list()
+    - Manager().Namespace()
+    - Proxy Objects
+- Process_Synchronization
+  - Lock, RLock, Semaphore, Event, Condition, Barrier
+  - Same API as Threading
+  - Cross-Process
+
+### Asyncio
+- Async_Await_Fundamentals
+  - What is Async Programming
+  - Event Loop
+  - Coroutines
+  - async def
+  - await
+  - Coroutine Object vs Running Coroutine
+  - asyncio.run()
+- Event_Loop_Internals
+  - What Event Loop Does
+  - Scheduling Tasks
+  - I/O Multiplexing
+  - asyncio.get_event_loop()
+  - asyncio.new_event_loop()
+  - asyncio.set_event_loop()
+- Async_Generators
+  - async def with yield
+  - async for
+  - anext()
+  - agen.athrow()
+  - agen.aclose()
+- Async_Context_Managers
+  - async with
+  - __aenter__ and __aexit__
+  - @asynccontextmanager
+- Task_Groups
+  - asyncio.TaskGroup (Python 3.11+)
+  - Structured Concurrency
+  - Automatic Exception Handling
+  - vs gather()
+- Asyncio_Queue
+  - asyncio.Queue
+  - put(), get(), get_nowait()
+  - Producer-Consumer Pattern
+  - Priority Queue
+  - Lifo Queue
+- Semaphore_Lock
+  - asyncio.Semaphore
+  - asyncio.Lock
+  - async with Usage
+  - Limiting Concurrency
+- Real_World_Patterns
+  - Concurrent HTTP Requests
+  - Batch Processing
+  - Timeout Handling
+  - Cancellation
+  - Retry Logic
+  - Rate Limiting
+
+### Comparison_Choice
+- When_To_Use_What
+  - Decision Flowchart
+  - I/O Bound → Threading or Asyncio
+  - CPU Bound → Multiprocessing
+  - Mixed → Hybrid
+- GIL_Deep_Dive
+  - What is GIL Exactly
+  - History and Purpose
+  - How GIL Works
+  - Impact on Different Operations
+  - Future of GIL (PEP 703)
+- Performance_Benchmarks
+  - Thread vs Process vs Asyncio
+  - I/O Bound Benchmarks
+  - CPU Bound Benchmarks
+  - Memory Usage Comparison
+  - Startup Overhead
+
+---
+
+## 01_6_Python_Internals
+
+### Python_Memory_Management
+- Memory Allocation
+  - Stack Memory
+  - Heap Memory
+  - PyObject Structure
+  - Reference Counting
+- Memory Pool
+  - pymalloc
+  - Small Object Allocation
+  - Arena
+  - Blocks
+- Memory Optimization
+  - __slots__
+  - __weakref__
+  - Interning (Small Integers, Strings)
+  - Tuple vs List Memory
+
+### Garbage_Collection
+- Reference Counting
+  - How It Works
+  - sys.getrefcount()
+  - Increment/Decrement
+  - Immediate Deallocation
+- Circular References
+  - Problem with Reference Counting
+  - When Circles Occur
+- Garbage Collector
+  - gc Module
+  - Generational GC
+  - Generation 0, 1, 2
+  - Thresholds
+  - gc.collect()
+  - gc.get_objects()
+  - gc.get_referrers()
+  - gc.get_referents()
+- Weak References
+  - weakref Module
+  - weakref.ref()
+  - weakref.WeakValueDictionary
+  - weakref.WeakKeyDictionary
+  - Use Cases (Cache, Observer)
+- Memory Leaks
+  - Common Causes
+  - Global Variables
+  - Closures
+  - Circular References Without GC
+  - Debugging Memory Leaks
+  - Tools (tracemalloc, objgraph, memray)
+
+### CPython_Internals
+- CPython Overview
+  - Reference Implementation
+  - Written in C
+  - Other Implementations (PyPy, Jython, Cython)
+- Compilation Process
+  - Source Code → AST → Bytecode → Machine Code
+  - Python is Compiled AND Interpreted
+- Object Model
+  - Everything is Object
+  - PyObject Header
+    - ob_refcnt
+    - ob_type
+  - Type Object
+  - Object Layout
+
+### Bytecode_Disassembly
+- dis Module
+  - dis.dis()
+  - dis.disassemble()
+  - Bytecode Instructions
+- Common Bytecodes
+  - LOAD_CONST
+  - LOAD_NAME, STORE_NAME
+  - LOAD_FAST, STORE_FAST
+  - LOAD_ATTR, STORE_ATTR
+  - CALL_FUNCTION
+  - BINARY_ADD, BINARY_MULTIPLY
+  - COMPARE_OP
+  - POP_JUMP_IF_FALSE
+  - JUMP_FORWARD
+  - RETURN_VALUE
+- Reading Bytecode
+  - Stack Effect
+  - Argument Interpretation
+- Python 3.11+ Adaptations
+  - Specializing Adaptive Interpreter
+  - Inline Caches
+  - Faster Calls
+
+### Object_Model
+- Type vs Instance
+  - type() vs isinstance()
+  - Class is Type Object
+  - Object is Instance
+- Attribute Access
+  - __dict__
+  - __slots__
+  - Descriptor Protocol
+  - MRO for Method Lookup
+- Method Resolution
+  - How Methods Are Found
+  - Data Descriptor Priority
+  - Instance Dict Priority
+  - Non-Data Descriptor Priority
+
+### Python_Performance_Profiling
+- Time Profiling
+  - time Module
+  - time.perf_counter()
+  - timeit Module
+  - Context Manager Timer
+- Profiling Tools
+  - cProfile
+  - pstats
+  - profile Module
+  - line_profiler
+  - memory_profiler
+- Profiling Workflow
+  - Measure First
+  - Find Bottleneck
+  - Optimize
+  - Measure Again
+- Common Optimizations
+  - Algorithm Change
+  - Data Structure Choice
+  - Caching/Memoization
+  - Built-in Functions
+  - Local Variable Access
+  - String Joining
+  - List Comprehension vs Loop
+  - Generator vs List
+  - Cython/Numba for CPU Bound
+
+---
+
+## 01_7_Python_Tooling
+
+### Virtual_Environments
+- Why Virtual Environments
+  - Dependency Isolation
+  - Project-specific Packages
+  - Reproducibility
+- venv Module
+  - python -m venv
+  - activate/deactivate
+  - Structure
+- virtualenv (Third-party)
+  - vs venv
+  - When to Use
+- Managing Multiple Envs
+  - Listing Environments
+  - Deleting Environments
+  - Environment Variables
+
+### Pip_Poetry_Uv
+- pip
+  - pip install
+  - pip uninstall
+  - pip freeze
+  - pip list
+  - pip show
+  - pip install -r requirements.txt
+  - pip install -e . (editable)
+  - pip cache
+  - pip config
+  - requirements.txt Format
+- Poetry
+  - Installation
+  - poetry init
+  - poetry add
+  - poetry remove
+  - poetry install
+  - poetry run
+  - poetry build
+  - poetry publish
+  - pyproject.toml
+  - poetry.lock
+  - Virtual Env Management
+- uv (Astral)
+  - Why uv (Fast)
+  - uv pip
+  - uv venv
+  - uv tool
+  - vs pip
+  - vs poetry
+
+### Pyproject_Toml
+- PEP 518
+- PEP 621 (Project Metadata)
+- Sections
+  - [project]
+  - [build-system]
+  - [tool.pytest.ini_options]
+  - [tool.ruff]
+  - [tool.mypy]
+  - [tool.coverage]
+- Migration from setup.py
+- Examples
+
+### Ruff_Linter_Formatter
+- What is Ruff
+  - Rust-based
+  - Replaces Flake8, isort, Black
+  - Very Fast
+- Installation
+- Configuration (pyproject.toml)
+- Linting
+  - ruff check
+  - Rules
+  - Select/Ignore
+  - Per-file ignores
+- Formatting
+  - ruff format
+  - vs Black
+- Integration
+  - Pre-commit
+  - VS Code
+  - CI/CD
+
+### Black_Isort
+- Black
+  - Opinionated Formatter
+  - Configuration
+  - When to Use vs Ruff
+- isort
+  - Import Sorting
+  - Configuration
+  - When to Use vs Ruff
+
+### MyPy_Type_Checking
+- What is MyPy
+  - Static Type Checker
+  - Catches Type Errors
+- Installation
+- Running
+  - mypy file.py
+  - mypy directory/
+- Configuration (pyproject.toml)
+  - strict Mode
+  - Disallow Untyped
+  - Warn Return Any
+- Common Config Options
+- Ignoring Errors
+  - type: ignore
+  - @no_type_check
+- Integration
+  - VS Code
+  - Pre-commit
+  - CI/CD
+
+### Pre_commit_Hooks
+- What is Pre-commit
+  - Runs Checks Before Commit
+  - Prevents Bad Code
+- Installation
+  - pre-commit install
+- .pre-commit-config.yaml
+  - repos
+  - hooks
+  - args
+  - stages
+- Common Hooks
+  - ruff
+  - mypy
+  - trailing-whitespace
+  - end-of-file-fixer
+  - check-yaml
+  - check-json
+  - detect-private-key
+- Custom Hooks
+- Bypassing (git commit --no-verify)
+
+### Python_Packaging
+- Package Structure
+  - src/ Layout
+  - Flat Layout
+- Building Packages
+  - build Module
+  - python -m build
+- Distribution Formats
+  - Source Distribution (sdist)
+  - Wheel (.whl)
+  - Built Distribution
+- Publishing
+  - PyPI
+  - TestPyPI
+  - twine
+  - poetry publish
+  - uv publish
+- pyproject.toml Build System
+  - setuptools
+  - hatchling
+  - flit-core
+  - poetry-core
+```
