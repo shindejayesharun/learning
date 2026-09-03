@@ -1,246 +1,275 @@
-# 🐍 Python OOP: Decorators — Detailed Guide
+In Python, a **Decorator** is a design pattern that allows you to dynamically modify or extend the behavior of a function or method without permanently modifying its actual source code. 
 
-Decorators are one of Python's most powerful and elegant features. They allow you to modify or enhance functions and methods without changing their actual source code.
+Decorators are essentially **"wrappers"** around existing code. They are a prime example of Python's philosophy of treating functions as "First-Class Citizens."
 
----
-
-## 1️⃣ Functions as First-Class Objects (Review)
-In Python, functions are objects just like strings or integers. This is the foundation that makes decorators possible.
-
-### 🔹 Assign to Variable
-```python
-def greet(): return "Hello"
-say_hello = greet
-print(say_hello())  # Hello
-```
-
-### 🔹 Pass as Argument
-```python
-def shout(func):
-    return func().upper()
-print(shout(greet))  # HELLO
-```
-
-### 🔹 Return from Function
-```python
-def make_greeter():
-    def inner(): return "Hi!"
-    return inner
-new_greeter = make_greeter()
-```
-
-### 🔹 Store in Data Structure
-```python
-operations = {'add': lambda x,y: x+y, 'sub': lambda x,y: x-y}
-print(operations['add'](5, 3))  # 8
-```
+To understand decorators deeply, we must first understand the foundational concepts they rely on.
 
 ---
 
-## 2️⃣ Higher-Order Functions
-A higher-order function is any function that does at least one of the following:
-1. Takes one or more functions as arguments.
-2. Returns a function as its result.
+### 1. The Foundation: First-Class Functions and Closures
 
-`map()`, `filter()`, and `sorted()` (with a `key` argument) are built-in higher-order functions. Decorators are essentially custom higher-order functions.
+Python functions are objects. They can be:
+1. Assigned to variables.
+2. Passed as arguments to other functions.
+3. Returned from other functions.
 
----
-
-## 3️⃣ Closures
-### 🔹 What is a Closure?
-A closure is a function object that remembers values from its enclosing lexical scope even after the scope has finished executing.
-
-### 🔹 Free Variables
-Variables referenced inside a nested function that are not defined in that nested function (they come from the outer function).
-
+#### A. Functions as Arguments (Higher-Order Functions)
 ```python
-def multiplier_factory(factor): # Outer function
-    def multiply(n):            # Inner function
-        return n * factor       # 'factor' is a free variable
-    return multiply
+def shout(text):
+    return text.upper()
 
-double = multiplier_factory(2)
-triple = multiplier_factory(3)
-print(double(5))  # 10
-print(triple(5))  # 15
-# 'factor' (2 and 3) is "remembered" by the closures
+def whisper(text):
+    return text.lower()
+
+# Pass functions as arguments
+def greet(func, name):
+    return func(f"Hello, {name}")
+
+print(greet(shout, "Alice"))  # Output: HELLO, ALICE
+print(greet(whisper, "Bob"))  # Output: hello, bob
 ```
 
-### 🔹 `__closure__` Attribute
-You can inspect the captured free variables.
-```python
-print(double.__closure__[0].cell_contents)  # 2
-```
-
-### 🔹 Use Cases
-- Data hiding (lightweight encapsulation without classes).
-- State retention between function calls.
-- **The core mechanism behind decorators.**
-
----
-
-## 4️⃣ Nested Functions
-### 🔹 Function Inside Function
-Defined using `def` inside another `def`.
-
-### 🔹 Scope Access
-Inner functions can read variables from the outer function's scope (Closure) and the global scope. To *modify* them, they need the `nonlocal` or `global` keyword.
+#### B. Closures (Functions returning Functions)
+A closure is an inner function that remembers the variables from the scope in which it was created, even after the outer scope has finished executing.
 
 ```python
-def outer():
-    count = 0
-    def inner():
-        nonlocal count # Required to modify outer variable
-        count += 1
-        return count
-    return inner
+def make_multiplier(n):
+    # 'multiplier' is an inner function
+    def multiplier(x):
+        # It remembers 'n' from the outer scope
+        return x * n
+    return multiplier # Returns the function, not the result
+
+times_3 = make_multiplier(3)
+times_5 = make_multiplier(5)
+
+print(times_3(10))  # Output: 30
+print(times_5(10))  # Output: 50
 ```
 
 ---
 
-## 5️⃣ Decorator Basics
-### 🔹 What is a Decorator?
-A function that takes another function as an argument, adds some kind of functionality, and returns a new function—without altering the original source code.
+### 2. Anatomy of a Basic Decorator
 
-### 🔹 Syntax (`@decorator_name`)
-Syntactic sugar applied directly above the function definition.
+A decorator is simply a function that takes an original function as an argument, defines an inner "wrapper" function that adds some behavior, and returns the wrapper.
+
+```python
+def my_decorator(func):
+    # The wrapper function takes the same arguments as the original function
+    def wrapper():
+        print("Something is happening BEFORE the function is called.")
+        result = func()  # Call the original function
+        print("Something is happening AFTER the function is called.")
+        return result
+    return wrapper
+
+# Applying the decorator manually
+def say_hello():
+    print("Hello!")
+
+say_hello = my_decorator(say_hello)
+
+say_hello()
+# Output:
+# Something is happening BEFORE the function is called.
+# Hello!
+# Something is happening AFTER the function is called.
+```
+
+#### The `@` Syntax Sugar
+Python provides the `@` symbol to apply decorators elegantly. The code below does exactly the same thing as the manual assignment above.
 
 ```python
 @my_decorator
-def my_func():
-    pass
-```
+def say_hello():
+    print("Hello!")
 
-### 🔹 Without `@` Syntax
-What Python actually does under the hood:
-```python
-def my_func():
-    pass
-my_func = my_decorator(my_func) # Reassigning the function
+# When you call say_hello(), you are actually calling the wrapper().
 ```
-
-### 🔹 Decorator Takes Function, Returns Wrapper
-The decorator defines a `wrapper` (nested) function, adds behavior, calls the original function, and returns the wrapper.
 
 ---
 
-## 6️⃣ Building a Decorator Step by Step
+### 3. Handling Arguments: `*args` and `**kwargs`
 
-### 🔹 1. Wrapper Function
-```python
-def simple_logger(func):
-    def wrapper():
-        print(f"Executing {func.__name__}...")
-        func() # Call original
-        print("Done.")
-    return wrapper
-
-@simple_logger
-def say_hi():
-    print("Hi!")
-
-say_hi()
-# Executing say_hi...
-# Hi!
-# Done.
-```
-
-### 🔹 2. Preserving Metadata (`functools.wraps`)
-The problem with the above: `say_hi.__name__` now returns `"wrapper"`, not `"say_hi"`. It loses its identity and docstrings.
-**Fix:** Always use `@functools.wraps` inside the wrapper.
+The decorator above only works for functions that take zero arguments. To make a decorator work with *any* function (regardless of its arguments), we use `*args` (positional arguments) and `**kwargs` (keyword arguments).
 
 ```python
-import functools
-
-def simple_logger(func):
-    @functools.wraps(func) # Copies metadata from func to wrapper
-    def wrapper():
-        print(f"Executing {func.__name__}...")
-        func()
-    return wrapper
-```
-
-### 🔹 3. Accepting Arguments
-To make a decorator work on functions with *any* arguments, use `*args` and `**kwargs`.
-
-```python
-def smart_logger(func):
-    @functools.wraps(func)
+def universal_decorator(func):
     def wrapper(*args, **kwargs):
-        print(f"Calling {func.__name__} with {args}, {kwargs}")
-        result = func(*args, **kwargs) # Must capture return value!
+        print(f"Arguments received: args={args}, kwargs={kwargs}")
+        # Call the original function and pass all arguments through
+        result = func(*args, **kwargs)
+        print("Function executed successfully.")
         return result
     return wrapper
+
+@universal_decorator
+def add(a, b):
+    return a + b
+
+@universal_decorator
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}"
+
+print(add(5, 7)) 
+# Output: Arguments received: args=(5, 7), kwargs={}
+#         Function executed successfully.
+#         12
+
+print(greet("Alice", greeting="Hi"))
+# Output: Arguments received: args=('Alice',), kwargs={'greeting': 'Hi'}
+#         Function executed successfully.
+#         Hi, Alice
 ```
 
 ---
 
-## 7️⃣ Decorators with Arguments
-Sometimes you need to pass arguments to the decorator itself (e.g., `@repeat(num_times=3)`). This requires three levels of nesting.
+### 4. Preserving Metadata: `@functools.wraps`
 
-### 🔹 Decorator Factory
-The outermost function is a "factory" that takes the arguments and returns the actual decorator.
+When you use a decorator, the original function is replaced by the `wrapper` function. This means it loses its original metadata (like its name, docstring, and module).
+
+**The Problem:**
+```python
+def my_decorator(func):
+    def wrapper(*args, **kwargs):
+        """This is the wrapper's docstring."""
+        return func(*args, **kwargs)
+    return wrapper
+
+@my_decorator
+def say_hello():
+    """This is the original docstring."""
+    pass
+
+print(say_hello.__name__)     # Output: wrapper
+print(say_hello.__doc__)      # Output: This is the wrapper's docstring.
+```
+
+**The Solution:** Always use `@functools.wraps` inside your decorator to copy the metadata from the original function to the wrapper.
 
 ```python
-def repeat(n_times):          # Level 1: Factory (takes args)
-    def decorator(func):      # Level 2: The actual decorator (takes func)
-        @functools.wraps(func)
-        def wrapper(*args, **kwargs): # Level 3: The wrapper
-            for _ in range(n_times):
+from functools import wraps
+
+def my_decorator(func):
+    @wraps(func) # Copies __name__, __doc__, etc. from 'func' to 'wrapper'
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs)
+    return wrapper
+
+@my_decorator
+def say_hello():
+    """This is the original docstring."""
+    pass
+
+print(say_hello.__name__)     # Output: say_hello
+print(say_hello.__doc__)      # Output: This is the original docstring.
+```
+*Crucial best practice: Never write a decorator without `@functools.wraps`.*
+
+---
+
+### 5. Decorators with Arguments
+
+Sometimes you need to pass arguments to the decorator itself (e.g., `@repeat(3)`). To do this, you need **three levels of nesting**:
+1. The outer function takes the decorator's arguments.
+2. The middle function takes the target function.
+3. The inner function is the wrapper.
+
+```python
+from functools import wraps
+
+# Level 1: Takes decorator arguments
+def repeat(num_times): 
+    # Level 2: Takes the function
+    def decorator_repeat(func): 
+        # Level 3: The actual wrapper
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            for _ in range(num_times):
                 result = func(*args, **kwargs)
             return result
         return wrapper
-    return decorator
+    return decorator_repeat
 
-@repeat(n_times=3)
-def greet(name):
-    print(f"Hello {name}")
+@repeat(num_times=3)
+def say_hi(name):
+    print(f"Hi {name}!")
 
-greet("Alice") # Prints "Hello Alice" 3 times
-```
-### 🔹 When to Use
-When decorator behavior needs to be configurable (e.g., retry counts, access levels, API rate limits).
-
----
-
-## 8️⃣ Common Built-in Decorators (Class Level)
-
-### 🔹 `@staticmethod`
-- **No `self` or `cls`**: It doesn't know about the instance or the class.
-- **Usage**: Utility functions that logically belong to the class namespace but don't need instance state.
-```python
-class MathUtils:
-    @staticmethod
-    def add(a, b): return a + b
-MathUtils.add(1, 2) # Called without instance
-```
-
-### 🔹 `@classmethod`
-- **First Parameter: `cls`**: Receives the class itself, not an instance.
-- **Alternative Constructor / Factory Pattern**: The most common use case.
-```python
-class User:
-    def __init__(self, name, age):
-        self.name, self.age = name, age
-
-    @classmethod
-    def from_string(cls, data_str):
-        name, age = data_str.split(',')
-        return cls(name, int(age)) # Creates new instance
-
-u = User.from_string("Bob,30")
+say_hi("Alice")
+# Output:
+# Hi Alice!
+# Hi Alice!
+# Hi Alice!
 ```
 
 ---
 
-## 9️⃣ Practical Decorator Examples
+### 6. Class-Based Decorators
 
-### 🔹 Timing Decorator
+Because classes have `__call__` methods, an instance of a class can act as a decorator. This is often cleaner than nested functions when you need to maintain state.
+
 ```python
-import time, functools
+from functools import wraps
 
-def timer(func):
-    @functools.wraps(func)
+class CountCalls:
+    def __init__(self, func):
+        self.func = func
+        self.num_calls = 0
+        wraps(func)(self) # Preserve metadata (alternative syntax)
+
+    def __call__(self, *args, **kwargs):
+        self.num_calls += 1
+        print(f"Call {self.num_calls} of {self.func.__name__}")
+        return self.func(*args, **kwargs)
+
+@CountCalls
+def say_hello():
+    print("Hello!")
+
+say_hello() # Call 1 of say_hello \n Hello!
+say_hello() # Call 2 of say_hello \n Hello!
+say_hello() # Call 3 of say_hello \n Hello!
+print(say_hello.num_calls) # 3
+```
+
+---
+
+### 7. Stacking Decorators
+
+You can apply multiple decorators to a single function. They are applied **bottom-up** (the closest to the function is applied first), but they execute **top-down** (like an onion).
+
+```python
+def bold(func):
+    def wrapper():
+        return f"<b>{func()}</b>"
+    return wrapper
+
+def italic(func):
+    def wrapper():
+        return f"<i>{func()}</i>"
+    return wrapper
+
+@bold
+@italic
+def get_text():
+    return "Hello World"
+
+print(get_text()) 
+# Output: <b><i>Hello World</i></b>
+```
+*Execution flow:* `get_text` is passed to `italic`, which returns a wrapper. That wrapper is passed to `bold`, which returns the final wrapper. When called, `bold` executes first, calls `italic`'s wrapper, which calls the actual function.
+
+---
+
+### 8. Real-World Use Cases
+
+#### A. Timing a Function (`@timeit`)
+```python
+import time
+from functools import wraps
+
+def timeit(func):
+    @wraps(func)
     def wrapper(*args, **kwargs):
         start = time.perf_counter()
         result = func(*args, **kwargs)
@@ -248,141 +277,53 @@ def timer(func):
         print(f"{func.__name__} took {end - start:.4f} seconds")
         return result
     return wrapper
+
+@timeit
+def slow_function():
+    time.sleep(1)
+    return "Done"
 ```
 
-### 🔹 Retry Decorator (with arguments)
+#### B. Caching/Memoization (`@functools.lru_cache`)
+Built into Python's standard library. Automatically caches function return values based on arguments.
 ```python
-def retry(max_retries=3):
-    def decorator(func):
-        @functools.wraps(func)
-        def wrapper(*args, **kwargs):
-            for attempt in range(max_retries):
-                try:
-                    return func(*args, **kwargs)
-                except Exception as e:
-                    print(f"Attempt {attempt+1} failed: {e}")
-                    time.sleep(1)
-            raise Exception("All retries failed.")
-        return wrapper
-    return decorator
+from functools import lru_cache
+
+@lru_cache(maxsize=128)
+def expensive_computation(n):
+    print(f"Computing {n}...")
+    return n * n
+
+print(expensive_computation(4)) # Computes and prints 16
+print(expensive_computation(4)) # Returns 16 instantly from cache (no print)
 ```
 
-### 🔹 Cache / Memoize Decorator
-Speeds up recursive or heavy functions by storing results.
+#### C. Authentication Checks (Flask/FastAPI)
 ```python
-def memoize(func):
-    cache = {}
-    @functools.wraps(func)
-    def wrapper(*args):
-        if args not in cache:
-            cache[args] = func(*args)
-        return cache[args]
+from functools import wraps
+
+def requires_auth(func):
+    @wraps(func)
+    def wrapper(request, *args, **kwargs):
+        if not request.get('authenticated'):
+            raise PermissionError("You must be logged in.")
+        return func(request, *args, **kwargs)
     return wrapper
 
-# Note: Python has this built-in as @functools.lru_cache
-```
-
-*(Other examples like Validation, Rate Limiting, and Permission Checks follow the exact same pattern, usually checking arguments or environment variables before calling `func()`).*
-
----
-
-## 🔟 Class as Decorator
-Instead of a function, you can use a class to decorate a function by implementing the `__call__` method.
-
-### 🔹 `__call__` Method
-```python
-class CountCalls:
-    def __init__(self, func):
-        self.func = func
-        self.count = 0
-        functools.update_wrapper(self, func) # Preserve metadata
-
-    def __call__(self, *args, **kwargs):
-        self.count += 1
-        print(f"Call #{self.count} to {self.func.__name__}")
-        return self.func(*args, **kwargs)
-
-@CountCalls
-def say_hi():
-    print("Hi!")
-
-say_hi() # Call #1
-say_hi() # Call #2
-```
-
-### 🔹 When to Use vs Function Decorator
-Use a class decorator when you need to maintain complex state (like a counter or an LRU cache structure) more cleanly than using closures with `nonlocal`.
-
----
-
-## 1️⃣1️⃣ Stacking Decorators
-You can apply multiple decorators to a single function.
-
-### 🔹 Order of Execution
-```python
-@decorator_one
-@decorator_two
-def my_func():
-    pass
-```
-
-### 🔹 Bottom-Up Application (Creation)
-Decorators are applied **bottom-up** (closest to the function first).
-Python executes: `my_func = decorator_one(decorator_two(my_func))`
-
-### 🔹 Top-Down Execution (Calling)
-When you call `my_func()`, the execution order is **top-down**.
-`decorator_one`'s wrapper runs first, which eventually calls `decorator_two`'s wrapper, which eventually calls the real `my_func`.
-
-```python
-@timer      # Runs first (outermost)
-@logger     # Runs second
-def process_data():
-    pass
+@requires_auth
+def dashboard(request):
+    return "Welcome to your dashboard"
 ```
 
 ---
 
-## 1️⃣2️⃣ Common Mistakes
+### Summary Cheat Sheet
 
-### ❌ 1. Forgetting `functools.wraps`
-**Mistake:** The decorated function loses its `__name__`, `__doc__`, and becomes useless for debugging tools.
-**Fix:** Always use `@functools.wraps(func)` on your wrapper.
-
-### ❌ 2. Not Handling Return Value
-**Mistake:** The wrapper calls the function but doesn't return its result, so the caller gets `None`.
-**Fix:**
-```python
-def wrapper(*args, **kwargs):
-    result = func(*args, kwargs) # Must capture
-    return result                # Must return
-```
-
-### ❌ 3. Not Handling Arguments
-**Mistake:** Hardcoding `def wrapper():` means the decorator only works on functions with no arguments.
-**Fix:** Always use `def wrapper(*args, **kwargs):` and `func(*args, **kwargs)`.
-
-### ❌ 4. Modifying Original Function
-**Mistake:** Trying to rewrite the original function's bytecode or altering its behavior permanently in memory.
-**Fix:** Decorators should *wrap* and *delegate*, not mutate the original function object.
-
----
-
-## 🧠 Summary Cheat Sheet
-
-| Concept | Key Point |
-|---------|-----------|
-| **First-Class Functions** | Functions can be passed, returned, and stored. |
-| **Closure** | Inner function remembers outer function's variables. |
-| **Decorator Definition** | Function that takes a function and returns a wrapper. |
-| **`@` Syntax** | Syntactic sugar for `func = decorator(func)` |
-| **`functools.wraps`** | Mandatory for preserving function metadata. |
-| **`*args, **kwargs`** | Essential for flexible, universal decorators. |
-| **Decorator with Args** | Requires 3 levels of nesting (Factory -> Decorator -> Wrapper). |
-| **`@classmethod`** | Factory methods (alternative constructors). Takes `cls`. |
-| **`@staticmethod`** | Utility functions. Takes neither `self` nor `cls`. |
-| **Stacking** | Applied bottom-up, executed top-down. |
-
----
-
-Would you like to continue with the next topic (e.g., **Metaclasses & Descriptors**, **Data Classes & `attrs`**, or **Asynchronous OOP in Python**) in the same detailed format?
+| Concept | Syntax / Form | Purpose |
+| :--- | :--- | :--- |
+| **Basic Decorator** | `@dec` \n `def f():` | Modifies `f` without arguments. |
+| **Universal Wrapper** | `def wrapper(*args, **kwargs):` | Ensures decorator works with *any* function signature. |
+| **Preserve Metadata** | `@wraps(func)` inside wrapper | Prevents `f.__name__` and `f.__doc__` from being lost. |
+| **Decorator w/ Args** | `@dec(arg1, arg2)` \n `def f():` | Requires 3 levels of nesting (outer, decorator, wrapper). |
+| **Class Decorator** | `class Dec:` <br> `def __call__(self...):` | Good for decorators that need to maintain state. |
+| **Stacking** | `@dec1` <br> `@dec2` <br> `def f():` | Applied bottom-up. Executes top-down (onion model). |
