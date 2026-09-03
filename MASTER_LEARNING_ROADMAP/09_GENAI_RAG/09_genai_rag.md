@@ -1,4 +1,4 @@
-```markdown
+
 # 09_GENAI_RAG - Master Index
 
 ---
@@ -1806,4 +1806,3 @@
   - **9.8.7.4** Community (LangChain Larger)
   - **9.8.7.5** When to Use Which
   - **9.8.7.6** Using Together
-```
