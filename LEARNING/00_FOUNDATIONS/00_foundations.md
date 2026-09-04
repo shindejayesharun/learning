@@ -924,6 +924,84 @@
 
 ---
 
+## 00_4_OOPS
+
+### 00_4_1_OOP_Fundamentals
+- Four Pillars of OOP
+  - Encapsulation (Data Hiding & Invariant Protection)
+  - Abstraction (Complexity Reduction & Contracts)
+  - Inheritance (Taxonomy & Code Reuse)
+  - Polymorphism (Static vs Dynamic Dispatch)
+- SOLID Principles
+  - Single Responsibility Principle (SRP)
+  - Open/Closed Principle (OCP)
+  - Liskov Substitution Principle (LSP)
+  - Interface Segregation Principle (ISP)
+  - Dependency Inversion Principle (DIP)
+- Composition vs Inheritance
+  - Is-A vs Has-A Relationships
+  - Fragile Base Class Problem
+- Coupling and Cohesion Metrics
+
+### 00_4_Java_OOP (Java/)
+- Paradigm Overview (Static Typing, Class-Based)
+- Class & Instance Lifecycle
+  - Instance vs Class (Static) Fields
+  - Constructor Overloading & Chaining (`this`, `super`)
+  - Static & Instance Initializer Blocks
+- Access Modifiers & Encapsulation
+  - Visibility Matrix (`private`, default, `protected`, `public`)
+  - Immutability & Defensive Copying
+  - Modern Java Records (Java 14+)
+- Inheritance & Polymorphism
+  - Single Inheritance Model
+  - Method Overriding (`@Override`) vs Overloading
+  - Virtual Method Table (vtable) Resolution
+- Abstraction
+  - Abstract Classes vs Interfaces
+  - Default, Static, & Private Interface Methods
+- JVM Memory Model for OOP
+  - Stack vs Heap Allocation
+  - Object Header & Reference Pointers
+  - Generational Garbage Collection (G1GC, ZGC)
+- Advanced Features
+  - Sealed Classes (Java 17+)
+  - Generics & Bounded Wildcards (`? extends T`, `? super T`)
+
+### 00_4_Python_OOP (Python/)
+- Paradigm Overview (Dynamic Typing, Duck Typing)
+- Class & Object Lifecycle
+  - Object Creation (`__new__`) vs Initialization (`__init__`)
+  - Self Reference & Destructor (`__del__`)
+- Attributes & Access Control
+  - Instance vs Class Attributes
+  - Mutable Class Attribute Pitfalls
+  - Name Mangling (`_protected`, `__private`)
+- Encapsulation & Descriptors
+  - `@property`, `@setter`, `@deleter`
+- Inheritance & MRO
+  - Multiple Inheritance
+  - C3 Linearization Algorithm & `super()`
+- Polymorphism & Abstraction
+  - Duck Typing Mechanics
+  - Abstract Base Classes (`abc.ABC`)
+  - Structural Subtyping (`typing.Protocol`)
+- Dunder / Magic Methods
+  - String Representations (`__repr__`, `__str__`)
+  - Operator Overloading & Context Managers (`__enter__`/`__exit__`)
+- Performance & Modern Features
+  - Memory Optimization via `__slots__`
+  - Dataclasses (`@dataclass`)
+- CPython Memory Model
+  - Reference Counting & Cyclic GC
+
+### 00_4_Java_vs_Python_OOP (Comparison/)
+- Comparative Matrix (15+ Technical Dimensions)
+- Shared Domain Implementation (Notification System in Java & Python)
+- Architectural Decision Matrix
+
+---
+
 ## Daily_Schedule_Template
 
 - Morning (2 hrs): Learn New Concept
