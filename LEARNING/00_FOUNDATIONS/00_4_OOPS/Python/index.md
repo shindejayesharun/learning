@@ -1,3 +1,19 @@
+# 🐍 Python Object-Oriented Programming (OOP) Module Index
+
+Welcome to the Python OOP learning module. Below is the structured index of all detailed topic guides and comprehensive references:
+
+## 📚 Table of Contents & Topic Modules
+
+1. **[00_4_1_Classes_and_Objects.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_1_Classes_and_Objects.md)** — Class blueprints, object instantiation, `__init__` vs `__new__`, `self`, instance vs class attributes, `@classmethod`, `@staticmethod`, memory model (`__dict__`).
+2. **[00_4_2_Encapsulation.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_2_Encapsulation.md)** — Attribute visibility conventions (`_protected`, `__private`), Name Mangling, Pythonic `@property` getters, setters (`@prop.setter`), deleters, and data validation.
+3. **[00_4_3_Inheritance.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_3_Inheritance.md)** — Single/Multilevel/Multiple inheritance, `super()` calls, method overriding, Diamond Problem, and Method Resolution Order (MRO / C3 Linearization).
+4. **[00_4_4_Polymorphism.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_4_Polymorphism.md)** — Duck Typing, operator overloading via dunder methods (`__add__`, `__eq__`), method overloading alternatives (`singledispatch`), and structural subtyping (`typing.Protocol`).
+5. **[00_4_5_Abstraction.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_5_Abstraction.md)** — Abstract Base Classes (`abc.ABC`), `@abstractmethod`, concrete methods in ABCs, abstract properties, formal vs informal interfaces.
+6. **[00_4_6_Advanced_OOP_Concepts.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_6_Advanced_OOP_Concepts.md)** — Memory optimization with `__slots__`, `@dataclass` decorators, Metaclasses (`type`), context managers (`__enter__`/`__exit__`), and callable objects (`__call__`).
+7. **[00_4_Python_OOP_Complete_Guide.md](file:///c:/Users/hp/Documents/jayesh/learning/LEARNING/00_FOUNDATIONS/00_4_OOPS/Python/00_4_Python_OOP_Complete_Guide.md)** — Complete single-page master guide for quick reference and cheat sheets.
+
+---
+
 Switching to Python is a great move. Because you already understand the 4 pillars from Java, learning Python OOP will be much easier. 
 
 However, Python's philosophy is different. Java is strictly object-oriented and rigid (everything must be in a class, types are strict). Python is dynamically typed, flexible, and relies heavily on **conventions** rather than strict rules (like `private` keywords).
