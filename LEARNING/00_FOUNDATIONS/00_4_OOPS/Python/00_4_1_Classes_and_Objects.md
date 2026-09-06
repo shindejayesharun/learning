@@ -229,3 +229,85 @@ print(lap.__dict__)
 - [x] Class attributes are shared; Instance attributes are unique per object.
 - [x] Instance methods use `self`, `@classmethod` uses `cls`, `@staticmethod` takes neither.
 - [x] Instance attributes live inside `__dict__` by default.
+
+
+The most accurate answer is: **In Python, everything is an object.** 
+
+`type` is just a very special, fundamental object that is responsible for *creating other objects* (specifically, classes).
+
+To understand this, we have to look at the two layers of "things" in Python: **Instances** and **Classes**.
+
+### 1. Everything is an object
+In languages like Java or C++, there is a strict separation between "primitive types" (like numbers), "objects" (like classes), and "instances". In Python, there is no separation. **Everything** is an instance of a class. 
+
+*   Numbers are objects: `type(10)` -> `<class 'int'>`
+*   Strings are objects: `type("hello")` -> `<class 'str'>`
+*   Functions are objects: `type(my_func)` -> `<class 'function'>`
+*   **Classes are objects:** `type(Employee)` -> `<class 'type'>`
+
+Because a class is an object, you can do object-like things with it. You can pass a class into a function, you can assign it to a variable, and you can put it in a list:
+
+```python
+class Employee:
+    pass
+
+# Passing a class around like a normal object
+my_list = [Employee, int, str] 
+print(my_list[0])  # <class '__main__.Employee'>
+```
+
+### 2. Where does `type` fit in?
+If everything is an object, what creates them? Every object in Python has a "blueprint" (a class) that it was created from. 
+
+*   The blueprint for `10` is the `int` class.
+*   The blueprint for `"hello"` is the `str` class.
+*   The blueprint for an `employee` instance is the `Employee` class.
+
+But what is the blueprint for the `Employee` class itself? 
+
+That is where **`type`** comes in. `type` is the "blueprint for blueprints" (called a metaclass). 
+
+So the rule of thumb is:
+1. **Everything is an object** (including classes).
+2. Every object has a class that created it.
+3. The class that creates "class objects" is `type`.
+
+### The Ultimate Brain-Teaser
+Because "everything is an object", and `type` creates classes, what creates `type`? 
+
+In Python, `type` is an object, and it creates *itself*. It is its own blueprint!
+
+```python
+print(type(type)) 
+# Output: <class 'type'>
+```
+
+This might seem incredibly confusing at first, but it is what allows Python to be so flexible. 
+
+### Summary
+*   **"Everything is an object"** is the rule of Python.
+*   **`type`** is simply the ultimate top-level object that acts as the factory for all other classes.
+
+
+class Employee:
+
+    def __init__(self, name):
+        self.name = name
+
+emp = Employee("Jayesh")
+
+Employee("Jayesh")
+       ↓
+Python needs an Employee instance
+       ↓
+__new__() creates the instance
+       ↓
+__init__() initializes the instance
+       ↓
+instance returned
+       ↓
+emp references instance
+
+
+__new__ → create
+__init__ → initialize
