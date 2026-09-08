@@ -1,0 +1,167 @@
+\documentclass[10pt, letterpaper]{article}
+
+% ================= PACKAGES =================
+\usepackage[margin=0.55in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{tabularx}
+
+% ================= COLORS =================
+\definecolor{primary}{HTML}{1A1A2E}
+\definecolor{accent}{HTML}{0056b3}
+\definecolor{darkgray}{HTML}{444444}
+
+% ================= HYPERLINKS =================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdftitle={Jayesh Shinde - Lead Mobile Engineer},
+    pdfauthor={Jayesh Shinde}
+}
+
+% ================= SECTION FORMATTING =================
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\vspace{-0.4em}\rule{\textwidth}{0.5pt}]
+\titlespacing{\section}{0pt}{10pt}{5pt}
+
+\pagestyle{empty}
+
+% ================= CUSTOM COMMANDS =================
+\newcommand{\rhead}[3]{%
+    \noindent\begin{tabularx}{\textwidth}{@{}l X r@{}}
+        \textbf{#1} & \textit{#2} & \textit{#3}
+    \end{tabularx}\vspace{1pt}%
+}
+\newcommand{\rsub}[2]{%
+    \noindent\textit{\textbf{#1}} \hfill \textit{#2}\vspace{3pt}%
+}
+\newcommand{\tstack}[1]{%
+    \vspace{1pt}\textit{\small\textcolor{darkgray}{\textbf{Stack:} #1}}\vspace{2pt}%
+}
+
+\begin{document}
+
+% ================= HEADER =================
+\begin{center}
+    {\Huge\bfseries\color{primary} Jayesh Shinde} \\[4pt]
+    {\large\color{darkgray} Lead Mobile Engineer | Flutter, Android \& Cross-Platform Architecture} \\[8pt]
+    Pune, Maharashtra, India \textbar\ +91 7304610113 \textbar\ \href{mailto:shindejayesharun@gmail.com}{shindejayesharun@gmail.com} \\[2pt]
+    \href{https://linkedin.com/in/jayesh-shinde-98ab2349}{linkedin.com/in/jayesh-shinde-98ab2349} \textbar\ \href{https://github.com/shindejayesharun}{github.com/shindejayesharun}
+\end{center}
+
+\vspace{4pt}
+
+% ================= SUMMARY =================
+\section{Professional Summary}
+Lead Mobile Engineer with 8+ years of software engineering experience, specializing in building production-grade cross-platform and native mobile applications. Expert in \textbf{Flutter (Dart)} and \textbf{Android (Java/Kotlin)}, with deep expertise in state management (BLoC, Provider, Riverpod), offline-first architecture, real-time WebSocket integrations, and secure video streaming. Architected and shipped mobile apps for EdTech, AI surveillance, and enterprise domains, serving thousands of active users across India. Proven ability to lead mobile engineering teams, conduct architecture reviews, mentor developers, and bridge mobile clients with cloud-native backends (GCP, AWS). Strong complementary skills in Python backend development (FastAPI, Django) enabling end-to-end product ownership.
+
+% ================= SKILLS =================
+\section{Technical Skills}
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=0pt, itemsep=1pt]
+    \item \textbf{Flutter \& Dart:} Flutter 3.x, Dart 3, BLoC, Provider, Riverpod, GetX, Clean Architecture
+    \item \textbf{Android Native:} Java, Kotlin, MVVM, Jetpack Components, Retrofit, Room, Coroutines
+    \item \textbf{Mobile UI/UX:} Material Design 3, Responsive Layouts, Custom Animations, Theming
+    \item \textbf{Video \& Media:} ExoPlayer, HLS/DASH Streaming, Offline Video (Chunked + Encrypted)
+    \item \textbf{Real-Time:} WebSockets, Socket.IO, Firebase Cloud Messaging (FCM), Push Notifications
+    \item \textbf{State \& Storage:} Hive, SharedPreferences, SQLite/Room, Secure Storage, Keychain/Keystore
+    \item \textbf{Networking:} Dio, Retrofit, OkHttp, GraphQL, Certificate Pinning, Token Refresh Interceptors
+    \item \textbf{Backend (Complementary):} Python 3.10+, FastAPI, Django, Node.js, REST, gRPC
+    \item \textbf{Cloud:} GCP (Cloud Run, Firebase, FCM), AWS (S3, Lambda, SNS)
+    \item \textbf{DevOps \& CI/CD:} Codemagic, Fastlane, GitHub Actions, Firebase App Distribution
+    \item \textbf{Testing:} Flutter Test, Mockito, Integration Tests, Patrol, Widget Tests
+    \item \textbf{Leadership:} Mobile Architecture (ADRs), Code Reviews, Mentoring, Agile/Scrum
+\end{itemize}
+\end{multicols}
+
+% ================= EXPERIENCE =================
+\section{Professional Experience}
+
+% ---------- VALIANCE ----------
+\rhead{Valiance Solutions}{Noida, India (Hybrid/Remote)}{Jan 2022 -- Jun 2026}
+\rsub{Lead Mobile Engineer / Backend Tech Lead}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+
+    \item \textbf{Wildlife Eye \& Civic Eye (AI Surveillance -- Mobile Dashboards):}
+    Led mobile app development for AI surveillance platforms deployed across multiple Indian state forest departments. Built \textbf{React Native mobile apps} with real-time WebSocket connections for live alert streaming. Integrated Firebase FCM for critical wildlife push notifications (tiger, leopard, bear, elephant). Designed offline-first alert caching with background sync for low-connectivity forest areas. Implemented interactive map views with geospatial alert markers and image preview. Developed admin dashboard features for alert acknowledgment and dispatch workflows.
+    \tstack{React Native, TypeScript, WebSockets, Firebase FCM, React Navigation, MapView, GCP (Pub/Sub, Cloud Run, Firestore)}
+
+    \item \textbf{AgentSpace / Gemini Enterprise (GenAI Platform -- AP Govt.):}
+    Contributed to the mobile-responsive web chatbot interface for citizens querying government schemes via RAG-powered Gemini Enterprise. Collaborated on Flutter-based internal officer dashboard for secure document retrieval. Integrated Parichay OAuth 2.0 for citizen authentication with secure token refresh flows. Optimized mobile rendering for low-bandwidth rural users.
+    \tstack{Flutter, Dart, FastAPI, LangChain, Parichay OAuth 2.0, GCP (Cloud Run, Cloud VPN, Gemini Enterprise)}
+
+    \item \textbf{PTPKM Custom Encryption (Malaysia Sovereign Platform):}
+    Developed \textbf{custom Chrome Extensions} deployed via Chrome Enterprise policy for on-the-fly AES-256-GCM encryption of Gmail, Drive, Docs, and Sheets. Built mobile-friendly admin interfaces for audit log review and key management workflows. Integrated Fortanix KMS (FIPS 140-2 Level 3) for hardware-backed key management.
+    \tstack{Chrome Extensions, JavaScript, FastAPI, gRPC, Fortanix SDK, GCP Security Command Center}
+
+    \item \textbf{TechSagar (India's National Tech Repository):}
+    Contributed to mobile-responsive web interfaces for India's national tech repository (conceptualized by National Cyber Security Coordinator's office and DSCI). Built role-based dashboards optimized for mobile viewing by startups, academia, and government officials.
+    \tstack{Flutter, Django, FastAPI, Elasticsearch, GCP Cloud Run}
+
+    \item \textbf{Mobile Architecture \& Leadership:} Conducted structured mobile code reviews, authored Architecture Decision Records (ADRs) for cross-platform vs native decisions, and mentored junior mobile developers on Flutter state management, performance optimization, and clean architecture patterns. Established shared mobile component library reducing cross-project UI boilerplate.
+
+\end{itemize}
+
+\vspace{6pt}
+
+% ---------- PROFCYMA ----------
+\rhead{Profcyma Career Solutions}{Pune, India (On-site)}{Jan 2020 -- Jan 2022}
+\rsub{Lead Mobile / Full-Stack Developer}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+
+    \item \textbf{Prime Learning (EdTech -- Distance MBA Mobile App):}
+    Architected and shipped a \textbf{cross-platform Flutter mobile application} (iOS + Android) for distance MBA learning, serving 5,000+ active students. Built secure video streaming with \textbf{ExoPlayer} and HLS adaptive bitrate for smooth playback across network conditions. Implemented \textbf{offline-download feature} with chunked, encrypted local storage enabling rural students in low-connectivity regions to learn without streaming. Developed interactive quiz engine with real-time scoring, countdown timers, and instant explanations. Built student progress dashboards with course tracking, attendance, and performance analytics. Used \textbf{BLoC state management} for predictable state handling and comprehensive widget test coverage.
+    \tstack{Flutter, Dart, BLoC, ExoPlayer, Hive, SQLite, Dio, Firebase Auth, AWS S3}
+
+    \item \textbf{AgroEra (AgriTech Mobile App):}
+    Developed Flutter mobile application connecting farmers with real-time market data, weather forecasts, and crop advisory services. Implemented geolocation-based features for farm location tracking, push notifications for weather alerts, and offline caching for field usage in low-network areas.
+    \tstack{Flutter, Dart, Provider, Google Maps API, Firebase FCM, Hive, Django REST Backend}
+
+    \item \textbf{Mobile Leadership:} Mentored 3 junior mobile developers on Flutter best practices, BLoC patterns, and performance optimization. Reduced code review cycles and accelerated team onboarding through documented mobile architecture guidelines.
+
+\end{itemize}
+
+\vspace{6pt}
+
+% ---------- SMART TECH ----------
+\rhead{Smart Tech India}{Pune, India (On-site)}{Apr 2019 -- Jan 2020}
+\rsub{Android Developer}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+    \item \textbf{Hotel Feedback \& Customer Experience Platform (Android):}
+    Developed native Android applications for a B2B hotel feedback platform deployed across 10+ hotel chains. Architected a \textbf{dynamic JSON-driven UI rendering engine} where backend JSON payloads dictated frontend layouts, themes, colors, and form fields at runtime using \textbf{RecyclerView with multiple ViewTypes}. This enabled operations teams to onboard new hotel clients and fully customize apps from the backend admin panel without code changes or App Store releases, reducing client onboarding time significantly.
+    \item \textbf{Android Features:} Implemented offline caching with \textbf{SQLite} for poor hotel Wi-Fi environments, automatic background sync via REST APIs when connectivity restored, custom theming engine supporting different hotel brand identities, and real-time feedback submission with rating systems.
+    \item \textbf{Python Backend Support:} Developed Flask/Django REST APIs to support the mobile applications, handling feedback ingestion, admin configuration (JSON schema management), and data reporting.
+    \tstack{Android (Java/Kotlin), RecyclerView, SQLite, Retrofit, Gson, ConstraintLayout, Python, Flask/Django}
+\end{itemize}
+
+\vspace{6pt}
+
+% ---------- RACKSONSIT ----------
+\rhead{RacksonsIT Developers}{Jaysingpur, India (On-site)}{May 2018 -- Mar 2019}
+\rsub{Junior Android Developer}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+    \item Developed native Android applications focusing on core UI/UX implementation, RESTful API integrations (Retrofit/OkHttp), and local database management (SQLite). Enforced \textbf{MVVM architecture}, responsive design principles using ConstraintLayout, and clean code standards. Gained strong foundational experience in Android lifecycle management, memory optimization, and material design guidelines.
+    \tstack{Android, Java, Retrofit, OkHttp, SQLite, MVVM, ConstraintLayout, Git}
+\end{itemize}
+
+% ================= EDUCATION =================
+\section{Education}
+\rhead{Adarsh Institute of Technology \& Research Center}{Vita, Maharashtra}{Jun 2015 -- May 2018}
+\rsub{Bachelor of Engineering (B.E.) in Computer Engineering (Lateral Entry after Diploma)}{}
+
+% ================= CONTINUOUS LEARNING =================
+\section{Continuous Learning}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+    \item \textbf{Flutter \& Dart Ecosystem:} Actively tracking Flutter 3.x releases, Dart 3 patterns (records, sealed classes), Impeller rendering engine advances, and state management evolution (Riverpod 2.x, BLoC best practices).
+    \item \textbf{Mobile Architecture:} Following modern patterns in Clean Architecture for Flutter, modular app design, feature-first folder structures, and performance optimization techniques (shader compilation, lazy loading).
+    \item \textbf{Cross-Platform \& Native:} Exploring Kotlin Multiplatform (KMP), Compose Multiplatform, and advanced native integrations (platform channels, native modules) for high-performance mobile apps.
+\end{itemize}
+
+\end{document}

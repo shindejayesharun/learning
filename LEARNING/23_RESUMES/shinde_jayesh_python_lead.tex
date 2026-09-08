@@ -1,0 +1,163 @@
+\documentclass[10pt, letterpaper]{article}
+
+% ================= PACKAGES =================
+\usepackage[margin=0.55in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{tabularx}
+
+% ================= COLORS =================
+\definecolor{primary}{HTML}{1A1A2E}
+\definecolor{accent}{HTML}{0056b3}
+\definecolor{darkgray}{HTML}{444444}
+
+% ================= HYPERLINKS =================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdftitle={Jayesh Shinde - Python Lead Engineer},
+    pdfauthor={Jayesh Shinde}
+}
+
+% ================= SECTION FORMATTING =================
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\vspace{-0.4em}\rule{\textwidth}{0.5pt}]
+\titlespacing{\section}{0pt}{10pt}{5pt}
+
+\pagestyle{empty}
+
+% ================= CUSTOM COMMANDS =================
+\newcommand{\rhead}[3]{%
+    \noindent\begin{tabularx}{\textwidth}{@{}l X r@{}}
+        \textbf{#1} & \textit{#2} & \textit{#3}
+    \end{tabularx}\vspace{1pt}%
+}
+\newcommand{\rsub}[2]{%
+    \noindent\textit{\textbf{#1}} \hfill \textit{#2}\vspace{3pt}%
+}
+\newcommand{\tstack}[1]{%
+    \vspace{1pt}\textit{\small\textcolor{darkgray}{\textbf{Stack:} #1}}\vspace{2pt}%
+}
+
+\begin{document}
+
+% ================= HEADER =================
+\begin{center}
+    {\Huge\bfseries\color{primary} Jayesh Shinde} \\[4pt]
+    {\large\color{darkgray} Python Lead Engineer | Backend Architecture, GenAI \& Cloud Specialist} \\[8pt]
+    Pune, Maharashtra, India \textbar\ +91 7304610113 \textbar\ \href{mailto:shindejayesharun@gmail.com}{shindejayesharun@gmail.com} \\[2pt]
+    \href{https://linkedin.com/in/jayesh-shinde-98ab2349}{linkedin.com/in/jayesh-shinde-98ab2349}
+\end{center}
+
+\vspace{4pt}
+
+% ================= SUMMARY =================
+\section{Professional Summary}
+Python Lead Engineer with 8+ years of software engineering experience, specializing in building scalable backend systems, event-driven microservices, and AI/ML data pipelines in production environments. Expert in FastAPI, Django, and cloud-native architectures, delivering high-throughput, fault-tolerant systems for government AI, EdTech, AgriTech, and enterprise security domains. Proven ability to architect and ship complex Python solutions, integrate LLMs with advanced RAG pipelines, and lead backend engineering teams. Strong foundational experience in cross-platform mobile development and multi-cloud deployments (GCP, AWS).
+
+% ================= SKILLS =================
+\section{Technical Skills}
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=0pt, itemsep=1pt]
+    \item \textbf{Python Core:} 3.10+, Asyncio, Type Hints, Dataclasses, Concurrency, Design Patterns
+    \item \textbf{Frameworks:} FastAPI (primary), Django 4.x, DRF, Flask, WebSockets, gRPC
+    \item \textbf{GenAI/ML:} LangChain, LangGraph, RAG, Gemini Enterprise, Milvus, Vertex AI, YOLOv8
+    \item \textbf{Cloud (GCP):} Cloud Run, GKE, Pub/Sub, Cloud Storage, Cloud VPN, Cloud Armor, Load Balancing
+    \item \textbf{Cloud (AWS):} EC2, S3, Lambda, RDS, DynamoDB, SNS
+    \item \textbf{Databases:} PostgreSQL, MySQL, MongoDB, Redis, SQLite, Elasticsearch (GCP/GKE)
+    \item \textbf{Security:} OAuth 2.0 (Parichay, Google), JWT, Fortanix KMS, AES-256, Chrome Enterprise
+    \item \textbf{DevOps:} Docker, Kubernetes (GKE), Terraform, GitHub Actions, Nginx, Uvicorn, ELK Stack
+    \item \textbf{Testing:} Pytest, pytest-asyncio, Factory Boy, Hypothesis, Ruff, Black, MyPy, TDD
+    \item \textbf{Mobile:} Flutter, Dart, Android (Java/Kotlin), BLoC, Provider
+    \item \textbf{Leadership:} Architecture Design (ADRs), Code Reviews, Mentoring, Agile/Scrum
+\end{itemize}
+\end{multicols}
+
+% ================= EXPERIENCE =================
+\section{Professional Experience}
+
+% ---------- VALIANCE ----------
+\rhead{Valiance Solutions}{Noida, India (Hybrid/Remote)}{Jan 2022 -- Jun 2026}
+\rsub{Python Lead Developer / Backend Tech Lead}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+
+    \item \textbf{AgentSpace / Gemini Enterprise (GenAI Platform -- AP Govt.):}
+    Architected a Pub/Sub-driven, dual-use RAG system for citizens and government officers. Built automated ETL pipelines crawling 450+ government websites. Implemented semantic chunking $\rightarrow$ Vertex AI embeddings $\rightarrow$ Milvus vector DB ingestion. Orchestrated complex retrieval flows using \textbf{LangChain and LangGraph}. Integrated \textbf{Parichay OAuth 2.0} with secure JWT token refresh for citizen authentication. Configured GCP site-to-site VPN for secure classified data migration. Deployed behind GCP Cloud Armor (WAF) and Internal/External Load Balancers for high availability and DDoS protection. Multi-layer guardrails significantly reduced hallucination rates and optimized retrieval latency.
+    \tstack{Python 3.11, FastAPI, LangChain, LangGraph, Milvus, PostgreSQL, Redis, Vertex AI, Gemini Enterprise, Parichay OAuth 2.0, GCP (GKE, Pub/Sub, Cloud Armor, Load Balancing, Cloud VPN), Docker}
+
+    \item \textbf{Wildlife Eye \& Civic Eye (AI Surveillance):}
+    Architected an event-driven processing pipeline for AI surveillance platforms serving state forest departments. Designed GCP-native architecture: edge devices publish detection events $\rightarrow$ GCP Pub/Sub routes messages $\rightarrow$ Cloud Functions preprocess data $\rightarrow$ Vertex AI endpoint verifies $\rightarrow$ Database stores alert. Developed WebSocket broadcast server on Cloud Run for real-time dashboard updates. Integrated Firebase FCM for critical mobile push notifications.
+    \tstack{Python 3.11, FastAPI, GCP (Pub/Sub, Cloud Functions, Cloud Run, Vertex AI, Firestore), WebSockets, Firebase FCM, YOLOv8, Docker, GitHub Actions}
+
+    \item \textbf{PTPKM Custom Encryption \& Chrome Enterprise (Malaysia Sovereign Platform):}
+    Implemented zero-trust security with a custom PTPKM cryptographic algorithm for end-to-end file/VMS encryption. Integrated Fortanix KMS (FIPS 140-2 Level 3) via gRPC for hardware-backed key management. Developed custom Chrome Extensions deployed via Chrome Enterprise policy to intercept file operations in Gmail, Drive, Docs, and Sheets for on-the-fly AES-256-GCM encryption. Built rate-limited API gateway and comprehensive audit logging to \textbf{Elasticsearch (deployed on GCP/GKE)}.
+    \tstack{Python 3.11, FastAPI, gRPC, Fortanix SDK, Chrome Extensions, Redis, PostgreSQL, Elasticsearch (GCP), GCP Security Command Center, Docker}
+
+    \item \textbf{TechSagar (India's National Tech Repository):}
+    Contributed to core engineering of TechSagar, conceptualized by the National Cyber Security Coordinator's office and DSCI. Built Django + FastAPI backend with Elasticsearch for full-text indexing and faceted search across national innovations, research, and startups. Implemented role-based dashboards and moderation workflows.
+    \tstack{Python 3.11, Django, FastAPI, Elasticsearch, PostgreSQL, Redis, GCP Cloud Run, Docker}
+
+    \item \textbf{Performance, CI/CD \& Leadership:} Profiled Django ORM + PostgreSQL queries; significantly reduced average API response time and eliminated N+1 patterns across core endpoints. Built automated GitHub Actions pipelines (Ruff $\rightarrow$ MyPy $\rightarrow$ pytest $\rightarrow$ Docker build $\rightarrow$ deploy). Established a robust testing culture with high coverage standards, improving overall code quality and reducing production bugs. Mentored backend developers, conducted structured code reviews, and authored Architecture Decision Records (ADRs).
+
+\end{itemize}
+
+\vspace{6pt}
+
+% ---------- PROFCYMA ----------
+\rhead{Profcyma Career Solutions}{Pune, India (On-site)}{Jan 2020 -- Jan 2022}
+\rsub{Python / Full-Stack Developer}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+
+    \item \textbf{Prime Learning (EdTech -- Distance MBA):}
+    Architected cross-platform EdTech platform (Flutter mobile + Django backend) serving 5,000+ active users. Built Flutter app with secure video streaming, offline-download (chunked, encrypted storage), interactive quiz engine, and progress dashboards. Developed Django REST backend with multi-role API, JWT auth, and Celery + Redis for video processing and email tasks, optimizing synchronous API latency for heavy operations.
+    \tstack{Flutter, Dart, Python 3.10, Django 4.x, DRF, Celery, Redis, PostgreSQL, AWS S3, Docker, GitHub Actions}
+
+    \item \textbf{AgroEra (AgriTech Platform):}
+    Developed Django REST backend for agricultural technology platform connecting farmers with market data, weather forecasts, and crop advisory services. Built data pipelines using Celery + Redis for processing agricultural sensor data. Designed PostgreSQL schemas optimized for geospatial queries (PostGIS) and time-series data.
+    \tstack{Python 3.10, Django 4.x, DRF, Celery, Redis, PostgreSQL, PostGIS, AWS RDS, Docker}
+
+    \item \textbf{Mentoring:} Guided junior Python developers on Django ORM internals, REST API design, and testing best practices, accelerating team onboarding and code review efficiency.
+
+\end{itemize}
+
+\vspace{6pt}
+
+% ---------- SMART TECH ----------
+\rhead{Smart Tech India}{Pune, India (On-site)}{Apr 2019 -- Jan 2020}
+\rsub{Software Developer (Python / Android)}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+    \item \textbf{Android Development:} Developed native Android applications for a B2B hotel feedback and customer experience platform. Architected dynamic JSON-driven UI rendering engine where backend payloads dictated frontend layouts and themes at runtime. Implemented offline caching with SQLite and automatic background sync via REST APIs for low-connectivity hotel environments.
+    \item \textbf{Python Backend:} Developed Flask/Django REST APIs to support the mobile applications, handling feedback ingestion, admin configuration (JSON schema management), and data reporting. Implemented secure token refresh interceptors and certificate pinning for third-party integrations.
+    \tstack{Android (Java/Kotlin), Python, Django/Flask, PostgreSQL, SQLite, Retrofit, Gson}
+\end{itemize}
+
+\vspace{6pt}
+
+% ---------- RACKSONSIT ----------
+\rhead{RacksonsIT Developers}{Jaysingpur, India (On-site)}{May 2018 -- Mar 2019}
+\rsub{Junior Android Developer}{}
+
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+    \item Developed native Android applications focusing on core UI/UX implementation, RESTful API integrations (Retrofit/OkHttp), and local database management (SQLite). Enforced MVVM architecture, responsive design principles, and clean code standards in a professional software engineering environment.
+    \tstack{Android, Java, Retrofit, OkHttp, SQLite, MVVM, Git}
+\end{itemize}
+
+% ================= EDUCATION =================
+\section{Education}
+\rhead{Adarsh Institute of Technology \& Research Center}{Vita, Maharashtra}{Jun 2015 -- May 2018}
+\rsub{Bachelor of Engineering (B.E.) in Computer Engineering (Lateral Entry after Diploma)}{}
+
+% ================= CONTINUOUS LEARNING =================
+\section{Continuous Learning}
+\begin{itemize}[leftmargin=*, noitemsep, topsep=1pt, itemsep=2pt]
+    \item \textbf{GenAI \& LLM Ecosystem:} Studying Corrective RAG (CRAG) patterns for self-correcting retrieval loops, multi-agent supervisor orchestration in LangGraph, and formalizing guardrail frameworks  to reduce hallucination in production RAG systems. 
+    \item \textbf{Cloud-Native \& Security:} Exploring advanced zero-trust architectures, hardware-backed key management (Fortanix KMS), and secure, compliant data pipelines across GCP and AWS environments.
+\end{itemize}
+
+\end{document}
