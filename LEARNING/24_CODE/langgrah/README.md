@@ -20,6 +20,14 @@ This folder contains hands-on tutorials and Jupyter Notebooks demonstrating how 
   - **Human-in-the-Loop (HITL)**: Setting breakpoints (`interrupt_before=['tools']`) for manual trade/action approval.
   - **Multi-Agent Architectures**: Supervisor, Router-Worker, and Hierarchical Teams.
 
+- **[`agent_architectures_production_masterclass.ipynb`](./agent_architectures_production_masterclass.ipynb)**:
+  - **100% Real Computing Tools**: Zero dummy mocks or fake placeholders.
+  - **Architecture 1 (Router / Classifier)**: Enterprise IT incident triage & automated routing.
+  - **Architecture 2 (Autonomous ReAct)**: SRE live server diagnostics with real `psutil` CPU/RAM/Disk tools.
+  - **Architecture 3 (Plan-and-Execute)**: Decomposed multi-stage infrastructure security audit & adaptive replanning.
+  - **Architecture 4 (Reflexion / Actor-Critic)**: Production SQL generator with security guardrails & AST syntax validation on live `sqlite3`.
+  - **Architecture 5 (Supervisor Multi-Agent)**: Hierarchical cross-functional engineering team (Supervisor + SRE + DB + Security).
+
 ## 🚀 How to Run
 
 1. Open this workspace in VSCode / Antigravity IDE.
