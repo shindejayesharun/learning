@@ -219,7 +219,7 @@ Here is the verbatim transcript of your interview recording:
 * **Interviewer**: Okay, Jayesh, I think I'm done from my end. Thank you so much for joining and giving the answers for this.
 * **Jayesh**: Yeah.
 * **Interviewer**: So, I'm going to take a video recording feedback from you about the interview process and the way we ask the questions and response to you. Okay, okay. Concern suggestions or compliments, whatever you want to share. Yes.
-* **Jayesh**: Yeah, this interview process is best and there is some kind of each subject based on that some kind of questions in deeply way, so so this is best and for some question, each questions we have particular time and based on that we ask an answer and question answer, so this is best way. Otherwise we see in other interview they ask blindly on any things, so it's best way.
+* **Jayesh**: Yeah, this interview process is best and there is some kind of each subject based on that some kind of questions in deeply way, so so this is best and for some question, each questions we have particular time and based on that we ask an answer and question answer, so thacis is best way. Otherwise we see in other interview they ask blindly on any things, so it's best way.
 * **Interviewer**: Yeah, thank you so much, Jayesh.
 * **Jayesh**: Yeah.
 * **Interviewer**: Yeah, thank you once again and have a great day and all the best for your career.
