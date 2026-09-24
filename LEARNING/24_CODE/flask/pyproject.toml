@@ -7,7 +7,9 @@ authors = [
     { name = "Jayesh Shinde", email = "shindejayesharun@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "flask>=3.0.0",
+]
 
 [project.scripts]
 flask = "flask:main"
