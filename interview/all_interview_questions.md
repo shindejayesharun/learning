@@ -15,21 +15,21 @@ This document contains a comprehensive compilation of all technical, architectur
    - [Algorithms, Data Structures & Coding Challenges](#algorithms-data-structures--coding-challenges)
    - [Engineering Management, Agile & Leadership](#engineering-management-agile--leadership)
 2. [Questions Grouped by Company & Interview Session](#2-questions-grouped-by-company--interview-session)
-   - [Persistent Systems (Python FastAPI)](#1-persistent-systems---python-fastapi-01_08_26_persistantmd)
-   - [Expleo Group (L1 Full Stack & Cloud)](#2-expleo-group---l1-full-stack--cloud-03-09-26_expleogroupmd)
-   - [HSBC (L3 Technical & Microservices)](#3-hsbc---l3-technical--microservices-04-09-26_l3_hsbcmd)
-   - [InfoBeans (L1 Core Python)](#4-infobeans---l1-core-python-09-09-26_l1_infobeansmd)
-   - [Programming.com (GenAI Lead)](#5-programmingcom---genai-lead-10_08_26_programmingcommd)
-   - [HSBC (Python Full Stack)](#6-hsbc---python-full-stack-12-08-26-hsbc-python-full-stackmd)
-   - [Accion Labs (L1 Full Stack)](#7-accion-labs---l1-full-stack-14-08-26-accion-lab-l1md)
-   - [Altimetrik (L1 Python & DSA)](#8-altimetrik---l1-python--dsa-14-08-26_altrimetrick-l1md)
-   - [Accion Labs (L2 Backend & Cloud)](#9-accion-labs---l2-backend--cloud-19-08-26-l2-accion-labmd)
-   - [Infocusp / InfoBeans (L1 Senior Backend)](#10-infocusp--infobeans---l1-senior-backend-19-08-26_infocusp-l1md)
-   - [UXL / Aswini Bajaj (Engineering Manager)](#11-uxl--aswini-bajaj---engineering-manager-19-08-26_uxl_aswini_bajajmd)
-   - [Infocusp (L2 Kubernetes & Core Python)](#12-infocusp---l2-kubernetes--core-python-20-08-26-l2-infocupsmd)
-   - [Morningstar (Senior Backend & AI)](#13-morningstar---senior-backend--ai-26-08-26-morningstarmd)
-   - [HSBC (AI Engineer L3)](#14-hsbc---ai-engineer-l3-hsbc_05_08_26_ai_l3md)
-   - [Infosys HSBC (DevOps & Python Infra L3)](#15-infosys-hsbc---devops--python-infra-l3-infosys_hsbc_l3md)
+   - [Persistent Systems (Python FastAPI)](#1-persistent-systems---python-fastapi-2026-08-01_l1_persistent_fastapimd)
+   - [Expleo Group (L1 Full Stack & Cloud)](#2-expleo-group---l1-full-stack--cloud-2026-09-03_l1_expleomd)
+   - [HSBC (L3 Technical & Microservices)](#3-hsbc---l3-technical--microservices-2026-09-04_l3_hsbcmd)
+   - [InfoBeans (L1 Core Python)](#4-infobeans---l1-core-python-2026-09-09_l1_infobeansmd)
+   - [Programming.com (GenAI Lead)](#5-programmingcom---genai-lead-2026-08-10_l1_programming-com_genaimd)
+   - [HSBC (Python Full Stack)](#6-hsbc---python-full-stack-2026-08-12_l1_hsbc_python-full-stackmd)
+   - [Accion Labs (L1 Full Stack)](#7-accion-labs---l1-full-stack-2026-08-14_l1_accion-labsmd)
+   - [Altimetrik (L1 Python & DSA)](#8-altimetrik---l1-python--dsa-2026-08-14_l1_altimetrikmd)
+   - [Accion Labs (L2 Backend & Cloud)](#9-accion-labs---l2-backend--cloud-2026-08-19_l2_accion-labsmd)
+   - [Infocusp / InfoBeans (L1 Senior Backend)](#10-infocusp--infobeans---l1-senior-backend-2026-08-19_l1_infocuspmd)
+   - [UXL / Aswini Bajaj (Engineering Manager)](#11-uxl--aswini-bajaj---engineering-manager-2026-08-19_l1_uxl_aswini-bajajmd)
+   - [Infocusp (L2 Kubernetes & Core Python)](#12-infocusp---l2-kubernetes--core-python-2026-08-20_l2_infocuspmd)
+   - [Morningstar (Senior Backend & AI)](#13-morningstar---senior-backend--ai-2026-08-26_l1_morningstarmd)
+   - [HSBC (AI Engineer L3)](#14-hsbc---ai-engineer-l3-2026-08-05_l3_hsbc_aimd)
+   - [Infosys HSBC (DevOps & Python Infra L3)](#15-infosys-hsbc---devops--python-infra-l3-2026-08-04_l3_infosys-hsbc_devopsmd)
 
 ---
 
@@ -162,7 +162,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 # 2. Questions Grouped by Company & Interview Session
 
-### 1. Persistent Systems - Python FastAPI (`01_08_26_persistant.md`)
+### 1. Persistent Systems - Python FastAPI (`2026-08-01_l1_persistent_fastapi.md`)
 **Interviewer:** Avya | **Role:** Python FastAPI Web Framework Developer
 
 1. Please introduce yourself and your background.
@@ -185,7 +185,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 2. Expleo Group - L1 Full Stack & Cloud (`03-09-26_expleogroup.md`)
+### 2. Expleo Group - L1 Full Stack & Cloud (`2026-09-03_l1_expleo.md`)
 **Interviewer:** Sashir | **Role:** Senior Python Backend & Cloud Lead
 
 1. Can you please start by introducing yourself?
@@ -208,7 +208,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 3. HSBC - L3 Technical & Microservices (`04-09-26_l3_hsbc.md`)
+### 3. HSBC - L3 Technical & Microservices (`2026-09-04_l3_hsbc.md`)
 **Interviewer:** Vinayaka | **Role:** Senior Python Microservices Lead
 
 1. Can you give a quick background on your project experience and technology stack?
@@ -234,7 +234,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 4. InfoBeans - L1 Core Python (`09-09-26_l1_infobeans.md`)
+### 4. InfoBeans - L1 Core Python (`2026-09-09_l1_infobeans.md`)
 **Interviewer:** Shubham | **Role:** Senior Django / Python Developer
 
 1. Could you please provide a brief introduction about yourself?
@@ -250,7 +250,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 5. Programming.com - GenAI Lead (`10_08_26_programming.com.md`)
+### 5. Programming.com - GenAI Lead (`2026-08-10_l1_programming-com_genai.md`)
 **Interviewer:** GenAI Technical Panelist | **Role:** Generative AI Lead Engineer
 
 1. Please tell me about yourself and your experience in Generative AI.
@@ -272,7 +272,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 6. HSBC - Python Full Stack (`12-08-26-hsbc-python-full-stack.md`)
+### 6. HSBC - Python Full Stack (`2026-08-12_l1_hsbc_python-full-stack.md`)
 **Interviewers:** Niraj & Bhairav | **Role:** Python Full Stack Developer
 
 1. Please give a quick intro about yourself and your previous/current experience.
@@ -293,7 +293,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 7. Accion Labs - L1 Full Stack (`14-08-26-accion-lab-l1.md`)
+### 7. Accion Labs - L1 Full Stack (`2026-08-14_l1_accion-labs.md`)
 **Interviewer:** Technical Panelist | **Role:** Senior Full Stack Python Developer
 
 1. Briefly introduce yourself, your current project, and tech stack.
@@ -314,7 +314,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 8. Altimetrik - L1 Python & DSA (`14-08-26_altrimetrick-l1.md`)
+### 8. Altimetrik - L1 Python & DSA (`2026-08-14_l1_altimetrik.md`)
 **Interviewer:** Senior Tech Lead | **Role:** Senior Python & AI Engineer
 
 1. Quickly introduce yourself, focusing on your background with AI.
@@ -330,7 +330,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 9. Accion Labs - L2 Backend & Cloud (`19-08-26-l2-accion-lab.md`)
+### 9. Accion Labs - L2 Backend & Cloud (`2026-08-19_l2_accion-labs.md`)
 **Interviewer:** Senior Architect | **Role:** Python Lead & GCP Cloud Architect
 
 1. What is your overall experience with Python, GCP, and domains?
@@ -347,7 +347,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 10. Infocusp / InfoBeans - L1 Senior Backend (`19-08-26_infocusp-l1.md`)
+### 10. Infocusp / InfoBeans - L1 Senior Backend (`2026-08-19_l1_infocusp.md`)
 **Interviewer:** Savan Patel | **Role:** Senior Backend Engineer
 
 1. Can you give a quick introduction about your background and technical stack?
@@ -364,7 +364,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 11. UXL / Aswini Bajaj - Engineering Manager (`19-08-26_uxl_aswini_bajaj.md`)
+### 11. UXL / Aswini Bajaj - Engineering Manager (`2026-08-19_l1_uxl_aswini-bajaj.md`)
 **Interviewer:** Founder / Executive | **Role:** Full Stack Engineering Manager
 
 1. Can you give a brief introduction about your experience, role as a Python Lead, and team size managed?
@@ -386,7 +386,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 12. Infocusp - L2 Kubernetes & Core Python (`20-08-26-l2-infocups.md`)
+### 12. Infocusp - L2 Kubernetes & Core Python (`2026-08-20_l2_infocusp.md`)
 **Interviewer:** Technical Panelist | **Role:** Senior Python & Cloud / DevOps Engineer
 
 1. Give a summary of your recent GenAI project architecture for AP Govt.
@@ -402,7 +402,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 13. Morningstar - Senior Backend & AI (`26-08-26-morningstar.md`)
+### 13. Morningstar - Senior Backend & AI (`2026-08-26_l1_morningstar.md`)
 **Interviewers:** Preetam & Siddhesh | **Role:** Senior Backend & AI Engineer
 
 1. Quick introduction focusing on project work.
@@ -414,7 +414,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 14. HSBC - AI Engineer L3 (`hsbc_05_08_26_ai_l3.md`)
+### 14. HSBC - AI Engineer L3 (`2026-08-05_l3_hsbc_ai.md`)
 **Interviewer:** Tech Lead | **Role:** AI Engineer L3
 
 1. Quick introduction of your background, education, and skill set.
@@ -442,7 +442,7 @@ This document contains a comprehensive compilation of all technical, architectur
 
 ---
 
-### 15. Infosys HSBC - DevOps & Python Infra L3 (`infosys_hsbc_l3.md`)
+### 15. Infosys HSBC - DevOps & Python Infra L3 (`2026-08-04_l3_infosys-hsbc_devops.md`)
 **Interviewers:** Guru & Pawan | **Role:** DevOps Infra & Python Engineer L3
 
 1. Introduction and current split between Python development vs DevOps infrastructure work.
