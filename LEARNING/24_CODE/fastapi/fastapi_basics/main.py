@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, status
 
 # items sample data
 
@@ -31,9 +31,9 @@ app = FastAPI(title="My fast API")
 def home():
     return {"message": "Welcome to FastAPI1"}
 
-@app.get('/items/{item_id:int}')
-def get_item(item_id):
+@app.get('/items/{item_id}')
+def get_item(item_id: int):
     for item in items:
         if item['id'] == item_id:
             return item
-    return {"message":"item not found"} 
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Item not found")
