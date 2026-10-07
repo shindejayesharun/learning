@@ -116,12 +116,30 @@
       "kind": "passage",
       "shape": "polygon",
       "points": [
-        [300, 512],
-        [350, 512],
-        [350, 580],
-        [320, 580],
-        [320, 620],
-        [300, 620]
+        [
+          300,
+          512
+        ],
+        [
+          350,
+          512
+        ],
+        [
+          350,
+          580
+        ],
+        [
+          320,
+          580
+        ],
+        [
+          320,
+          620
+        ],
+        [
+          300,
+          620
+        ]
       ],
       "x": 300,
       "y": 512,
@@ -679,40 +697,85 @@
       "element": "Jal (Water)",
       "lord": "Lord Shiva & Jupiter (Guru)",
       "qualities": "Spiritual enlightenment, purity, health, wealth accumulation",
-      "bestFor": ["Devara (Pooja Mandir)", "Meditation", "Drinking water / RO purifier", "Open light space"],
-      "strictlyProhibited": ["Heavy cupboards", "Toilets", "Kitchen stove", "Dustbins"]
+      "bestFor": [
+        "Devara (Pooja Mandir)",
+        "Meditation",
+        "Drinking water / RO purifier",
+        "Open light space"
+      ],
+      "strictlyProhibited": [
+        "Heavy cupboards",
+        "Toilets",
+        "Kitchen stove",
+        "Dustbins"
+      ]
     },
     "agneya": {
       "name": "Agneya (South-East)",
       "element": "Agni (Fire)",
       "lord": "Agni Dev & Venus (Shukra)",
       "qualities": "Vitality, cooking energy, passion, good digestion",
-      "bestFor": ["Kitchen stove / Gas hob (face East)", "Electrical panels / microwave", "Geyser"],
-      "strictlyProhibited": ["Water sinks right next to stove", "Bedroom for master", "Pooja mandir"]
+      "bestFor": [
+        "Kitchen stove / Gas hob (face East)",
+        "Electrical panels / microwave",
+        "Geyser"
+      ],
+      "strictlyProhibited": [
+        "Water sinks right next to stove",
+        "Bedroom for master",
+        "Pooja mandir"
+      ]
     },
     "nairutya": {
       "name": "Nairutya (South-West)",
       "element": "Prithvi (Earth)",
       "lord": "Nirriti & Rahu",
       "qualities": "Stability, strength, leadership, financial protection",
-      "bestFor": ["Master Bedroom (Jayesh & Dhanashri)", "Main Kapat & Suitcases on top", "Cash safe & jewellery locker", "Bulk food storage"],
-      "strictlyProhibited": ["Main entrance", "Water bodies / borewell", "Pooja room", "Open pits"]
+      "bestFor": [
+        "Master Bedroom (Jayesh & Dhanashri)",
+        "Main Kapat & Suitcases on top",
+        "Cash safe & jewellery locker",
+        "Bulk food storage"
+      ],
+      "strictlyProhibited": [
+        "Main entrance",
+        "Water bodies / borewell",
+        "Pooja room",
+        "Open pits"
+      ]
     },
     "vayavya": {
       "name": "Vayavya (North-West)",
       "element": "Vayu (Air)",
       "lord": "Vayu Dev & Moon (Chandra)",
       "qualities": "Movement, relationships, guest hospitality, waste elimination",
-      "bestFor": ["Utility area", "Heavy Drum with tools/wires", "Dustbin / waste disposal", "Finished goods / pantry snacks"],
-      "strictlyProhibited": ["Heavy permanent safes", "Master bedroom"]
+      "bestFor": [
+        "Utility area",
+        "Heavy Drum with tools/wires",
+        "Dustbin / waste disposal",
+        "Finished goods / pantry snacks"
+      ],
+      "strictlyProhibited": [
+        "Heavy permanent safes",
+        "Master bedroom"
+      ]
     },
     "brahmastan": {
       "name": "Brahmastan (Center / Nabhimandala)",
       "element": "Akash (Space)",
       "lord": "Lord Brahma",
       "qualities": "Cosmic energy nucleus of the home, life-force circulation",
-      "bestFor": ["Open walking area / Common passage", "Ample lighting", "Unobstructed movement"],
-      "strictlyProhibited": ["Heavy columns/pillars", "Toilets", "Dustbins", "Clutter / heavy storage"]
+      "bestFor": [
+        "Open walking area / Common passage",
+        "Ample lighting",
+        "Unobstructed movement"
+      ],
+      "strictlyProhibited": [
+        "Heavy columns/pillars",
+        "Toilets",
+        "Dustbins",
+        "Clutter / heavy storage"
+      ]
     }
   }
 }

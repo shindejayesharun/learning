@@ -15,7 +15,7 @@
   <!-- Title Banner -->
   <rect x="30" y="25" width="840" height="86" rx="8" fill="#17212b"/>
   <text class="title" x="450" y="58">Maruti Mansion — Flat 302</text>
-  <text class="sub-title" x="450" y="84">2-BHK Layout with Balconies, Toilets, Utility & Kitchen (Vastu Shastra Optimized) | Baner, Pune</text>
+  <text class="sub-title" x="450" y="84">2-BHK Family Layout for Jayesh, Dhanashri, Baby Shreyash & Kalpesh (Vastu Shastra Optimized) | Baner, Pune</text>
 
   <!-- North Marker -->
   <g transform="translate(60, 150)">
@@ -32,14 +32,14 @@
           <text class="lbl" x="220" y="384">BALCONY NORTH (BED 1)</text>
           <text class="sub" x="220" y="402">3.00 × 1.00 m (3.00 Sq.M)</text>
           
-          <!-- Master bedroom -->
+          <!-- Master bedroom (Jayesh, Dhanashri & Shreyash) -->
           <rect class="room" x="140" y="410" width="158" height="153" fill="#ffe082" stroke="#334155" stroke-width="2.5" rx="3"/>
-          <text class="lbl" x="219" y="480.5">MASTER BEDROOM</text>
+          <text class="lbl" x="219" y="480.5">MASTER BEDROOM (JAYESH, DHANASHRI & SHREYASH)</text>
           <text class="sub" x="219" y="498.5">3.16 × 3.06 m (9.67 Sq.M)</text>
           
-          <!-- Bedroom 2 / Store -->
+          <!-- Bedroom 2 (Kalpesh Room & Study) -->
           <rect class="room" x="300" y="410" width="153" height="102" fill="#e1bee7" stroke="#334155" stroke-width="2.5" rx="3"/>
-          <text class="lbl" x="376.5" y="455">BEDROOM 2 / STORE</text>
+          <text class="lbl" x="376.5" y="455">BEDROOM 2 (KALPESH ROOM & STUDY)</text>
           <text class="sub" x="376.5" y="473">3.06 × 2.04 m (6.24 Sq.M)</text>
           
           <!-- Attached Toilet -->
@@ -47,9 +47,9 @@
           <text class="lbl" x="197.5" y="584">ATTACHED TOILET</text>
           <text class="sub" x="197.5" y="602">2.30 × 1.20 m (2.76 Sq.M)</text>
           
-          <!-- Utility -->
+          <!-- Utility (Tools & Drum Storage) -->
           <rect class="room" x="260" y="560" width="41" height="59" fill="#c5cae9" stroke="#334155" stroke-width="2.5" rx="3"/>
-          <text class="lbl" x="280.5" y="583.5">UTILITY</text>
+          <text class="lbl" x="280.5" y="583.5">UTILITY (TOOLS & DRUM STORAGE)</text>
           <text class="sub" x="280.5" y="601.5">0.82 × 1.18 m (0.97 Sq.M)</text>
           
           <!-- Common Toilet -->
@@ -57,9 +57,9 @@
           <text class="lbl" x="401" y="538">COMMON TOILET</text>
           <text class="sub" x="401" y="556">2.04 × 1.36 m (2.77 Sq.M)</text>
           
-          <!-- Living / dining -->
+          <!-- Living / dining (Family & Baby Play Area) -->
           <rect class="room" x="140" y="620" width="179" height="209" fill="#ffd59e" stroke="#334155" stroke-width="2.5" rx="3"/>
-          <text class="lbl" x="229.5" y="718.5">LIVING / DINING</text>
+          <text class="lbl" x="229.5" y="718.5">LIVING / DINING (FAMILY & BABY PLAY AREA)</text>
           <text class="sub" x="229.5" y="736.5">3.58 × 4.18 m (14.96 Sq.M)</text>
           
           <!-- Kitchen -->
@@ -79,151 +79,153 @@
           
   </g>
 
-  <!-- Vastu Furniture & Fixtures (Family Items Layer) -->
+  <!-- Vastu Furniture & Fixtures -->
   <g id="furnitureItems">
-    <!-- Main Kapat (Master Wardrobe & Safe) -->
-    <g transform="translate(145, 515)">
-      <rect width="75" height="38" rx="3" fill="#8b5cf6" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="37.5" y="22">MAIN KAPAT (SAFE)</text>
-    </g>
-
-    <!-- 2 Big Suitcases on top of Main Kapat -->
-    <g transform="translate(145, 515)">
-      <rect width="75" height="18" rx="2" fill="#a78bfa" stroke="#4c1d95" stroke-width="1.2" stroke-dasharray="3 2"/>
-      <text class="item-lbl" x="37.5" y="12" fill="#312e81" font-size="7">2 SUITCASES (VR)</text>
-    </g>
-
-    <!-- Master Double Bed -->
-    <g transform="translate(205, 425)">
-      <rect width="75" height="85" rx="3" fill="#f59e0b" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="37.5" y="45.5">MASTER BED (J&D&S)</text>
-    </g>
-
-    <!-- Laptop Table (Work Desk) -->
-    <g transform="translate(145, 415)">
-      <rect width="45" height="25" rx="3" fill="#06b6d4" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="22.5" y="15">LAPTOP TABLE</text>
-    </g>
-
-    <!-- Chair 1 (For Laptop Table) -->
-    <g transform="translate(158, 442)">
-      <rect width="18" height="18" rx="2" fill="#0891b2" stroke="#164e63" stroke-width="1.2"/>
-      <text class="item-lbl" x="9" y="11" font-size="6">CHAIR 1</text>
-    </g>
-
-    <!-- Kalpesh Bed (Bed 2) -->
-    <g transform="translate(305, 435)">
-      <rect width="48" height="72" rx="3" fill="#a855f7" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="24" y="39">KALPESH BED</text>
-    </g>
-
-    <!-- Furniture Kapat 1 (Kalpesh Kapat) -->
-    <g transform="translate(355, 415)">
-      <rect width="55" height="35" rx="3" fill="#8b5cf6" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="27.5" y="20.5">KAPAT 1 (KALPESH)</text>
-    </g>
-
-    <!-- Study Desk & Books (Study Things) -->
-    <g transform="translate(410, 450)">
-      <rect width="38" height="26" rx="3" fill="#0284c7" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="19" y="15">STUDY DESK</text>
-    </g>
-
-    <!-- Chair 2 (For Study Desk) -->
-    <g transform="translate(390, 452)">
-      <rect width="18" height="18" rx="2" fill="#0369a1" stroke="#075985" stroke-width="1.2"/>
-      <text class="item-lbl" x="9" y="11" font-size="6">CHAIR 2</text>
-    </g>
-
-    <!-- Devara (Pooja Mandir) -->
-    <g transform="translate(415, 415)">
-      <rect width="32" height="24" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
-      <text class="item-lbl" x="16" y="15">DEVARA (POOJA)</text>
-    </g>
-
-    <!-- TV Unit Table & Screen -->
-    <g transform="translate(275, 645)">
-      <rect width="22" height="65" rx="3" fill="#ec4899" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="11" y="35.5">TV UNIT</text>
-    </g>
-
-    <!-- Living Sofa Set -->
-    <g transform="translate(148, 645)">
-      <rect width="45" height="85" rx="3" fill="#0ea5e9" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="22.5" y="45.5">LIVING SOFA</text>
-    </g>
-
-    <!-- Furniture Kapat 2 (Living Storage Kapat) -->
-    <g transform="translate(148, 735)">
-      <rect width="45" height="32" rx="3" fill="#8b5cf6" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="22.5" y="18.5">KAPAT 2 (LIVING)</text>
-    </g>
-
-    <!-- Baby Tent House (Shreyash Play Tent) -->
-    <g transform="translate(230, 690)">
-      <rect width="40" height="40" rx="4" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 2"/>
-      <text class="item-lbl" x="20" y="23">BABY TENT</text>
-    </g>
-
-    <!-- Baby Toys Basket & Organizer -->
-    <g transform="translate(198, 645)">
-      <rect width="32" height="22" rx="3" fill="#f472b6" stroke="#db2777" stroke-width="1.5"/>
-      <text class="item-lbl" x="16" y="13.5">BABY TOYS</text>
-    </g>
-
-    <!-- Dining Table (4-Seater) -->
-    <g transform="translate(230, 760)">
-      <rect width="55" height="45" rx="3" fill="#14b8a6" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="27.5" y="25.5">DINING TABLE</text>
-    </g>
-
-    <!-- Motha Drum (Wires, Drill Machine & Tools) -->
-    <g transform="translate(265, 585)">
-      <rect width="28" height="28" rx="14" fill="#475569" stroke="#1e293b" stroke-width="2"/>
-      <text class="item-lbl" x="14" y="16.5" fill="#f8fafc" font-size="6.5">MOTHA DRUM</text>
-    </g>
-
-    <!-- Kitchen Rack & Storage Shelves -->
-    <g transform="translate(325, 635)">
-      <rect width="28" height="65" rx="3" fill="#d97706" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="14" y="35.5">KITCHEN RACK</text>
-    </g>
-
-    <!-- Fridge / Refrigerator -->
-    <g transform="translate(325, 585)">
-      <rect width="32" height="32" rx="3" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
-      <text class="item-lbl" x="16" y="18.5" fill="#ffffff">FRIDGE</text>
-    </g>
-
-    <!-- Cooking Gas Stove (Agni Sthan) -->
-    <g transform="translate(410, 715)">
-      <rect width="35" height="26" rx="3" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
-      <text class="item-lbl" x="17.5" y="16">GAS STOVE</text>
-    </g>
-
-    <!-- Kitchen Sink & RO Purifier -->
-    <g transform="translate(410, 585)">
-      <rect width="35" height="26" rx="3" fill="#0284c7" stroke="#0284c7" stroke-width="1.5"/>
-      <text class="item-lbl" x="17.5" y="16">SINK & RO</text>
-    </g>
-
-    <!-- Food Storage (Grains & Heavy Ration) -->
-    <g transform="translate(325, 715)">
-      <rect width="35" height="35" rx="3" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
-      <text class="item-lbl" x="17.5" y="20.5">FOOD STORAGE</text>
-    </g>
-
-    <!-- Kitchen Dustbin (Covered) -->
-    <g transform="translate(460, 615)">
-      <rect width="18" height="18" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="9" y="12" font-size="6">DUSTBIN</text>
-    </g>
-
-    <!-- General Dustbin (Utility) -->
-    <g transform="translate(265, 565)">
-      <rect width="16" height="16" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
-      <text class="item-lbl" x="8" y="11" font-size="6">DUSTBIN</text>
-    </g>
+    
+          <!-- Main Kapat (Master Wardrobe & Safe) -->
+          <g transform="translate(145, 515)">
+            <rect width="75" height="38" rx="3" fill="#8b5cf6" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="37.5" y="22">MAIN KAPAT</text>
+          </g>
+          
+          <!-- 2 Big Suitcases (Main Kapat Vr) -->
+          <g transform="translate(145, 515)">
+            <rect width="75" height="18" rx="3" fill="#a78bfa" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="37.5" y="12">2 BIG SUIT</text>
+          </g>
+          
+          <!-- Master Bed (Jayesh, Dhanashri & Shreyash) -->
+          <g transform="translate(205, 425)">
+            <rect width="75" height="85" rx="3" fill="#f59e0b" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="37.5" y="45.5">MASTER BED</text>
+          </g>
+          
+          <!-- Laptop Table (Work from Home) -->
+          <g transform="translate(145, 415)">
+            <rect width="45" height="25" rx="3" fill="#06b6d4" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="22.5" y="15.5">LAPTOP TAB</text>
+          </g>
+          
+          <!-- Chair 1 (Laptop Desk Chair) -->
+          <g transform="translate(158, 442)">
+            <rect width="18" height="18" rx="3" fill="#0891b2" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="9" y="12">CHAIR 1 (L</text>
+          </g>
+          
+          <!-- Bed (Kalpesh Bed) -->
+          <g transform="translate(305, 435)">
+            <rect width="48" height="72" rx="3" fill="#a855f7" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="24" y="39">BED (KALPE</text>
+          </g>
+          
+          <!-- Furniture Kapat 1 (Kalpesh Kapat) -->
+          <g transform="translate(355, 415)">
+            <rect width="55" height="35" rx="3" fill="#8b5cf6" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="27.5" y="20.5">FURNITURE </text>
+          </g>
+          
+          <!-- Study Desk & Books (Study Things) -->
+          <g transform="translate(410, 450)">
+            <rect width="38" height="26" rx="3" fill="#0284c7" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="19" y="16">STUDY DESK</text>
+          </g>
+          
+          <!-- Chair 2 (Study Chair) -->
+          <g transform="translate(390, 452)">
+            <rect width="18" height="18" rx="3" fill="#0369a1" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="9" y="12">CHAIR 2 (S</text>
+          </g>
+          
+          <!-- Devara (Pooja Mandir) -->
+          <g transform="translate(415, 415)">
+            <rect width="32" height="24" rx="3" fill="#f59e0b" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="16" y="15">DEVARA (PO</text>
+          </g>
+          
+          <!-- TV Unit Table & Screen -->
+          <g transform="translate(275, 645)">
+            <rect width="22" height="65" rx="3" fill="#ec4899" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="11" y="35.5">TV UNIT TA</text>
+          </g>
+          
+          <!-- Living Sofa Set -->
+          <g transform="translate(148, 645)">
+            <rect width="45" height="85" rx="3" fill="#0ea5e9" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="22.5" y="45.5">LIVING SOF</text>
+          </g>
+          
+          <!-- Furniture Kapat 2 (Living Storage Kapat) -->
+          <g transform="translate(148, 735)">
+            <rect width="45" height="32" rx="3" fill="#8b5cf6" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="22.5" y="19">FURNITURE </text>
+          </g>
+          
+          <!-- Baby Tent House (Shreyash Play Tent) -->
+          <g transform="translate(230, 690)">
+            <rect width="40" height="40" rx="3" fill="#38bdf8" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="20" y="23">BABY TENT </text>
+          </g>
+          
+          <!-- Baby Toys Basket / Rack (Shreyash Toys) -->
+          <g transform="translate(198, 645)">
+            <rect width="32" height="22" rx="3" fill="#f472b6" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="16" y="14">BABY TOYS </text>
+          </g>
+          
+          <!-- Dining Table (Family Dining) -->
+          <g transform="translate(230, 760)">
+            <rect width="55" height="45" rx="3" fill="#14b8a6" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="27.5" y="25.5">DINING TAB</text>
+          </g>
+          
+          <!-- Motha Drum (Wires, Drill Machine & Hardware Tools) -->
+          <g transform="translate(265, 585)">
+            <rect width="28" height="28" rx="3" fill="#475569" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="14" y="17">MOTHA DRUM</text>
+          </g>
+          
+          <!-- Kitchen Rack & Storage Shelves -->
+          <g transform="translate(325, 635)">
+            <rect width="28" height="65" rx="3" fill="#d97706" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="14" y="35.5">KITCHEN RA</text>
+          </g>
+          
+          <!-- Fridge / Refrigerator -->
+          <g transform="translate(325, 585)">
+            <rect width="32" height="32" rx="3" fill="#0284c7" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="16" y="19">FRIDGE / R</text>
+          </g>
+          
+          <!-- Cooking Gas Stove (Agni Sthan) -->
+          <g transform="translate(410, 715)">
+            <rect width="35" height="26" rx="3" fill="#ef4444" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="17.5" y="16">COOKING GA</text>
+          </g>
+          
+          <!-- Kitchen Sink & RO Water Purifier -->
+          <g transform="translate(410, 585)">
+            <rect width="35" height="26" rx="3" fill="#0284c7" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="17.5" y="16">KITCHEN SI</text>
+          </g>
+          
+          <!-- Food Storage (Heavy Grains & Ration) -->
+          <g transform="translate(325, 715)">
+            <rect width="35" height="35" rx="3" fill="#10b981" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="17.5" y="20.5">FOOD STORA</text>
+          </g>
+          
+          <!-- Kitchen Dustbin (Covered) -->
+          <g transform="translate(460, 615)">
+            <rect width="18" height="18" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="9" y="12">KITCHEN DU</text>
+          </g>
+          
+          <!-- General Dustbin (Utility) -->
+          <g transform="translate(265, 565)">
+            <rect width="16" height="16" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="8" y="11">GENERAL DU</text>
+          </g>
+          
   </g>
 
   <!-- Linked Windows -->
