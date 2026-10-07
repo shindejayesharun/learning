@@ -90,23 +90,8 @@
     ],
     items: [
       {
-        id: "item_devara",
-        name: "Devara (Pooja Mandir)",
-        category: "pooja",
-        roomId: "r5",
-        x: 415,
-        y: 415,
-        w: 32,
-        h: 24,
-        color: "#f59e0b",
-        vastuZone: "North-East (Ishanya Kon)",
-        vastuCompliance: "Ideal / Most Auspicious",
-        facingDirection: "Devotee faces East while praying",
-        vastuRule: "North-East is the sacred abode of Ishana (Lord Shiva) & Jupiter. Ideal for Devghar. Keep elevated at chest height, light, and pristine. Never touch toilet walls."
-      },
-      {
-        id: "item_cabbad_master",
-        name: "Cabbad (Master Wardrobe & Safe)",
+        id: "item_main_kapat",
+        name: "Main Kapat (Master Wardrobe & Safe)",
         category: "storage",
         roomId: "r4",
         x: 145,
@@ -116,143 +101,25 @@
         color: "#8b5cf6",
         vastuZone: "South-West (Nairutya Kon)",
         vastuCompliance: "Ideal / Most Auspicious",
-        facingDirection: "Doors open North or East",
-        vastuRule: "Heavy wardrobes and wealth/cash lockers should be on South or West walls in the South-West corner. Opening towards North invites Kubera's blessings of wealth and financial stability."
+        assignedTo: "Jayesh & Dhanashri",
+        facingDirection: "Doors open North towards Kubera",
+        vastuRule: "Master almirah placed on South/West wall in SW corner. Doors opening North bring financial stability, wealth retention, and peace of mind."
       },
       {
-        id: "item_cabbad_bed2",
-        name: "Cabbad (Bed 2 Wardrobe)",
+        id: "item_suitcases",
+        name: "2 Big Suitcases (Main Kapat Vr)",
         category: "storage",
-        roomId: "r5",
-        x: 355,
-        y: 415,
-        w: 55,
-        h: 35,
-        color: "#8b5cf6",
-        vastuZone: "South / West of Room",
-        vastuCompliance: "Very Good",
-        facingDirection: "Doors open North",
-        vastuRule: "Placed against South wall, leaving the North-East zone of the room light, open, and airy."
-      },
-      {
-        id: "item_laptop_table",
-        name: "Laptop Table & Work Desk",
-        category: "work",
         roomId: "r4",
         x: 145,
-        y: 415,
-        w: 48,
-        h: 26,
-        color: "#06b6d4",
-        vastuZone: "North-East / North of Bedroom",
-        vastuCompliance: "Excellent",
-        facingDirection: "Person faces North while working",
-        vastuRule: "Facing North (Lord Kubera / intellect) or East (Surya / clarity & energy) while working enhances concentration, career growth, and sharp decision-making."
-      },
-      {
-        id: "item_tv_set",
-        name: "TV Set & Entertainment Console",
-        category: "entertainment",
-        roomId: "r9",
-        x: 275,
-        y: 645,
-        w: 20,
-        h: 65,
-        color: "#ec4899",
-        vastuZone: "East Wall of Living Hall (Purva)",
-        vastuCompliance: "Excellent",
-        facingDirection: "Viewers face East / North-East",
-        vastuRule: "Install TV on East or North wall of Living room. Viewers seated on the sofa face East, which promotes calm entertainment and positive family bonding."
-      },
-      {
-        id: "item_kitchen_rack",
-        name: "Kitchen Rack & Storage Shelves",
-        category: "kitchen",
-        roomId: "r10",
-        x: 325,
-        y: 635,
-        w: 28,
-        h: 65,
-        color: "#d97706",
-        vastuZone: "West & South Kitchen Walls",
-        vastuCompliance: "Ideal",
-        facingDirection: "West-grounded",
-        vastuRule: "Heavy utensil racks, overhead spice shelves, and storage cupboards belong on South and West walls of the kitchen. Keep North and East light."
-      },
-      {
-        id: "item_food_storage",
-        name: "Food Storage (Grains & Heavy Ration)",
-        category: "storage",
-        roomId: "r10",
-        x: 325,
-        y: 715,
-        w: 35,
-        h: 35,
-        color: "#10b981",
-        vastuZone: "South-West Corner of Kitchen (Nairutya)",
-        vastuCompliance: "Ideal / Most Auspicious",
-        facingDirection: "South-West Corner",
-        vastuRule: "Heavy food grain containers (wheat, rice, pulses, cooking oils) stored in South-West corner of kitchen prevents spoilage, ensures Annapurna's blessing, and maintains kitchen abundance."
-      },
-      {
-        id: "item_gas_stove",
-        name: "Cooking Gas Stove (Agni Sthan)",
-        category: "kitchen",
-        roomId: "r10",
-        x: 410,
-        y: 715,
-        w: 35,
-        h: 26,
-        color: "#ef4444",
-        vastuZone: "South-East Corner (Agneya Kon)",
-        vastuCompliance: "Ideal / Supreme Vastu Sthan",
-        facingDirection: "Cook faces East while preparing food",
-        vastuRule: "South-East is the Agni (Fire) zone ruled by Shukra (Venus). Cooking while facing East brings good health, energy, and happiness to the entire household."
-      },
-      {
-        id: "item_kitchen_sink",
-        name: "Kitchen Sink & RO Water Purifier",
-        category: "kitchen",
-        roomId: "r10",
-        x: 410,
-        y: 585,
-        w: 35,
-        h: 26,
-        color: "#0284c7",
-        vastuZone: "North-East of Kitchen (Jala Sthan)",
-        vastuCompliance: "Excellent",
-        facingDirection: "North / North-East",
-        vastuRule: "Water element (Jal) belongs in the North-East corner of the kitchen. Keep distance between Sink and Gas Stove (Fire & Water must never collide to prevent family friction)."
-      },
-      {
-        id: "item_dustbin_kitchen",
-        name: "Kitchen Dustbin (Covered)",
-        category: "disposal",
-        roomId: "r11",
-        x: 460,
-        y: 615,
-        w: 18,
+        y: 515,
+        w: 75,
         h: 18,
-        color: "#64748b",
-        vastuZone: "Dry Balcony (Exterior Disposal)",
-        vastuCompliance: "Highly Recommended",
-        facingDirection: "Always covered with lid",
-        vastuRule: "Keep trash outside main cooking zone in Dry Balcony or under sink in an enclosed cabinet. NEVER place dustbins in North-East (blocks Lakshmi/prosperity) or in center Brahmastan."
-      },
-      {
-        id: "item_dustbin_utility",
-        name: "General Dustbin (Utility)",
-        category: "disposal",
-        roomId: "r7",
-        x: 265,
-        y: 565,
-        w: 16,
-        h: 16,
-        color: "#64748b",
-        vastuZone: "North-West / Disposal Zone (Vayavya)",
-        vastuCompliance: "Ideal Disposal Sthan",
-        facingDirection: "Enclosed",
-        vastuRule: "North-West (Vayavya) is the classic natural elimination & disposal zone in Vastu Shastra. Perfectly placed in Utility area."
+        color: "#a78bfa",
+        vastuZone: "South-West (Nairutya Loft)",
+        vastuCompliance: "Ideal Vastu Placement",
+        assignedTo: "Jayesh & Dhanashri",
+        facingDirection: "Resting on top of Main Kapat",
+        vastuRule: "Heavy luggage and travel suitcases placed on top of South-West cupboards provide beneficial heavy load in Nairutya, which is highly recommended in Vastu."
       },
       {
         id: "item_master_bed",
@@ -264,14 +131,47 @@
         w: 75,
         h: 85,
         color: "#f59e0b",
-        vastuZone: "South / South-West Headboard",
+        vastuZone: "South Headboard (Nairutya)",
         vastuCompliance: "Ideal / Most Auspicious",
+        assignedTo: "Jayesh, Dhanashri & Baby Shreyash",
         facingDirection: "Head towards South, feet towards North",
-        vastuRule: "Sleeping with head towards South aligns the human body's magnetic field with the Earth, ensuring deep restorative sleep, vitality, and peace. Sleeping with head towards North is strictly prohibited."
+        vastuRule: "Sleeping with head towards South aligns body magnetic polarity with Earth, ensuring deep restorative sleep, baby safety, and good health."
       },
       {
-        id: "item_bed2",
-        name: "Bedroom 2 Bed",
+        id: "item_laptop_table",
+        name: "Laptop Table (Work from Home Desk)",
+        category: "work",
+        roomId: "r4",
+        x: 145,
+        y: 415,
+        w: 45,
+        h: 25,
+        color: "#06b6d4",
+        vastuZone: "North Wall of Bedroom",
+        vastuCompliance: "Excellent",
+        assignedTo: "Jayesh",
+        facingDirection: "Sit facing North while working",
+        vastuRule: "Facing North while working on laptop invites career growth, mental sharpness, and professional opportunities."
+      },
+      {
+        id: "item_chair_1",
+        name: "Chair 1 (For Laptop Table)",
+        category: "furniture",
+        roomId: "r4",
+        x: 158,
+        y: 442,
+        w: 18,
+        h: 18,
+        color: "#0891b2",
+        vastuZone: "North Zone",
+        vastuCompliance: "Good",
+        assignedTo: "Jayesh",
+        facingDirection: "Facing North",
+        vastuRule: "Comfortable ergonomic chair placed at laptop table."
+      },
+      {
+        id: "item_bed_kalpesh",
+        name: "Kalpesh's Bed (Bedroom 2)",
         category: "furniture",
         roomId: "r5",
         x: 305,
@@ -279,10 +179,91 @@
         w: 48,
         h: 72,
         color: "#a855f7",
-        vastuZone: "South Headboard",
+        vastuZone: "South / West Headboard",
         vastuCompliance: "Very Good",
+        assignedTo: "Kalpesh",
         facingDirection: "Head towards South or East",
-        vastuRule: "Head towards South or East (for students/children, East head position improves memory and concentration)."
+        vastuRule: "Sleeping with head towards South or East promotes good memory, vitality, and restful sleep for brother Kalpesh."
+      },
+      {
+        id: "item_kapat_kalpesh",
+        name: "Furniture Kapat 1 (Kalpesh's Wardrobe)",
+        category: "storage",
+        roomId: "r5",
+        x: 355,
+        y: 415,
+        w: 55,
+        h: 35,
+        color: "#8b5cf6",
+        vastuZone: "South Wall of Bed 2",
+        vastuCompliance: "Very Good",
+        assignedTo: "Kalpesh",
+        facingDirection: "Doors open North",
+        vastuRule: "Placed against South wall, leaving North and East zones of the room open, light, and airy."
+      },
+      {
+        id: "item_study_desk",
+        name: "Study Desk & Books (Study Things)",
+        category: "work",
+        roomId: "r5",
+        x: 410,
+        y: 450,
+        w: 38,
+        h: 26,
+        color: "#0284c7",
+        vastuZone: "East Wall (Purva)",
+        vastuCompliance: "Excellent",
+        assignedTo: "Kalpesh",
+        facingDirection: "Sit facing East while studying",
+        vastuRule: "Studying while facing East (Surya) enhances memory retention, positive energy, and academic/career success."
+      },
+      {
+        id: "item_chair_2",
+        name: "Chair 2 (For Kalpesh's Study Desk)",
+        category: "furniture",
+        roomId: "r5",
+        x: 390,
+        y: 452,
+        w: 18,
+        h: 18,
+        color: "#0369a1",
+        vastuZone: "East Zone",
+        vastuCompliance: "Good",
+        assignedTo: "Kalpesh",
+        facingDirection: "Facing East",
+        vastuRule: "Study chair at Kalpesh's desk."
+      },
+      {
+        id: "item_devara",
+        name: "Devara (Pooja Mandir)",
+        category: "pooja",
+        roomId: "r5",
+        x: 415,
+        y: 415,
+        w: 32,
+        h: 24,
+        color: "#f59e0b",
+        vastuZone: "North-East (Ishanya Kon)",
+        vastuCompliance: "Ideal / Most Auspicious",
+        assignedTo: "Entire Family",
+        facingDirection: "Devotee faces East while praying",
+        vastuRule: "Ishanya is the sacred abode of Ishana (Lord Shiva) & Jupiter. Ideal for Devghar. Keep elevated at chest height, light, and pristine. If placed in Bed 2, keep a clean curtain partition."
+      },
+      {
+        id: "item_tv_unit",
+        name: "TV Unit Table & Media Console",
+        category: "entertainment",
+        roomId: "r9",
+        x: 275,
+        y: 645,
+        w: 22,
+        h: 65,
+        color: "#ec4899",
+        vastuZone: "East Wall of Living Hall",
+        vastuCompliance: "Excellent",
+        assignedTo: "Entire Family",
+        facingDirection: "Viewers face East / North-East",
+        vastuRule: "TV mounted on East wall. Family seated on sofa faces East, which promotes calm entertainment and positive family discussions."
       },
       {
         id: "item_living_sofa",
@@ -294,10 +275,59 @@
         w: 45,
         h: 85,
         color: "#0ea5e9",
-        vastuZone: "West & South Walls of Living Hall",
+        vastuZone: "West & South Walls",
         vastuCompliance: "Ideal",
-        facingDirection: "Sitting facing East or North",
-        vastuRule: "Heavy seating should rest against South and West walls. Guests and family seated facing East or North experience warmth, cordial relations, and positive mental ease."
+        assignedTo: "Entire Family",
+        facingDirection: "Sit facing East or North",
+        vastuRule: "Heavy sofa resting against South and West walls provides grounded comfort and cordial family discussions."
+      },
+      {
+        id: "item_kapat_living",
+        name: "Furniture Kapat 2 (Living Storage Kapat)",
+        category: "storage",
+        roomId: "r9",
+        x: 148,
+        y: 735,
+        w: 45,
+        h: 32,
+        color: "#8b5cf6",
+        vastuZone: "South-West of Living Room",
+        vastuCompliance: "Very Good",
+        assignedTo: "Entire Family",
+        facingDirection: "Opens North/East",
+        vastuRule: "Second furniture cupboard placed against West/South wall of living hall for general household linens and storage."
+      },
+      {
+        id: "item_baby_tent",
+        name: "Baby Tent House (Shreyash's Play Tent)",
+        category: "baby",
+        roomId: "r9",
+        x: 230,
+        y: 690,
+        w: 40,
+        h: 40,
+        color: "#38bdf8",
+        vastuZone: "North-East Zone of Living Room",
+        vastuCompliance: "Ideal for Child Energy",
+        assignedTo: "Baby Shreyash",
+        facingDirection: "Open & Well-lit",
+        vastuRule: "Children's play tent in the airy, well-lit North/East portion of living hall fosters joyful development, playful creativity, and safety under mother Dhanashri's watchful eyes."
+      },
+      {
+        id: "item_baby_toys",
+        name: "Baby Toys Basket & Organizer",
+        category: "baby",
+        roomId: "r9",
+        x: 198,
+        y: 645,
+        w: 32,
+        h: 22,
+        color: "#f472b6",
+        vastuZone: "Living Play Corner",
+        vastuCompliance: "Accessible & Safe",
+        assignedTo: "Baby Shreyash & Dhanashri",
+        facingDirection: "Near play area",
+        vastuRule: "Organized toy bin/rack keeps the central floor completely clutter-free and safe from tripping hazards."
       },
       {
         id: "item_dining_table",
@@ -311,8 +341,137 @@
         color: "#14b8a6",
         vastuZone: "West / North-West of Dining Hall",
         vastuCompliance: "Excellent",
-        facingDirection: "Head of family faces East while eating",
-        vastuRule: "Dining in West or North-West zone is highly beneficial for digestive health. Family members facing East while having meals absorbs positive solar vitality."
+        assignedTo: "Entire Family",
+        facingDirection: "Face East while eating",
+        vastuRule: "Dining in West or NW aids digestion. Facing East while having meals absorbs positive solar vitality."
+      },
+      {
+        id: "item_heavy_drum",
+        name: "Motha Drum (Wires, Drill Machine & Tools)",
+        category: "tools",
+        roomId: "r7",
+        x: 265,
+        y: 585,
+        w: 28,
+        h: 28,
+        color: "#475569",
+        vastuZone: "Utility (Vayavya / Heavy Tools Sthan)",
+        vastuCompliance: "Ideal & Child-Safe Placement",
+        assignedTo: "Jayesh & Kalpesh",
+        facingDirection: "Safely locked in Utility",
+        vastuRule: "Heavy drum with drill machines, electrical wires, and hardware tools belongs in Utility (r7). It keeps dangerous tools 100% away from Baby Shreyash while respecting Vastu rules for heavy iron/tools (Saturn)."
+      },
+      {
+        id: "item_kitchen_rack",
+        name: "Kitchen Rack & Storage Shelves",
+        category: "kitchen",
+        roomId: "r10",
+        x: 325,
+        y: 635,
+        w: 28,
+        h: 65,
+        color: "#d97706",
+        vastuZone: "West & South Kitchen Walls",
+        vastuCompliance: "Ideal",
+        assignedTo: "Dhanashri",
+        facingDirection: "Accessible Eastward",
+        vastuRule: "Heavy utensil racks and spice shelves belong on South & West kitchen walls. Keeps North and East walls light."
+      },
+      {
+        id: "item_fridge",
+        name: "Fridge / Refrigerator",
+        category: "kitchen",
+        roomId: "r10",
+        x: 325,
+        y: 585,
+        w: 32,
+        h: 32,
+        color: "#0284c7",
+        vastuZone: "North-West Corner of Kitchen",
+        vastuCompliance: "Ideal Refrigerator Sthan",
+        assignedTo: "Entire Family",
+        facingDirection: "Opens East or North",
+        vastuRule: "Refrigerator placed in NW or West of kitchen keeps food fresh and prevents fire-water clashes with the gas stove."
+      },
+      {
+        id: "item_gas_stove",
+        name: "Cooking Gas Stove (Agni Sthan)",
+        category: "kitchen",
+        roomId: "r10",
+        x: 410,
+        y: 715,
+        w: 35,
+        h: 26,
+        color: "#ef4444",
+        vastuZone: "South-East Corner (Agneya Kon)",
+        vastuCompliance: "Ideal / Supreme Vastu Sthan",
+        assignedTo: "Dhanashri",
+        facingDirection: "Cook faces East while preparing food",
+        vastuRule: "South-East is the Agni (Fire) zone. Cooking while facing East brings good health, energy, and happiness to the entire family."
+      },
+      {
+        id: "item_kitchen_sink",
+        name: "Kitchen Sink & RO Water Purifier",
+        category: "kitchen",
+        roomId: "r10",
+        x: 410,
+        y: 585,
+        w: 35,
+        h: 26,
+        color: "#0284c7",
+        vastuZone: "North-East of Kitchen (Jala Sthan)",
+        vastuCompliance: "Excellent",
+        assignedTo: "Dhanashri",
+        facingDirection: "North / North-East",
+        vastuRule: "Water element belongs in the North-East of the kitchen. Keep separated from gas stove."
+      },
+      {
+        id: "item_food_storage",
+        name: "Food Storage (Heavy Grains & Ration)",
+        category: "storage",
+        roomId: "r10",
+        x: 325,
+        y: 715,
+        w: 35,
+        h: 35,
+        color: "#10b981",
+        vastuZone: "South-West Corner of Kitchen (Nairutya)",
+        vastuCompliance: "Ideal / Annapurna Sthan",
+        assignedTo: "Dhanashri",
+        facingDirection: "South-West Corner",
+        vastuRule: "Heavy grain containers stored in South-West corner of kitchen prevents spoilage and maintains abundance."
+      },
+      {
+        id: "item_dustbin_kitchen",
+        name: "Kitchen Dustbin (Covered)",
+        category: "disposal",
+        roomId: "r11",
+        x: 460,
+        y: 615,
+        w: 18,
+        h: 18,
+        color: "#64748b",
+        vastuZone: "Dry Balcony (Exterior Disposal)",
+        vastuCompliance: "Highly Recommended",
+        assignedTo: "Entire Family",
+        facingDirection: "Always covered with lid",
+        vastuRule: "Keep trash outside main cooking zone in Dry Balcony. Never in North-East."
+      },
+      {
+        id: "item_dustbin_utility",
+        name: "General Dustbin (Utility)",
+        category: "disposal",
+        roomId: "r7",
+        x: 265,
+        y: 565,
+        w: 16,
+        h: 16,
+        color: "#64748b",
+        vastuZone: "North-West Disposal Zone (Vayavya)",
+        vastuCompliance: "Ideal Disposal Sthan",
+        assignedTo: "Entire Family",
+        facingDirection: "Enclosed",
+        vastuRule: "North-West (Vayavya) is the classic natural elimination & disposal zone."
       }
     ]
   };
@@ -480,6 +639,20 @@
           if (zone.id === 'uttara' || zone.id === 'purva' || zone.id === 'ishanya') {
             status = 'Optimal (Facing North/East boosts focus)';
             icon = '🌟';
+          }
+          break;
+        case 'baby':
+          if (zone.id === 'ishanya' || zone.id === 'purva' || zone.id === 'uttara' || zone.id === 'central') {
+            status = 'Joyful Child Energy (Safe & Stimulating)';
+            icon = '🧸';
+            advice = 'North and East sectors bring playful creativity and cheerful energy for baby Shreyash. Supervised by Dhanashri and free of sharp edges.';
+          }
+          break;
+        case 'tools':
+          if (zone.id === 'vayavya' || zone.id === 'pashchim' || zone.id === 'dakshin') {
+            status = 'Child-Safe & Grounded (Ideal Heavy Tool Storage)';
+            icon = '🛡️';
+            advice = 'Heavy tools (drill machine, wires, metal hardware) stored safely inside closed drum in Utility area. Zero access for toddler Shreyash.';
           }
           break;
       }
@@ -2506,12 +2679,32 @@
             ${item.facingDirection ? `
               <div class="vastu-facing-pill">🧭 Optimal Facing: ${item.facingDirection}</div>
             ` : ''}
+            ${item.assignedTo ? `
+              <div style="margin-top:6px; font-size:11px; color:#93c5fd; background:rgba(59,130,246,0.15); padding:4px 8px; border-radius:4px; border:1px solid rgba(59,130,246,0.3);">
+                👤 <strong>Assigned Family Member:</strong> ${item.assignedTo}
+              </div>
+            ` : ''}
             <div class="vastu-rule-text">${evalResult.advice || item.vastuRule || ''}</div>
           </div>
 
           <div class="form-group">
             <label class="form-label">Item Label / Name</label>
             <input type="text" class="input-text" id="itemNameInput" value="${item.name}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Assigned Family Member</label>
+            <select class="select-input" id="itemAssignedSelect">
+              <option value="Jayesh & Dhanashri" ${item.assignedTo === 'Jayesh & Dhanashri' ? 'selected' : ''}>Jayesh & Dhanashri</option>
+              <option value="Jayesh" ${item.assignedTo === 'Jayesh' ? 'selected' : ''}>Jayesh</option>
+              <option value="Dhanashri" ${item.assignedTo === 'Dhanashri' ? 'selected' : ''}>Dhanashri</option>
+              <option value="Baby Shreyash" ${item.assignedTo === 'Baby Shreyash' ? 'selected' : ''}>Baby Shreyash</option>
+              <option value="Baby Shreyash & Dhanashri" ${item.assignedTo === 'Baby Shreyash & Dhanashri' ? 'selected' : ''}>Baby Shreyash & Dhanashri</option>
+              <option value="Kalpesh" ${item.assignedTo === 'Kalpesh' ? 'selected' : ''}>Kalpesh (Brother)</option>
+              <option value="Jayesh, Dhanashri & Baby Shreyash" ${item.assignedTo === 'Jayesh, Dhanashri & Baby Shreyash' ? 'selected' : ''}>Jayesh, Dhanashri & Baby Shreyash</option>
+              <option value="Jayesh & Kalpesh" ${item.assignedTo === 'Jayesh & Kalpesh' ? 'selected' : ''}>Jayesh & Kalpesh</option>
+              <option value="Entire Family" ${item.assignedTo === 'Entire Family' ? 'selected' : ''}>Entire Family</option>
+            </select>
           </div>
 
           <div class="form-group">
@@ -2522,6 +2715,8 @@
               <option value="work" ${item.category === 'work' ? 'selected' : ''}>💻 Laptop / Study Desk</option>
               <option value="entertainment" ${item.category === 'entertainment' ? 'selected' : ''}>📺 TV & Media Console</option>
               <option value="kitchen" ${item.category === 'kitchen' ? 'selected' : ''}>🍳 Kitchen Appliance / Stove / Sink</option>
+              <option value="baby" ${item.category === 'baby' ? 'selected' : ''}>🧸 Baby Toys / Tent / Play</option>
+              <option value="tools" ${item.category === 'tools' ? 'selected' : ''}>🛠️ Tools / Heavy Drum / Hardware</option>
               <option value="disposal" ${item.category === 'disposal' ? 'selected' : ''}>🗑️ Dustbin / Disposal</option>
               <option value="furniture" ${item.category === 'furniture' ? 'selected' : ''}>🛏️ Bed / Sofa / Dining</option>
             </select>
@@ -2568,6 +2763,12 @@
           this.renderer.render();
         });
         document.getElementById('itemNameInput')?.addEventListener('change', () => app.pushHistory());
+
+        document.getElementById('itemAssignedSelect')?.addEventListener('change', (e) => {
+          item.assignedTo = e.target.value;
+          app.pushHistory();
+          this.onStateChanged();
+        });
 
         document.getElementById('itemCatSelect')?.addEventListener('change', (e) => {
           item.category = e.target.value;
