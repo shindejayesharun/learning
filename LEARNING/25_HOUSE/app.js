@@ -55,21 +55,21 @@
         points: [
           [300, 512],
           [350, 512],
-          [350, 578],
-          [370, 578],
-          [370, 620],
+          [350, 580],
+          [320, 580],
+          [320, 620],
           [300, 620]
         ],
         x: 300,
         y: 512,
-        w: 70,
+        w: 50,
         h: 108,
         showDims: true,
         color: "#e2e8f0"
       }
     ],
     doors: [
-      { id: "d1", name: "Main Entrance Door", roomId: "r9", wall: "right", offset: 139, width: 45, swing: "inward-right", type: "single" },
+      { id: "d1", name: "Main Entrance Door", roomId: "r9", wall: "right", offset: 180, width: 45, swing: "inward-right", type: "single" },
       { id: "d2", name: "Master Bedroom Door", roomId: "r4", wall: "right", offset: 111, width: 42, swing: "inward-right", type: "single" },
       { id: "d3", name: "Bedroom 2 Door", roomId: "r5", wall: "bottom", offset: 6, width: 42, swing: "inward-left", type: "single" },
       { id: "d4", name: "Master Toilet Door", roomId: "r6", wall: "top", offset: 80, width: 35, swing: "inward-right", type: "single" },
@@ -83,10 +83,237 @@
       { id: "w3", name: "Living West Window", roomId: "r9", wall: "left", offset: 60, width: 70, type: "sliding" },
       { id: "w5", name: "Master Toilet Ventilator", roomId: "r6", wall: "left", offset: 20, width: 30, type: "ventilator" },
       { id: "w6", name: "Common Toilet Ventilator", roomId: "r8", wall: "right", offset: 40, width: 30, type: "ventilator" },
-      { id: "w7", name: "Kitchen Window", roomId: "r10", wall: "right", offset: 75, width: 50, type: "sliding" },
+      { id: "w7", name: "Kitchen Window", roomId: "r10", wall: "right", offset: 30, width: 50, type: "sliding" },
       { id: "w_muxvo5l8", name: "STANDARD Window", roomId: "r5", wall: "right", offset: 70, width: 20, type: "standard" },
       { id: "w_muxw3jr0", name: "STANDARD Window", roomId: "r4", wall: "left", offset: 49, width: 41, type: "standard" },
       { id: "w_muxw5wbx", name: "STANDARD Window", roomId: "r4", wall: "top", offset: 66, width: 20, type: "standard" }
+    ],
+    items: [
+      {
+        id: "item_devara",
+        name: "Devara (Pooja Mandir)",
+        category: "pooja",
+        roomId: "r5",
+        x: 415,
+        y: 415,
+        w: 32,
+        h: 24,
+        color: "#f59e0b",
+        vastuZone: "North-East (Ishanya Kon)",
+        vastuCompliance: "Ideal / Most Auspicious",
+        facingDirection: "Devotee faces East while praying",
+        vastuRule: "North-East is the sacred abode of Ishana (Lord Shiva) & Jupiter. Ideal for Devghar. Keep elevated at chest height, light, and pristine. Never touch toilet walls."
+      },
+      {
+        id: "item_cabbad_master",
+        name: "Cabbad (Master Wardrobe & Safe)",
+        category: "storage",
+        roomId: "r4",
+        x: 145,
+        y: 515,
+        w: 75,
+        h: 38,
+        color: "#8b5cf6",
+        vastuZone: "South-West (Nairutya Kon)",
+        vastuCompliance: "Ideal / Most Auspicious",
+        facingDirection: "Doors open North or East",
+        vastuRule: "Heavy wardrobes and wealth/cash lockers should be on South or West walls in the South-West corner. Opening towards North invites Kubera's blessings of wealth and financial stability."
+      },
+      {
+        id: "item_cabbad_bed2",
+        name: "Cabbad (Bed 2 Wardrobe)",
+        category: "storage",
+        roomId: "r5",
+        x: 355,
+        y: 415,
+        w: 55,
+        h: 35,
+        color: "#8b5cf6",
+        vastuZone: "South / West of Room",
+        vastuCompliance: "Very Good",
+        facingDirection: "Doors open North",
+        vastuRule: "Placed against South wall, leaving the North-East zone of the room light, open, and airy."
+      },
+      {
+        id: "item_laptop_table",
+        name: "Laptop Table & Work Desk",
+        category: "work",
+        roomId: "r4",
+        x: 145,
+        y: 415,
+        w: 48,
+        h: 26,
+        color: "#06b6d4",
+        vastuZone: "North-East / North of Bedroom",
+        vastuCompliance: "Excellent",
+        facingDirection: "Person faces North while working",
+        vastuRule: "Facing North (Lord Kubera / intellect) or East (Surya / clarity & energy) while working enhances concentration, career growth, and sharp decision-making."
+      },
+      {
+        id: "item_tv_set",
+        name: "TV Set & Entertainment Console",
+        category: "entertainment",
+        roomId: "r9",
+        x: 275,
+        y: 645,
+        w: 20,
+        h: 65,
+        color: "#ec4899",
+        vastuZone: "East Wall of Living Hall (Purva)",
+        vastuCompliance: "Excellent",
+        facingDirection: "Viewers face East / North-East",
+        vastuRule: "Install TV on East or North wall of Living room. Viewers seated on the sofa face East, which promotes calm entertainment and positive family bonding."
+      },
+      {
+        id: "item_kitchen_rack",
+        name: "Kitchen Rack & Storage Shelves",
+        category: "kitchen",
+        roomId: "r10",
+        x: 325,
+        y: 635,
+        w: 28,
+        h: 65,
+        color: "#d97706",
+        vastuZone: "West & South Kitchen Walls",
+        vastuCompliance: "Ideal",
+        facingDirection: "West-grounded",
+        vastuRule: "Heavy utensil racks, overhead spice shelves, and storage cupboards belong on South and West walls of the kitchen. Keep North and East light."
+      },
+      {
+        id: "item_food_storage",
+        name: "Food Storage (Grains & Heavy Ration)",
+        category: "storage",
+        roomId: "r10",
+        x: 325,
+        y: 715,
+        w: 35,
+        h: 35,
+        color: "#10b981",
+        vastuZone: "South-West Corner of Kitchen (Nairutya)",
+        vastuCompliance: "Ideal / Most Auspicious",
+        facingDirection: "South-West Corner",
+        vastuRule: "Heavy food grain containers (wheat, rice, pulses, cooking oils) stored in South-West corner of kitchen prevents spoilage, ensures Annapurna's blessing, and maintains kitchen abundance."
+      },
+      {
+        id: "item_gas_stove",
+        name: "Cooking Gas Stove (Agni Sthan)",
+        category: "kitchen",
+        roomId: "r10",
+        x: 410,
+        y: 715,
+        w: 35,
+        h: 26,
+        color: "#ef4444",
+        vastuZone: "South-East Corner (Agneya Kon)",
+        vastuCompliance: "Ideal / Supreme Vastu Sthan",
+        facingDirection: "Cook faces East while preparing food",
+        vastuRule: "South-East is the Agni (Fire) zone ruled by Shukra (Venus). Cooking while facing East brings good health, energy, and happiness to the entire household."
+      },
+      {
+        id: "item_kitchen_sink",
+        name: "Kitchen Sink & RO Water Purifier",
+        category: "kitchen",
+        roomId: "r10",
+        x: 410,
+        y: 585,
+        w: 35,
+        h: 26,
+        color: "#0284c7",
+        vastuZone: "North-East of Kitchen (Jala Sthan)",
+        vastuCompliance: "Excellent",
+        facingDirection: "North / North-East",
+        vastuRule: "Water element (Jal) belongs in the North-East corner of the kitchen. Keep distance between Sink and Gas Stove (Fire & Water must never collide to prevent family friction)."
+      },
+      {
+        id: "item_dustbin_kitchen",
+        name: "Kitchen Dustbin (Covered)",
+        category: "disposal",
+        roomId: "r11",
+        x: 460,
+        y: 615,
+        w: 18,
+        h: 18,
+        color: "#64748b",
+        vastuZone: "Dry Balcony (Exterior Disposal)",
+        vastuCompliance: "Highly Recommended",
+        facingDirection: "Always covered with lid",
+        vastuRule: "Keep trash outside main cooking zone in Dry Balcony or under sink in an enclosed cabinet. NEVER place dustbins in North-East (blocks Lakshmi/prosperity) or in center Brahmastan."
+      },
+      {
+        id: "item_dustbin_utility",
+        name: "General Dustbin (Utility)",
+        category: "disposal",
+        roomId: "r7",
+        x: 265,
+        y: 565,
+        w: 16,
+        h: 16,
+        color: "#64748b",
+        vastuZone: "North-West / Disposal Zone (Vayavya)",
+        vastuCompliance: "Ideal Disposal Sthan",
+        facingDirection: "Enclosed",
+        vastuRule: "North-West (Vayavya) is the classic natural elimination & disposal zone in Vastu Shastra. Perfectly placed in Utility area."
+      },
+      {
+        id: "item_master_bed",
+        name: "Master Double Bed",
+        category: "furniture",
+        roomId: "r4",
+        x: 205,
+        y: 425,
+        w: 75,
+        h: 85,
+        color: "#f59e0b",
+        vastuZone: "South / South-West Headboard",
+        vastuCompliance: "Ideal / Most Auspicious",
+        facingDirection: "Head towards South, feet towards North",
+        vastuRule: "Sleeping with head towards South aligns the human body's magnetic field with the Earth, ensuring deep restorative sleep, vitality, and peace. Sleeping with head towards North is strictly prohibited."
+      },
+      {
+        id: "item_bed2",
+        name: "Bedroom 2 Bed",
+        category: "furniture",
+        roomId: "r5",
+        x: 305,
+        y: 435,
+        w: 48,
+        h: 72,
+        color: "#a855f7",
+        vastuZone: "South Headboard",
+        vastuCompliance: "Very Good",
+        facingDirection: "Head towards South or East",
+        vastuRule: "Head towards South or East (for students/children, East head position improves memory and concentration)."
+      },
+      {
+        id: "item_living_sofa",
+        name: "Living Sofa Set",
+        category: "furniture",
+        roomId: "r9",
+        x: 148,
+        y: 645,
+        w: 45,
+        h: 85,
+        color: "#0ea5e9",
+        vastuZone: "West & South Walls of Living Hall",
+        vastuCompliance: "Ideal",
+        facingDirection: "Sitting facing East or North",
+        vastuRule: "Heavy seating should rest against South and West walls. Guests and family seated facing East or North experience warmth, cordial relations, and positive mental ease."
+      },
+      {
+        id: "item_dining_table",
+        name: "Dining Table (4-Seater)",
+        category: "furniture",
+        roomId: "r9",
+        x: 230,
+        y: 760,
+        w: 55,
+        h: 45,
+        color: "#14b8a6",
+        vastuZone: "West / North-West of Dining Hall",
+        vastuCompliance: "Excellent",
+        facingDirection: "Head of family faces East while eating",
+        vastuRule: "Dining in West or North-West zone is highly beneficial for digestive health. Family members facing East while having meals absorbs positive solar vitality."
+      }
     ]
   };
 
@@ -96,8 +323,10 @@
       this.state = JSON.parse(JSON.stringify(INITIAL_STATE));
       this.history = [];
       this.historyIndex = -1;
-      this.selected = null; // { type: 'room'|'door'|'window', id: string }
+      this.selected = null; // { type: 'room'|'door'|'window'|'item', id: string }
       this.viewMode = 'color'; // 'color', 'blueprint', 'dims'
+      this.showVastuOverlay = false;
+      this.showItems = true;
       this.zoom = 1;
       this.pan = { x: 40, y: 20 };
       this.isPanning = false;
@@ -170,6 +399,91 @@
 
     getWindow(id) {
       return this.state.windows.find(w => w.id === id);
+    }
+
+    getItem(id) {
+      if (!this.state.items) this.state.items = [];
+      return this.state.items.find(i => i.id === id);
+    }
+
+    getVastuZoneForPoint(x, y) {
+      // Flat boundaries: X in [140, 485], Y in [365, 830]
+      // Center (Brahmastan): X ~ 280..350, Y ~ 520..620
+      if (x >= 280 && x <= 350 && y >= 520 && y <= 620) {
+        return { id: 'brahmastan', name: 'Brahmastan (Center)', element: 'Akash (Space)', color: '#f59e0b', sanskrit: 'ब्रह्मस्थान' };
+      }
+      const isNorth = y < 510;
+      const isSouth = y > 630;
+      const isEast = x > 330;
+      const isWest = x < 260;
+
+      if (isNorth && isEast) return { id: 'ishanya', name: 'Ishanya (North-East)', element: 'Jal (Water)', color: '#0284c7', sanskrit: 'ईशान्य' };
+      if (isSouth && isEast) return { id: 'agneya', name: 'Agneya (South-East)', element: 'Agni (Fire)', color: '#ea580c', sanskrit: 'आग्नेय' };
+      if (isSouth && isWest) return { id: 'nairutya', name: 'Nairutya (South-West)', element: 'Prithvi (Earth)', color: '#7c3aed', sanskrit: 'नैऋत्य' };
+      if (isNorth && isWest) return { id: 'vayavya', name: 'Vayavya (North-West)', element: 'Vayu (Air)', color: '#059669', sanskrit: 'वायव्य' };
+
+      if (isEast) return { id: 'purva', name: 'Purva (East)', element: 'Solar Energy', color: '#db2777', sanskrit: 'पूर्व' };
+      if (isWest) return { id: 'pashchim', name: 'Pashchim (West)', element: 'Varuna', color: '#475569', sanskrit: 'पश्चिम' };
+      if (isNorth) return { id: 'uttara', name: 'Uttara (North)', element: 'Kubera (Wealth)', color: '#0ea5e9', sanskrit: 'उत्तर' };
+      if (isSouth) return { id: 'dakshin', name: 'Dakshin (South)', element: 'Yama', color: '#b91c1c', sanskrit: 'दक्षिण' };
+
+      return { id: 'central', name: 'Central Zone', element: 'Prana Flow', color: '#f59e0b', sanskrit: 'मध्य' };
+    }
+
+    evaluateVastuCompliance(item) {
+      const zone = this.getVastuZoneForPoint(item.x + item.w / 2, item.y + item.h / 2);
+      let status = 'Good';
+      let icon = '✓';
+      let advice = item.vastuRule || '';
+
+      switch (item.category) {
+        case 'pooja':
+          if (zone.id === 'ishanya' || zone.id === 'purva' || zone.id === 'uttara') {
+            status = 'Auspicious (Optimal Vastu)';
+            icon = '🌟';
+          } else if (zone.id === 'nairutya') {
+            status = 'Inauspicious (Avoid Mandir in SW)';
+            icon = '⚠️';
+            advice = 'Vastu Shastra strongly advises keeping Pooja Mandir in Ishanya (NE) or East, never in South-West.';
+          } else {
+            status = 'Moderate';
+            icon = 'ℹ️';
+          }
+          break;
+        case 'storage':
+          if (zone.id === 'nairutya' || zone.id === 'dakshin' || zone.id === 'pashchim') {
+            status = 'Auspicious (Heavy Earth Energy)';
+            icon = '🌟';
+          } else if (zone.id === 'ishanya') {
+            status = 'Warning (Heavy storage in NE blocks energy)';
+            icon = '⚠️';
+            advice = 'Keep North-East light and open. Heavy almirahs belong in South or West.';
+          }
+          break;
+        case 'disposal':
+          if (zone.id === 'vayavya' || zone.id === 'agneya') {
+            status = 'Recommended Disposal Zone';
+            icon = '✓';
+          } else if (zone.id === 'ishanya' || zone.id === 'brahmastan') {
+            status = 'Strictly Prohibited (Dustbin in NE/Center)';
+            icon = '⚠️';
+            advice = 'Never place dustbins in Ishanya (blocks prosperity) or Brahmastan.';
+          }
+          break;
+        case 'kitchen':
+          if (zone.id === 'agneya') {
+            status = 'Supreme Vastu (Agni Sthan)';
+            icon = '🔥';
+          }
+          break;
+        case 'work':
+          if (zone.id === 'uttara' || zone.id === 'purva' || zone.id === 'ishanya') {
+            status = 'Optimal (Facing North/East boosts focus)';
+            icon = '🌟';
+          }
+          break;
+      }
+      return { zone, status, icon, advice };
     }
 
     snap(val) {
@@ -247,6 +561,7 @@
         </defs>
         <rect id="canvasBgRect" width="10000" height="10000" x="-5000" y="-5000" fill="url(#gridMajor)"/>
         <g id="viewportTransformGroup">
+          <g id="vastuOverlayGroup"></g>
           <g id="roomsGroup"></g>
           <g id="fixturesGroup"></g>
           <g id="windowsGroup"></g>
@@ -257,7 +572,9 @@
       `;
 
       this.viewportGroup = this.svg.querySelector('#viewportTransformGroup');
+      this.vastuOverlayGroup = this.svg.querySelector('#vastuOverlayGroup');
       this.roomsGroup = this.svg.querySelector('#roomsGroup');
+      this.fixturesGroup = this.svg.querySelector('#fixturesGroup');
       this.doorsGroup = this.svg.querySelector('#doorsGroup');
       this.windowsGroup = this.svg.querySelector('#windowsGroup');
       this.handlesGroup = this.svg.querySelector('#handlesGroup');
@@ -274,7 +591,9 @@
 
     render() {
       this.updateTransform();
+      this.renderVastuOverlay();
       this.renderRooms();
+      this.renderItems();
       this.renderWindows();
       this.renderDoors();
       this.renderHandles();
@@ -370,6 +689,285 @@
 
         group.appendChild(textGroup);
         this.roomsGroup.appendChild(group);
+      });
+    }
+
+    renderVastuOverlay() {
+      if (!this.vastuOverlayGroup) return;
+      this.vastuOverlayGroup.innerHTML = '';
+      if (!app.showVastuOverlay) return;
+
+      const minX = 135, maxX = 485, minY = 360, maxY = 830;
+      const midX1 = 250, midX2 = 350;
+      const midY1 = 510, midY2 = 630;
+
+      const sectors = [
+        // Top row (North)
+        { id: 'vayavya', name: 'NW वायव्य', elem: 'Vayu (Air)', x: minX, y: minY, w: midX1 - minX, h: midY1 - minY, fill: 'rgba(5, 150, 105, 0.12)', stroke: '#059669' },
+        { id: 'uttara', name: 'N उत्तर', elem: 'Kubera (Wealth)', x: midX1, y: minY, w: midX2 - midX1, h: midY1 - minY, fill: 'rgba(14, 165, 233, 0.12)', stroke: '#0ea5e9' },
+        { id: 'ishanya', name: 'NE ईशान्य', elem: 'Jal (Pooja/Water)', x: midX2, y: minY, w: maxX - midX2, h: midY1 - minY, fill: 'rgba(2, 132, 199, 0.18)', stroke: '#0284c7' },
+
+        // Middle row
+        { id: 'pashchim', name: 'W पश्चिम', elem: 'Varuna', x: minX, y: midY1, w: midX1 - minX, h: midY2 - midY1, fill: 'rgba(100, 116, 139, 0.12)', stroke: '#64748b' },
+        { id: 'brahmastan', name: 'ब्रह्मस्थान CENTER', elem: 'Akash (Open Space)', x: midX1, y: midY1, w: midX2 - midX1, h: midY2 - midY1, fill: 'rgba(245, 158, 11, 0.18)', stroke: '#f59e0b' },
+        { id: 'purva', name: 'E पूर्व', elem: 'Surya (Indra)', x: midX2, y: midY1, w: maxX - midX2, h: midY2 - midY1, fill: 'rgba(236, 72, 153, 0.12)', stroke: '#ec4899' },
+
+        // Bottom row (South)
+        { id: 'nairutya', name: 'SW नैऋत्य', elem: 'Prithvi (Safe/Almirah)', x: minX, y: midY2, w: midX1 - minX, h: maxY - midY2, fill: 'rgba(124, 58, 237, 0.16)', stroke: '#7c3aed' },
+        { id: 'dakshin', name: 'S दक्षिण', elem: 'Yama', x: midX1, y: midY2, w: midX2 - midX1, h: maxY - midY2, fill: 'rgba(185, 28, 28, 0.12)', stroke: '#b91c1c' },
+        { id: 'agneya', name: 'SE आग्नेय', elem: 'Agni (Fire/Kitchen)', x: midX2, y: midY2, w: maxX - midX2, h: maxY - midY2, fill: 'rgba(234, 88, 12, 0.18)', stroke: '#ea580c' },
+      ];
+
+      sectors.forEach(sec => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'svg-vastu-overlay');
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', sec.x);
+        rect.setAttribute('y', sec.y);
+        rect.setAttribute('width', sec.w);
+        rect.setAttribute('height', sec.h);
+        rect.setAttribute('fill', sec.fill);
+        rect.setAttribute('stroke', sec.stroke);
+        rect.setAttribute('stroke-width', '1.5');
+        rect.setAttribute('stroke-dasharray', '5 4');
+        rect.setAttribute('class', 'vastu-zone-sector');
+        g.appendChild(rect);
+
+        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txt.setAttribute('x', sec.x + sec.w / 2);
+        txt.setAttribute('y', sec.y + 18);
+        txt.setAttribute('fill', sec.stroke);
+        txt.setAttribute('font-size', '11');
+        txt.setAttribute('class', 'vastu-zone-title');
+        txt.textContent = sec.name;
+        g.appendChild(txt);
+
+        const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        sub.setAttribute('x', sec.x + sec.w / 2);
+        sub.setAttribute('y', sec.y + 30);
+        sub.setAttribute('fill', sec.stroke);
+        sub.setAttribute('font-size', '8.5');
+        sub.setAttribute('class', 'vastu-zone-subtitle');
+        sub.textContent = sec.elem;
+        g.appendChild(sub);
+
+        this.vastuOverlayGroup.appendChild(g);
+      });
+    }
+
+    renderItems() {
+      if (!this.fixturesGroup) return;
+      this.fixturesGroup.innerHTML = '';
+      if (!app.showItems || !app.state.items) return;
+
+      app.state.items.forEach(item => {
+        const isSelected = app.selected && app.selected.type === 'item' && app.selected.id === item.id;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', `svg-item-group ${isSelected ? 'selected' : ''}`);
+        g.setAttribute('data-id', item.id);
+        g.setAttribute('data-type', 'item');
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', item.x);
+        rect.setAttribute('y', item.y);
+        rect.setAttribute('width', item.w);
+        rect.setAttribute('height', item.h);
+        rect.setAttribute('rx', '3');
+        rect.setAttribute('fill', item.color || '#f59e0b');
+        rect.setAttribute('stroke', isSelected ? 'var(--accent-blue)' : '#334155');
+        rect.setAttribute('stroke-width', isSelected ? '2.5' : '1.5');
+        g.appendChild(rect);
+
+        const cx = item.x + item.w / 2;
+        const cy = item.y + item.h / 2;
+
+        if (item.category === 'pooja') {
+          const icon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          icon.setAttribute('x', cx);
+          icon.setAttribute('y', cy - 2);
+          icon.setAttribute('font-size', '10');
+          icon.setAttribute('text-anchor', 'middle');
+          icon.textContent = '🛕';
+          g.appendChild(icon);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx);
+          lbl.setAttribute('y', cy + 9);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '7');
+          lbl.setAttribute('fill', '#78350f');
+          lbl.textContent = 'DEVARA';
+          g.appendChild(lbl);
+        } else if (item.category === 'storage') {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', item.x);
+          line.setAttribute('y1', cy);
+          line.setAttribute('x2', item.x + item.w);
+          line.setAttribute('y2', cy);
+          line.setAttribute('stroke', '#ffffff');
+          line.setAttribute('stroke-width', '1');
+          line.setAttribute('stroke-dasharray', '2 2');
+          g.appendChild(line);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx);
+          lbl.setAttribute('y', cy - 3);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '7.5');
+          lbl.setAttribute('fill', '#4c1d95');
+          lbl.textContent = 'CABBAD';
+          g.appendChild(lbl);
+        } else if (item.category === 'work') {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', cx);
+          dot.setAttribute('cy', item.y + item.h + 5);
+          dot.setAttribute('r', '3.5');
+          dot.setAttribute('fill', '#06b6d4');
+          g.appendChild(dot);
+
+          const icon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          icon.setAttribute('x', cx);
+          icon.setAttribute('y', cy);
+          icon.setAttribute('font-size', '9');
+          icon.setAttribute('text-anchor', 'middle');
+          icon.textContent = '💻';
+          g.appendChild(icon);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx);
+          lbl.setAttribute('y', cy + 9);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '6.5');
+          lbl.setAttribute('fill', '#164e63');
+          lbl.textContent = 'DESK';
+          g.appendChild(lbl);
+        } else if (item.category === 'entertainment') {
+          const screen = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          screen.setAttribute('x', item.x + 3);
+          screen.setAttribute('y', item.y + 6);
+          screen.setAttribute('width', Math.max(2, item.w - 6));
+          screen.setAttribute('height', Math.max(2, item.h - 12));
+          screen.setAttribute('fill', '#be185d');
+          screen.setAttribute('rx', '1');
+          g.appendChild(screen);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx);
+          lbl.setAttribute('y', cy + 3);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '7');
+          lbl.setAttribute('fill', '#ffffff');
+          lbl.textContent = '📺 TV';
+          g.appendChild(lbl);
+        } else if (item.id === 'item_gas_stove') {
+          const b1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          b1.setAttribute('cx', item.x + item.w * 0.3);
+          b1.setAttribute('cy', cy);
+          b1.setAttribute('r', '4');
+          b1.setAttribute('fill', '#ef4444');
+          g.appendChild(b1);
+
+          const b2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          b2.setAttribute('cx', item.x + item.w * 0.7);
+          b2.setAttribute('cy', cy);
+          b2.setAttribute('r', '4');
+          b2.setAttribute('fill', '#ef4444');
+          g.appendChild(b2);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx);
+          lbl.setAttribute('y', item.y + item.h - 3);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '6');
+          lbl.setAttribute('fill', '#7f1d1d');
+          lbl.textContent = '🔥 AGNI';
+          g.appendChild(lbl);
+        } else if (item.id === 'item_kitchen_sink') {
+          const inner = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          inner.setAttribute('x', item.x + 4);
+          inner.setAttribute('y', item.y + 4);
+          inner.setAttribute('width', Math.max(2, item.w - 14));
+          inner.setAttribute('height', Math.max(2, item.h - 8));
+          inner.setAttribute('fill', '#bae6fd');
+          inner.setAttribute('rx', '1');
+          g.appendChild(inner);
+
+          const tap = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          tap.setAttribute('cx', item.x + item.w - 6);
+          tap.setAttribute('cy', cy);
+          tap.setAttribute('r', '2.5');
+          tap.setAttribute('fill', '#0284c7');
+          g.appendChild(tap);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx - 3);
+          lbl.setAttribute('y', cy + 3);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '6');
+          lbl.setAttribute('fill', '#0369a1');
+          lbl.textContent = '🚰 SINK';
+          g.appendChild(lbl);
+        } else if (item.category === 'disposal') {
+          const icon = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          icon.setAttribute('x', cx);
+          icon.setAttribute('y', cy + 3);
+          icon.setAttribute('font-size', '9');
+          icon.setAttribute('text-anchor', 'middle');
+          icon.textContent = '🗑️';
+          g.appendChild(icon);
+        } else if (item.category === 'furniture') {
+          if (item.name.toLowerCase().includes('bed')) {
+            const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            p1.setAttribute('x', item.x + 6);
+            p1.setAttribute('y', item.y + item.h - 16);
+            p1.setAttribute('width', Math.max(4, item.w / 2 - 9));
+            p1.setAttribute('height', '10');
+            p1.setAttribute('rx', '2');
+            p1.setAttribute('fill', '#ffffff');
+            p1.setAttribute('opacity', '0.85');
+            g.appendChild(p1);
+
+            const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            p2.setAttribute('x', item.x + item.w / 2 + 3);
+            p2.setAttribute('y', item.y + item.h - 16);
+            p2.setAttribute('width', Math.max(4, item.w / 2 - 9));
+            p2.setAttribute('height', '10');
+            p2.setAttribute('rx', '2');
+            p2.setAttribute('fill', '#ffffff');
+            p2.setAttribute('opacity', '0.85');
+            g.appendChild(p2);
+
+            const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            lbl.setAttribute('x', cx);
+            lbl.setAttribute('y', item.y + 20);
+            lbl.setAttribute('class', 'svg-item-label');
+            lbl.setAttribute('font-size', '8');
+            lbl.setAttribute('fill', '#78350f');
+            lbl.textContent = 'BED';
+            g.appendChild(lbl);
+          } else {
+            const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            lbl.setAttribute('x', cx);
+            lbl.setAttribute('y', cy + 3);
+            lbl.setAttribute('class', 'svg-item-label');
+            lbl.setAttribute('font-size', '7.5');
+            lbl.setAttribute('fill', '#0f172a');
+            lbl.textContent = item.name.slice(0, 10).toUpperCase();
+            g.appendChild(lbl);
+          }
+        } else {
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', cx);
+          lbl.setAttribute('y', cy + 3);
+          lbl.setAttribute('class', 'svg-item-label');
+          lbl.setAttribute('font-size', '7.5');
+          lbl.setAttribute('fill', '#0f172a');
+          lbl.textContent = item.name.slice(0, 10).toUpperCase();
+          g.appendChild(lbl);
+        }
+
+        this.fixturesGroup.appendChild(g);
       });
     }
 
@@ -563,6 +1161,29 @@
           this.handlesGroup.appendChild(circle);
         });
       }
+
+      if (app.selected.type === 'item') {
+        const item = app.getItem(app.selected.id);
+        if (!item) return;
+
+        const handles = [
+          { name: 'nw', x: item.x, y: item.y, cursor: 'nwse-resize' },
+          { name: 'ne', x: item.x + item.w, y: item.y, cursor: 'nesw-resize' },
+          { name: 'se', x: item.x + item.w, y: item.y + item.h, cursor: 'nwse-resize' },
+          { name: 'sw', x: item.x, y: item.y + item.h, cursor: 'nesw-resize' }
+        ];
+
+        handles.forEach(h => {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', h.x);
+          circle.setAttribute('cy', h.y);
+          circle.setAttribute('r', '5');
+          circle.setAttribute('class', 'svg-handle');
+          circle.setAttribute('data-item-handle', h.name);
+          circle.style.cursor = h.cursor;
+          this.handlesGroup.appendChild(circle);
+        });
+      }
     }
 
     // Math helper to get wall element coordinates (x1,y1) to (x2,y2)
@@ -620,28 +1241,25 @@
 
       // Determine angles relative to hinge
       if (wall === 'top') {
-        // Wall extends along +X
-        // Inward is +Y (down into room, angle 90)
-        // Outward is -Y (up outside room, angle 270)
         if (!isRightHinged) {
-          closedAngle = 0; // leaf along wall towards +X
+          closedAngle = 0;
           openAngle = isOutward ? -90 : 90;
         } else {
-          closedAngle = 180; // leaf along wall towards -X
+          closedAngle = 180;
           openAngle = isOutward ? -90 : 90;
         }
       } else if (wall === 'bottom') {
         if (!isRightHinged) {
           closedAngle = 0;
-          openAngle = isOutward ? 90 : -90; // inward is -Y (up into room)
+          openAngle = isOutward ? 90 : -90;
         } else {
           closedAngle = 180;
           openAngle = isOutward ? 90 : -90;
         }
       } else if (wall === 'left') {
         if (!isRightHinged) {
-          closedAngle = 90; // leaf along wall towards +Y
-          openAngle = isOutward ? 180 : 0; // inward is +X (right into room)
+          closedAngle = 90;
+          openAngle = isOutward ? 180 : 0;
         } else {
           closedAngle = 270;
           openAngle = isOutward ? 180 : 0;
@@ -649,7 +1267,7 @@
       } else if (wall === 'right') {
         if (!isRightHinged) {
           closedAngle = 90;
-          openAngle = isOutward ? 0 : 180; // inward is -X (left into room)
+          openAngle = isOutward ? 0 : 180;
         } else {
           closedAngle = 270;
           openAngle = isOutward ? 0 : 180;
@@ -660,9 +1278,6 @@
       const leafEndX = hx + Math.cos(radOpen) * width;
       const leafEndY = hy + Math.sin(radOpen) * width;
 
-      // Arc path from closed position to open position
-      // SVG Arc syntax: A rx ry x-axis-rotation large-arc-flag sweep-flag x y
-      // sweep flag depends on clockwise/counterclockwise
       const sweepFlag = (openAngle > closedAngle && openAngle - closedAngle < 180) || (closedAngle - openAngle > 180) ? 1 : 0;
       const arcPath = `M ${closedX} ${closedY} A ${width} ${width} 0 0 ${sweepFlag} ${leafEndX} ${leafEndY}`;
 
@@ -679,11 +1294,13 @@
       const roomCountEl = document.getElementById('statRoomCount');
       const doorCountEl = document.getElementById('statDoorCount');
       const winCountEl = document.getElementById('statWinCount');
+      const itemCountEl = document.getElementById('statItemCount');
       const areaEl = document.getElementById('statTotalArea');
 
       if (roomCountEl) roomCountEl.textContent = app.state.rooms.length;
       if (doorCountEl) doorCountEl.textContent = app.state.doors.length;
       if (winCountEl) winCountEl.textContent = app.state.windows.length;
+      if (itemCountEl) itemCountEl.textContent = (app.state.items || []).length;
 
       if (areaEl) {
         let totalSqM = 0;
@@ -848,6 +1465,27 @@
         });
       });
 
+      // Vastu & Items Toggles & Palette
+      document.getElementById('btnToggleVastu')?.addEventListener('click', (e) => {
+        app.showVastuOverlay = !app.showVastuOverlay;
+        e.currentTarget.classList.toggle('active', app.showVastuOverlay);
+        this.renderer.render();
+        this.showToast(app.showVastuOverlay ? '🧭 Vastu Shastra 8-Zone overlay enabled' : 'Vastu overlay hidden');
+      });
+
+      document.getElementById('btnToggleItems')?.addEventListener('click', (e) => {
+        app.showItems = !app.showItems;
+        e.currentTarget.classList.toggle('active', app.showItems);
+        this.renderer.render();
+      });
+
+      document.querySelectorAll('.vastu-item-card[data-vastu-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.vastuKey;
+          this.selectOrAddVastuItem(key);
+        });
+      });
+
       // Save Files & Export Buttons
       document.getElementById('btnSaveAll').addEventListener('click', () => this.saveToFiles());
       document.getElementById('btnExportJson').addEventListener('click', () => this.openExportModal('json'));
@@ -860,6 +1498,30 @@
           document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
         });
       });
+    }
+
+    selectOrAddVastuItem(key) {
+      if (!app.state.items) app.state.items = [];
+      const targetId = key.startsWith('item_') ? key : `item_${key}`;
+      const existing = app.state.items.find(i => i.id === targetId);
+
+      if (existing) {
+        app.selected = { type: 'item', id: existing.id };
+        this.onStateChanged();
+        this.showToast(`Selected ${existing.name}`);
+        return;
+      }
+
+      // Find in presets
+      const preset = (INITIAL_STATE.items || []).find(i => i.id === targetId);
+      if (preset) {
+        const newItem = JSON.parse(JSON.stringify(preset));
+        app.state.items.push(newItem);
+        app.selected = { type: 'item', id: newItem.id };
+        app.pushHistory();
+        this.onStateChanged();
+        this.showToast(`Added ${newItem.name}`);
+      }
     }
 
     onMouseDown(e) {
@@ -948,6 +1610,47 @@
           startX: (mouseX - app.pan.x) / app.zoom,
           startY: (mouseY - app.pan.y) / app.zoom,
           origOffset: win ? win.offset : 0
+        };
+        return;
+      }
+
+      // Check if clicked on item resize handle
+      const itemHandleEl = e.target.closest('[data-item-handle]');
+      if (itemHandleEl && app.selected && app.selected.type === 'item') {
+        const item = app.getItem(app.selected.id);
+        if (item) {
+          app.dragAction = {
+            type: 'resize-item',
+            handle: itemHandleEl.dataset.itemHandle,
+            itemId: item.id,
+            startX: (mouseX - app.pan.x) / app.zoom,
+            startY: (mouseY - app.pan.y) / app.zoom,
+            origX: item.x,
+            origY: item.y,
+            origW: item.w,
+            origH: item.h
+          };
+          return;
+        }
+      }
+
+      // Check if clicked on furniture item
+      const itemEl = e.target.closest('[data-type="item"]');
+      if (itemEl) {
+        const itemId = itemEl.dataset.id;
+        const item = app.getItem(itemId);
+        app.selected = { type: 'item', id: itemId };
+        this.renderer.render();
+        this.renderInspector();
+        this.updateRoomsSidebarList();
+
+        app.dragAction = {
+          type: 'drag-item',
+          itemId,
+          startX: (mouseX - app.pan.x) / app.zoom,
+          startY: (mouseY - app.pan.y) / app.zoom,
+          origX: item ? item.x : 0,
+          origY: item ? item.y : 0
         };
         return;
       }
@@ -1095,13 +1798,45 @@
           this.renderer.render();
           this.updateInspectorFields();
         }
+      } else if (app.dragAction.type === 'drag-item') {
+        const item = app.getItem(app.dragAction.itemId);
+        if (item) {
+          item.x = app.snap(app.dragAction.origX + dx);
+          item.y = app.snap(app.dragAction.origY + dy);
+          this.renderer.render();
+          this.updateInspectorFields();
+        }
+      } else if (app.dragAction.type === 'resize-item') {
+        const item = app.getItem(app.dragAction.itemId);
+        if (item) {
+          const h = app.dragAction.handle;
+          const sX = app.snap(dx);
+          const sY = app.snap(dy);
+          if (h.includes('e')) item.w = Math.max(15, app.snap(app.dragAction.origW + sX));
+          if (h.includes('s')) item.h = Math.max(15, app.snap(app.dragAction.origH + sY));
+          if (h.includes('w')) {
+            const newW = Math.max(15, app.snap(app.dragAction.origW - sX));
+            item.x = app.dragAction.origX + (app.dragAction.origW - newW);
+            item.w = newW;
+          }
+          if (h.includes('n')) {
+            const newH = Math.max(15, app.snap(app.dragAction.origH - sY));
+            item.y = app.dragAction.origY + (app.dragAction.origH - newH);
+            item.h = newH;
+          }
+          this.renderer.render();
+          this.updateInspectorFields();
+        }
       }
     }
 
     onMouseUp(e) {
       if (app.dragAction) {
-        if (['move-room', 'resize', 'drag-door', 'drag-window', 'move-vertex'].includes(app.dragAction.type)) {
+        if (['move-room', 'resize', 'drag-door', 'drag-window', 'move-vertex', 'drag-item', 'resize-item'].includes(app.dragAction.type)) {
           app.pushHistory();
+          if (['drag-item', 'resize-item'].includes(app.dragAction.type)) {
+            this.renderInspector();
+          }
         }
         app.dragAction = null;
         app.isPanning = false;
@@ -1252,6 +1987,11 @@
       } else if (app.selected.type === 'window') {
         app.state.windows = app.state.windows.filter(w => w.id !== app.selected.id);
         this.showToast('Deleted Window');
+      } else if (app.selected.type === 'item') {
+        const item = app.getItem(app.selected.id);
+        const name = item ? item.name : 'Item';
+        app.state.items = (app.state.items || []).filter(i => i.id !== app.selected.id);
+        this.showToast(`Deleted ${name}`);
       }
 
       app.selected = null;
@@ -1747,6 +2487,128 @@
 
         document.getElementById('btnDelWin')?.addEventListener('click', () => this.deleteSelected());
       }
+
+      if (app.selected.type === 'item') {
+        const item = app.getItem(app.selected.id);
+        if (!item) return;
+        const evalResult = app.evaluateVastuCompliance(item);
+        if (titleEl) titleEl.innerHTML = `🪑 Vastu Item: <span style="color:var(--accent-blue)">${item.name}</span>`;
+
+        container.innerHTML = `
+          <div class="vastu-compliance-box">
+            <div class="vastu-compliance-header">
+              <span class="vastu-status-tag">${evalResult.icon} ${evalResult.status}</span>
+              <span class="vastu-badge badge-${evalResult.zone.id}">${evalResult.zone.name}</span>
+            </div>
+            <div style="font-size:11px; color:#cbd5e1; font-weight:600;">
+              Dominant Element: <strong style="color:${evalResult.zone.color}">${evalResult.zone.element}</strong> (${evalResult.zone.sanskrit})
+            </div>
+            ${item.facingDirection ? `
+              <div class="vastu-facing-pill">🧭 Optimal Facing: ${item.facingDirection}</div>
+            ` : ''}
+            <div class="vastu-rule-text">${evalResult.advice || item.vastuRule || ''}</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Item Label / Name</label>
+            <input type="text" class="input-text" id="itemNameInput" value="${item.name}">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Vastu Category</label>
+            <select class="select-input" id="itemCatSelect">
+              <option value="pooja" ${item.category === 'pooja' ? 'selected' : ''}>🛕 Pooja Mandir / Sacred</option>
+              <option value="storage" ${item.category === 'storage' ? 'selected' : ''}>🚪 Cabbad / Heavy Storage / Safe</option>
+              <option value="work" ${item.category === 'work' ? 'selected' : ''}>💻 Laptop / Study Desk</option>
+              <option value="entertainment" ${item.category === 'entertainment' ? 'selected' : ''}>📺 TV & Media Console</option>
+              <option value="kitchen" ${item.category === 'kitchen' ? 'selected' : ''}>🍳 Kitchen Appliance / Stove / Sink</option>
+              <option value="disposal" ${item.category === 'disposal' ? 'selected' : ''}>🗑️ Dustbin / Disposal</option>
+              <option value="furniture" ${item.category === 'furniture' ? 'selected' : ''}>🛏️ Bed / Sofa / Dining</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Dimensions (Meters)</label>
+            <div class="form-row">
+              <div class="input-unit-wrapper">
+                <input type="number" step="0.05" class="input-text" id="itemWidthMeter" value="${app.toMeters(item.w)}">
+                <span class="input-unit">m</span>
+              </div>
+              <div class="input-unit-wrapper">
+                <input type="number" step="0.05" class="input-text" id="itemHeightMeter" value="${app.toMeters(item.h)}">
+                <span class="input-unit">m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Position X & Y (Canvas Pixels)</label>
+            <div class="form-row">
+              <input type="number" class="input-text" id="itemXInput" value="${Math.round(item.x)}">
+              <input type="number" class="input-text" id="itemYInput" value="${Math.round(item.y)}">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Item Color</label>
+            <div class="color-picker-group">
+              ${['#f59e0b', '#8b5cf6', '#06b6d4', '#ec4899', '#d97706', '#10b981', '#ef4444', '#0284c7', '#64748b', '#a855f7', '#0ea5e9', '#14b8a6'].map(c => `
+                <div class="color-swatch ${item.color === c ? 'active' : ''}" style="background:${c};" data-color="${c}"></div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <button class="btn btn-danger btn-sm" id="btnDelItem" style="width:100%;">🗑️ Delete Item</button>
+          </div>
+        `;
+
+        document.getElementById('itemNameInput')?.addEventListener('input', (e) => {
+          item.name = e.target.value;
+          this.renderer.render();
+        });
+        document.getElementById('itemNameInput')?.addEventListener('change', () => app.pushHistory());
+
+        document.getElementById('itemCatSelect')?.addEventListener('change', (e) => {
+          item.category = e.target.value;
+          app.pushHistory();
+          this.onStateChanged();
+        });
+
+        document.getElementById('itemWidthMeter')?.addEventListener('change', (e) => {
+          item.w = app.snap(parseFloat(e.target.value) * app.state.project.scale);
+          app.pushHistory();
+          this.renderer.render();
+        });
+
+        document.getElementById('itemHeightMeter')?.addEventListener('change', (e) => {
+          item.h = app.snap(parseFloat(e.target.value) * app.state.project.scale);
+          app.pushHistory();
+          this.renderer.render();
+        });
+
+        document.getElementById('itemXInput')?.addEventListener('change', (e) => {
+          item.x = app.snap(parseInt(e.target.value, 10));
+          app.pushHistory();
+          this.renderer.render();
+        });
+
+        document.getElementById('itemYInput')?.addEventListener('change', (e) => {
+          item.y = app.snap(parseInt(e.target.value, 10));
+          app.pushHistory();
+          this.renderer.render();
+        });
+
+        container.querySelectorAll('.color-swatch').forEach(sw => {
+          sw.addEventListener('click', () => {
+            item.color = sw.dataset.color;
+            app.pushHistory();
+            this.onStateChanged();
+          });
+        });
+
+        document.getElementById('btnDelItem')?.addEventListener('click', () => this.deleteSelected());
+      }
     }
 
     updateInspectorFields() {
@@ -1776,6 +2638,17 @@
         const vEl = document.getElementById('winOffsetVal');
         if (sEl) sEl.value = win.offset;
         if (vEl) vEl.textContent = `${win.offset} px`;
+      } else if (app.selected.type === 'item') {
+        const item = app.getItem(app.selected.id);
+        if (!item) return;
+        const xEl = document.getElementById('itemXInput');
+        const yEl = document.getElementById('itemYInput');
+        const wEl = document.getElementById('itemWidthMeter');
+        const hEl = document.getElementById('itemHeightMeter');
+        if (xEl) xEl.value = Math.round(item.x);
+        if (yEl) yEl.value = Math.round(item.y);
+        if (wEl) wEl.value = app.toMeters(item.w);
+        if (hEl) hEl.value = app.toMeters(item.h);
       }
     }
 
@@ -1954,12 +2827,26 @@
         `;
       });
 
+      let itemsSvg = '';
+      if (app.state.items && app.state.items.length > 0) {
+        app.state.items.forEach(it => {
+          itemsSvg += `
+          <!-- ${it.name} -->
+          <g transform="translate(${it.x}, ${it.y})">
+            <rect width="${it.w}" height="${it.h}" rx="3" fill="${it.color || '#f59e0b'}" stroke="#334155" stroke-width="1.5"/>
+            <text class="item-lbl" x="${it.w / 2}" y="${it.h / 2 + 3}">${it.name.slice(0, 10).toUpperCase()}</text>
+          </g>
+          `;
+        });
+      }
+
       return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="900" height="1050">
   <defs>
     <style>
       .lbl { font: 700 13px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
       .sub { font: 400 11px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .item-lbl { font: 700 9px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
       .title { font: 800 22px Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
       .sub-title { font: 500 12px Arial, sans-serif; fill: #cbd5e1; text-anchor: middle; }
     </style>
@@ -1982,6 +2869,11 @@
   <!-- Architectural Rooms -->
   <g id="rooms">
     ${roomsSvg}
+  </g>
+
+  <!-- Vastu Furniture & Fixtures -->
+  <g id="furnitureItems">
+    ${itemsSvg}
   </g>
 
   <!-- Linked Windows -->
@@ -2066,6 +2958,7 @@
           } else if (parsed && parsed.rooms) {
             app.state = parsed;
           }
+          if (!app.state.items) app.state.items = JSON.parse(JSON.stringify(INITIAL_STATE.items || []));
           app.pushHistory();
           this.onStateChanged();
           modal.classList.remove('open');
@@ -2088,6 +2981,7 @@
           const data = await res.json();
           if (data && data.rooms && data.rooms.length > 0) {
             app.state = data;
+            if (!app.state.items) app.state.items = JSON.parse(JSON.stringify(INITIAL_STATE.items || []));
             loadedFromDisk = true;
             break;
           }
@@ -2097,6 +2991,9 @@
 
     if (!loadedFromDisk) {
       app.loadLocal();
+    }
+    if (!app.state.items || app.state.items.length === 0) {
+      app.state.items = JSON.parse(JSON.stringify(INITIAL_STATE.items || []));
     }
     app.pushHistory();
 

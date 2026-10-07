@@ -45,6 +45,11 @@
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
+          <span>Items:</span>
+          <strong id="statItemCount">15</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
           <span>Total Area:</span>
           <strong id="statTotalArea">56.4 m²</strong>
         </div>
@@ -120,6 +125,10 @@
           <button class="tab-btn" data-tab="windows">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
             Windows
+          </button>
+          <button class="tab-btn" data-tab="vastu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12,2 15,10 12,8 9,10" fill="currentColor"/><circle cx="12" cy="12" r="3"/></svg>
+            Vastu &amp; Items
           </button>
           <button class="tab-btn" data-tab="list">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -304,6 +313,212 @@
             </button>
           </div>
 
+          <!-- Panel: Vastu Shastra & Furniture Items -->
+          <div class="tab-panel" id="panel-vastu" style="display:none;">
+            <div class="section-label">Vastu Shastra Items Palette</div>
+            <p style="font-size:11px; color:var(--text-dim); margin-bottom:12px;">
+              Click any item below to add or select on canvas. Each item is positioned per authentic Vastu Shastra principles.
+            </p>
+
+            <div class="palette-section">
+              <div class="section-label">Sacred &amp; Work Units</div>
+              
+              <button class="vastu-item-card" data-vastu-key="devara">
+                <div class="vastu-item-icon" style="background:rgba(245,158,11,0.2); color:#f59e0b;">🛕</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Devara (Pooja Mandir)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-ishanya">NE Ishanya</span>
+                    <span style="color:var(--text-dim);">Face East</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="laptop_table">
+                <div class="vastu-item-icon" style="background:rgba(6,182,212,0.2); color:#06b6d4;">💻</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Laptop &amp; Study Desk</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-ishanya">North / East</span>
+                    <span style="color:var(--text-dim);">Face North</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="tv_set">
+                <div class="vastu-item-icon" style="background:rgba(236,72,153,0.2); color:#ec4899;">📺</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">TV Set &amp; Media Console</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-purva">East Wall</span>
+                    <span style="color:var(--text-dim);">Face East</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Storage &amp; Almirahs (Cabbad)</div>
+
+              <button class="vastu-item-card" data-vastu-key="cabbad_master">
+                <div class="vastu-item-icon" style="background:rgba(139,92,246,0.2); color:#8b5cf6;">🚪</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Master Cabbad (Wardrobe &amp; Safe)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-nairutya">SW Nairutya</span>
+                    <span style="color:var(--text-dim);">Opens North</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="cabbad_bed2">
+                <div class="vastu-item-icon" style="background:rgba(139,92,246,0.2); color:#8b5cf6;">🚪</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Bed 2 Cabbad (Wardrobe)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-nairutya">South Wall</span>
+                    <span style="color:var(--text-dim);">Opens North</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Kitchen &amp; Food (Agni Zone)</div>
+
+              <button class="vastu-item-card" data-vastu-key="gas_stove">
+                <div class="vastu-item-icon" style="background:rgba(239,68,68,0.2); color:#ef4444;">🔥</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Cooking Gas Stove</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-agneya">SE Agneya</span>
+                    <span style="color:var(--text-dim);">Face East</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="food_storage">
+                <div class="vastu-item-icon" style="background:rgba(16,185,129,0.2); color:#10b981;">🌾</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Food Storage (Heavy Grains)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-nairutya">SW Kitchen</span>
+                    <span style="color:var(--text-dim);">Annapurna</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="kitchen_rack">
+                <div class="vastu-item-icon" style="background:rgba(217,119,6,0.2); color:#d97706;">🍽️</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Kitchen Rack &amp; Shelves</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-nairutya">West / South</span>
+                    <span style="color:var(--text-dim);">Heavy Racks</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="kitchen_sink">
+                <div class="vastu-item-icon" style="background:rgba(2,132,199,0.2); color:#0284c7;">🚰</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Kitchen Sink &amp; RO Purifier</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-ishanya">NE of Kitchen</span>
+                    <span style="color:var(--text-dim);">Jala Sthan</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Waste &amp; Disposal (Vayavya)</div>
+
+              <button class="vastu-item-card" data-vastu-key="dustbin_kitchen">
+                <div class="vastu-item-icon" style="background:rgba(100,116,139,0.2); color:#94a3b8;">🗑️</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Kitchen Dustbin (Covered)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-vayavya">Dry Balcony</span>
+                    <span style="color:var(--text-dim);">Never in NE</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="dustbin_utility">
+                <div class="vastu-item-icon" style="background:rgba(100,116,139,0.2); color:#94a3b8;">🗑️</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">General Dustbin (Utility)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-vayavya">NW Vayavya</span>
+                    <span style="color:var(--text-dim);">Disposal Zone</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Beds &amp; Dining</div>
+
+              <button class="vastu-item-card" data-vastu-key="master_bed">
+                <div class="vastu-item-icon" style="background:rgba(245,158,11,0.2); color:#f59e0b;">🛏️</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Master Double Bed</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-nairutya">Head South</span>
+                    <span style="color:var(--text-dim);">Sound Sleep</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="living_sofa">
+                <div class="vastu-item-icon" style="background:rgba(14,165,233,0.2); color:#0ea5e9;">🛋️</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Living Sofa Set</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-purva">West Wall</span>
+                    <span style="color:var(--text-dim);">Face East</span>
+                  </div>
+                </div>
+              </button>
+
+              <button class="vastu-item-card" data-vastu-key="dining_table">
+                <div class="vastu-item-icon" style="background:rgba(20,184,166,0.2); color:#14b8a6;">🍽️</div>
+                <div class="vastu-item-info">
+                  <div class="vastu-item-name">Dining Table (4-Seat)</div>
+                  <div class="vastu-item-zone">
+                    <span class="vastu-badge badge-vayavya">West / NW</span>
+                    <span style="color:var(--text-dim);">Good Digestion</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Vastu Shastra Zone Guide</div>
+              <div class="vastu-guide-card">
+                <div class="vastu-guide-title">🧭 Ishanya (North-East) — Water Element</div>
+                <div class="vastu-guide-desc">Most sacred corner. Ideal for Devara, meditation, water. Keep light, elevated, and clutter-free. Strictly no heavy cupboards or dustbins.</div>
+              </div>
+              <div class="vastu-guide-card">
+                <div class="vastu-guide-title">🔥 Agneya (South-East) — Fire Element</div>
+                <div class="vastu-guide-desc">Domain of Agni &amp; Venus. Ideal for Kitchen &amp; Gas stove. Face East while cooking. Keep sink (water) away from stove.</div>
+              </div>
+              <div class="vastu-guide-card">
+                <div class="vastu-guide-title">⛰️ Nairutya (South-West) — Earth Element</div>
+                <div class="vastu-guide-desc">Stability &amp; wealth storage. Ideal for Master Bed, heavy Cabbad, cash locker, and bulk grains. Doors must open North/East.</div>
+              </div>
+              <div class="vastu-guide-card">
+                <div class="vastu-guide-title">💨 Vayavya (North-West) — Air Element</div>
+                <div class="vastu-guide-desc">Elimination &amp; movement zone. Ideal for Dustbin (Utility), dry provisions, and guest areas.</div>
+              </div>
+              <div class="vastu-guide-card">
+                <div class="vastu-guide-title">🌌 Brahmastan (Center) — Space Element</div>
+                <div class="vastu-guide-desc">Central Walking Area / Common Passage. Must be kept completely open, well-lit, and obstacle-free for cosmic prana flow.</div>
+              </div>
+            </div>
+          </div>
+
           <!-- Panel: Rooms List Hierarchy -->
           <div class="tab-panel" id="panel-list" style="display:none;">
             <div class="section-label">All Floor Plan Rooms</div>
@@ -316,10 +531,12 @@
 
       <!-- Center Floor Plan Canvas -->
       <section class="canvas-container" id="canvasContainer">
-        <!-- Floating View Mode Switcher -->
+        <!-- Floating View Mode & Vastu Switcher -->
         <div class="canvas-top-tools">
           <button class="mode-pill active" data-mode="color">🎨 Color Zones</button>
           <button class="mode-pill" data-mode="blueprint">📐 Architectural Blueprint</button>
+          <button class="mode-pill" id="btnToggleVastu" title="Toggle 8-Direction Vastu Shastra overlay">🧭 Vastu Zones</button>
+          <button class="mode-pill active" id="btnToggleItems" title="Toggle Furniture &amp; Vastu Items">🛋️ Items Layer</button>
         </div>
 
         <!-- Compass Widget -->
