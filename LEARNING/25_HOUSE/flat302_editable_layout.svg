@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1050" width="900" height="1050">
+  <defs>
+    <style>
+      .lbl { font: 700 13px Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .sub { font: 400 11px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .title { font: 800 22px Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+      .sub-title { font: 500 12px Arial, sans-serif; fill: #cbd5e1; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="900" height="1050" fill="#ffffff"/>
+
+  <!-- Title Banner -->
+  <rect x="30" y="25" width="840" height="86" rx="8" fill="#17212b"/>
+  <text class="title" x="450" y="58">Maruti Mansion — Flat 302</text>
+  <text class="sub-title" x="450" y="84">2-BHK Layout with Balconies, Toilets, Utility & Kitchen | Baner, Pune</text>
+
+  <!-- North Marker -->
+  <g transform="translate(60, 150)">
+    <line x1="0" y1="50" x2="0" y2="0" stroke="#ef4444" stroke-width="3"/>
+    <polygon points="0,0 -5,12 5,12" fill="#ef4444"/>
+    <text x="0" y="-8" font-family="Arial" font-weight="bold" font-size="14" fill="#ef4444" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Architectural Rooms -->
+  <g id="rooms">
+    
+          <!-- Balcony north (Bed 1) -->
+          <rect class="room" x="145" y="365" width="150" height="50" fill="#bbdefb" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="220" y="384">BALCONY NORTH (BED 1)</text>
+          <text class="sub" x="220" y="402">3.00 × 1.00 m (3.00 Sq.M)</text>
+          
+          <!-- Master bedroom -->
+          <rect class="room" x="140" y="410" width="158" height="153" fill="#ffe082" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="219" y="480.5">MASTER BEDROOM</text>
+          <text class="sub" x="219" y="498.5">3.16 × 3.06 m (9.67 Sq.M)</text>
+          
+          <!-- Bedroom 2 / Store -->
+          <rect class="room" x="300" y="410" width="153" height="102" fill="#e1bee7" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="376.5" y="455">BEDROOM 2 / STORE</text>
+          <text class="sub" x="376.5" y="473">3.06 × 2.04 m (6.24 Sq.M)</text>
+          
+          <!-- Attached Toilet -->
+          <rect class="room" x="140" y="560" width="115" height="60" fill="#b2dfdb" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="197.5" y="584">ATTACHED TOILET</text>
+          <text class="sub" x="197.5" y="602">2.30 × 1.20 m (2.76 Sq.M)</text>
+          
+          <!-- Utility -->
+          <rect class="room" x="260" y="560" width="41" height="59" fill="#c5cae9" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="280.5" y="583.5">UTILITY</text>
+          <text class="sub" x="280.5" y="601.5">0.82 × 1.18 m (0.97 Sq.M)</text>
+          
+          <!-- Common Toilet -->
+          <rect class="room" x="350" y="510" width="102" height="68" fill="#b2dfdb" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="401" y="538">COMMON TOILET</text>
+          <text class="sub" x="401" y="556">2.04 × 1.36 m (2.77 Sq.M)</text>
+          
+          <!-- Living / dining -->
+          <rect class="room" x="140" y="620" width="179" height="209" fill="#ffd59e" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="229.5" y="718.5">LIVING / DINING</text>
+          <text class="sub" x="229.5" y="736.5">3.58 × 4.18 m (14.96 Sq.M)</text>
+          
+          <!-- Kitchen -->
+          <rect class="room" x="320" y="580" width="130" height="184" fill="#ffb74d" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="385" y="666">KITCHEN</text>
+          <text class="sub" x="385" y="684">2.60 × 3.68 m (9.57 Sq.M)</text>
+          
+          <!-- Dry balcony -->
+          <rect class="room" x="455" y="590" width="30" height="50" fill="#bbdefb" stroke="#334155" stroke-width="2.5" rx="3"/>
+          <text class="lbl" x="470" y="609">DRY BALCONY</text>
+          <text class="sub" x="470" y="627">0.60 × 1.00 m (0.60 Sq.M)</text>
+          
+  </g>
+
+  <!-- Linked Windows -->
+  <g id="windows">
+    
+          <line x1="310" y1="410" x2="339" y2="410" stroke="#0284c7" stroke-width="4"/>
+          <line x1="310" y1="410" x2="339" y2="410" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="140" y1="680" x2="140" y2="750" stroke="#0284c7" stroke-width="4"/>
+          <line x1="140" y1="680" x2="140" y2="750" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="140" y1="580" x2="140" y2="610" stroke="#0284c7" stroke-width="4"/>
+          <line x1="140" y1="580" x2="140" y2="610" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="452" y1="550" x2="452" y2="580" stroke="#0284c7" stroke-width="4"/>
+          <line x1="452" y1="550" x2="452" y2="580" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="450" y1="610" x2="450" y2="660" stroke="#0284c7" stroke-width="4"/>
+          <line x1="450" y1="610" x2="450" y2="660" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="453" y1="480" x2="453" y2="500" stroke="#0284c7" stroke-width="4"/>
+          <line x1="453" y1="480" x2="453" y2="500" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="140" y1="459" x2="140" y2="500" stroke="#0284c7" stroke-width="4"/>
+          <line x1="140" y1="459" x2="140" y2="500" stroke="#38bdf8" stroke-width="1.5"/>
+        
+          <line x1="206" y1="410" x2="226" y2="410" stroke="#0284c7" stroke-width="4"/>
+          <line x1="206" y1="410" x2="226" y2="410" stroke="#38bdf8" stroke-width="1.5"/>
+        
+  </g>
+
+  <!-- Linked Doors -->
+  <g id="doors">
+    
+              <path d="M 319 784 A 45 45 0 0 0 274 829" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="319" y1="829" x2="274" y2="829" stroke="#ef4444" stroke-width="2.5"/>
+            
+              <path d="M 298 521 A 42 42 0 0 0 256 563" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="298" y1="563" x2="256" y2="563" stroke="#ef4444" stroke-width="2.5"/>
+            
+              <path d="M 348 512 A 42 42 0 0 0 306 470" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="306" y1="512" x2="306" y2="470" stroke="#ef4444" stroke-width="2.5"/>
+            
+              <path d="M 220 560 A 35 35 0 0 0 255 595" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="255" y1="560" x2="255" y2="595" stroke="#ef4444" stroke-width="2.5"/>
+            
+              <path d="M 350 536 A 35 35 0 0 1 385 571" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="350" y1="571" x2="385" y2="571" stroke="#ef4444" stroke-width="2.5"/>
+            
+              <path d="M 450 621 A 35 35 0 0 1 415 586" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="450" y1="586" x2="415" y2="586" stroke="#ef4444" stroke-width="2.5"/>
+            
+              <path d="M 265 415 A 25 25 0 0 1 290 390" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="290" y1="415" x2="290" y2="390" stroke="#ef4444" stroke-width="2.5"/>
+            
+  </g>
+</svg>

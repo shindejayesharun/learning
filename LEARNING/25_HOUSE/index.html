@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flat Plan Studio — Maruti Mansion Flat 302 Interactive Floor Plan</title>
+  <meta name="description" content="Interactive 2D architectural house map & floor plan editor for Flat 302. Add, remove, and edit rooms, doors, windows, and dimensions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header Navbar -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1>
+            Flat Plan Studio
+            <span class="project-tag" id="headerProjectTag">Flat 302</span>
+          </h1>
+          <div class="brand-subtitle">Maruti Mansion | Baner, Pune</div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Counters -->
+      <div class="header-stats">
+        <div class="stat-item">
+          <span>Rooms:</span>
+          <strong id="statRoomCount">11</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span>Doors:</span>
+          <strong id="statDoorCount">10</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span>Windows:</span>
+          <strong id="statWinCount">7</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span>Total Area:</span>
+          <strong id="statTotalArea">56.4 m²</strong>
+        </div>
+      </div>
+
+      <!-- Top Actions & Save -->
+      <div class="header-actions">
+        <div class="sync-status" title="Sync connection status">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Sync Ready</span>
+        </div>
+
+        <button class="btn btn-ghost btn-icon-only" id="btnUndo" title="Undo (Ctrl+Z)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/>
+          </svg>
+        </button>
+        <button class="btn btn-ghost btn-icon-only" id="btnRedo" title="Redo (Ctrl+Y)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"/>
+          </svg>
+        </button>
+
+        <button class="btn btn-ghost" id="btnImportJson" title="Import layout data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Import
+        </button>
+
+        <button class="btn btn-ghost" id="btnExportJson" title="View & Copy JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          JSON
+        </button>
+
+        <button class="btn btn-ghost" id="btnExportSvg" title="Download standalone SVG">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+          Export SVG
+        </button>
+
+        <button class="btn btn-success" id="btnSaveAll" title="Save changes directly to files">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save to Files
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar (Toolbox & Palette) -->
+      <aside class="sidebar">
+        <!-- Sidebar Navigation Tabs -->
+        <nav class="sidebar-tabs">
+          <button class="tab-btn active" data-tab="rooms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            Rooms
+          </button>
+          <button class="tab-btn" data-tab="doors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V3h12v18M14 12v.01"/></svg>
+            Doors
+          </button>
+          <button class="tab-btn" data-tab="windows">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+            Windows
+          </button>
+          <button class="tab-btn" data-tab="list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            List
+          </button>
+        </nav>
+
+        <div class="sidebar-content">
+          <!-- Panel: Rooms -->
+          <div class="tab-panel" id="panel-rooms">
+            <div class="palette-section">
+              <div class="section-label">Living & Bed Zones</div>
+              <div class="palette-grid">
+                <button class="palette-item-btn" data-room-kind="bedroom" data-w="250" data-h="250">
+                  <div class="item-color-indicator" style="background:#ffe082;"></div>
+                  <span class="item-name">Master Bed</span>
+                  <span class="item-desc">3.15 × 3.05 m</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="bedroom" data-w="240" data-h="250">
+                  <div class="item-color-indicator" style="background:#ffe082;"></div>
+                  <span class="item-name">Bedroom 2</span>
+                  <span class="item-desc">3.05 × 2.05 m</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="living" data-w="380" data-h="300" style="grid-column: span 2;">
+                  <div class="item-color-indicator" style="background:#ffd59e;"></div>
+                  <span class="item-name">Living & Dining Hall</span>
+                  <span class="item-desc">4.60 × 3.68 m (16.9 m²)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Kitchen & Wet Areas</div>
+              <div class="palette-grid">
+                <button class="palette-item-btn" data-room-kind="kitchen" data-w="145" data-h="200">
+                  <div class="item-color-indicator" style="background:#ffb74d;"></div>
+                  <span class="item-name">Kitchen</span>
+                  <span class="item-desc">2.90 × 2.40 m</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="toilet" data-w="180" data-h="110">
+                  <div class="item-color-indicator" style="background:#b2dfdb;"></div>
+                  <span class="item-name">Toilet / Bath</span>
+                  <span class="item-desc">2.30 × 1.20 m</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="utility" data-w="80" data-h="110">
+                  <div class="item-color-indicator" style="background:#c5cae9;"></div>
+                  <span class="item-name">Utility Wash</span>
+                  <span class="item-desc">1.60 × 1.20 m</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="store" data-w="180" data-h="150">
+                  <div class="item-color-indicator" style="background:#e1bee7;"></div>
+                  <span class="item-name">Store Room</span>
+                  <span class="item-desc">2.20 × 1.80 m</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Balconies & Open Spaces</div>
+              <div class="palette-grid">
+                <button class="palette-item-btn" data-room-kind="balcony" data-w="230" data-h="60">
+                  <div class="item-color-indicator" style="background:#bbdefb;"></div>
+                  <span class="item-name">North Balcony</span>
+                  <span class="item-desc">1.00m Wide</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="balcony" data-w="60" data-h="240">
+                  <div class="item-color-indicator" style="background:#bbdefb;"></div>
+                  <span class="item-name">West Balcony</span>
+                  <span class="item-desc">4.40 × 1.20 m</span>
+                </button>
+                <button class="palette-item-btn" data-room-kind="balcony" data-w="50" data-h="120" style="grid-column: span 2;">
+                  <div class="item-color-indicator" style="background:#bbdefb;"></div>
+                  <span class="item-name">Dry Balcony (Kitchen)</span>
+                  <span class="item-desc">Attached wash zone</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="palette-section">
+              <div class="section-label">Circulation & Hallways</div>
+              <div class="palette-grid">
+                <button class="palette-item-btn" id="btnAddLPassage" style="grid-column: span 2;">
+                  <div class="item-color-indicator" style="background:#e2e8f0;"></div>
+                  <span class="item-name">🚶 L-Shaped Walking Area</span>
+                  <span class="item-desc">Central Common Passage (2.5 m²)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Doors -->
+          <div class="tab-panel" id="panel-doors" style="display:none;">
+            <div class="section-label">Add Door to Selected Room</div>
+            <p style="font-size:11px; color:var(--text-dim); margin-bottom:12px;">
+              Doors automatically link to room walls. Drag door on canvas or adjust offset in inspector.
+            </p>
+
+            <button class="door-card" data-door-type="single" data-width="45">
+              <div class="item-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18M6 21V3h12v18"/>
+                  <path d="M6 3c5 0 9 4 9 9s-4 9-9 9" stroke-dasharray="3 3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="item-name">Single Swing Door</div>
+                <div class="item-desc">Standard 0.9m (3.0 ft) with swing arc</div>
+              </div>
+            </button>
+
+            <button class="door-card" data-door-type="sliding" data-width="65">
+              <div class="item-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 10h16M4 14h16M8 6l-4 4 4 4M16 18l4-4-4-4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="item-name">Sliding Balcony Door</div>
+                <div class="item-desc">2-track sliding glass door</div>
+              </div>
+            </button>
+
+            <button class="door-card" data-door-type="opening" data-width="50">
+              <div class="item-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 21V9a8 8 0 0116 0v12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="item-name">Open Arch / Passage</div>
+                <div class="item-desc">Cased opening without shutter</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Panel: Windows -->
+          <div class="tab-panel" id="panel-windows" style="display:none;">
+            <div class="section-label">Add Window to Selected Room</div>
+            <p style="font-size:11px; color:var(--text-dim); margin-bottom:12px;">
+              Windows snap cleanly to wall boundaries with architectural double sashes.
+            </p>
+
+            <button class="window-card" data-win-type="standard" data-width="50">
+              <div class="item-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="1"/>
+                  <line x1="12" y1="3" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <div>
+                <div class="item-name">Standard Window (1.0m)</div>
+                <div class="item-desc">Casement / fixed glazing</div>
+              </div>
+            </button>
+
+            <button class="window-card" data-win-type="sliding" data-width="70">
+              <div class="item-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="1"/>
+                  <line x1="9" y1="4" x2="9" y2="20"/>
+                  <line x1="15" y1="4" x2="15" y2="20"/>
+                </svg>
+              </div>
+              <div>
+                <div class="item-name">Sliding Window (1.4m)</div>
+                <div class="item-desc">Multi-track aluminum / UPVC</div>
+              </div>
+            </button>
+
+            <button class="window-card" data-win-type="ventilator" data-width="30">
+              <div class="item-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="6" width="16" height="12"/>
+                  <line x1="4" y1="10" x2="20" y2="10"/>
+                  <line x1="4" y1="14" x2="20" y2="14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="item-name">Toilet Ventilator (0.6m)</div>
+                <div class="item-desc">Louvered exhaust opening</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Panel: Rooms List Hierarchy -->
+          <div class="tab-panel" id="panel-list" style="display:none;">
+            <div class="section-label">All Floor Plan Rooms</div>
+            <div class="rooms-list" id="sidebarRoomsList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Floor Plan Canvas -->
+      <section class="canvas-container" id="canvasContainer">
+        <!-- Floating View Mode Switcher -->
+        <div class="canvas-top-tools">
+          <button class="mode-pill active" data-mode="color">🎨 Color Zones</button>
+          <button class="mode-pill" data-mode="blueprint">📐 Architectural Blueprint</button>
+        </div>
+
+        <!-- Compass Widget -->
+        <div class="compass-widget" title="North Direction Indicator">
+          <div class="compass-arrow">
+            <svg width="18" height="24" viewBox="0 0 24 32">
+              <polygon points="12,2 20,24 12,18" fill="#ef4444"/>
+              <polygon points="12,2 4,24 12,18" fill="#b91c1c"/>
+            </svg>
+            <span>N</span>
+          </div>
+        </div>
+
+        <!-- SVG Rendering Canvas -->
+        <svg id="floorCanvas"></svg>
+
+        <!-- Floating Bottom Canvas Toolbar -->
+        <div class="canvas-floating-toolbar">
+          <button class="btn btn-ghost btn-icon-only" id="btnZoomOut" title="Zoom Out">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <span class="zoom-indicator" id="zoomText">100%</span>
+          <button class="btn btn-ghost btn-icon-only" id="btnZoomIn" title="Zoom In">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon-only" id="btnZoomReset" title="Reset View (1:1)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Live Inspector -->
+      <aside class="inspector">
+        <header class="inspector-header">
+          <h2 class="inspector-title" id="inspectorTitle">Inspector</h2>
+        </header>
+        <div class="inspector-body" id="inspectorBody">
+          <!-- Dynamically rendered based on selection -->
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <div class="coord-display" id="statusCoords">X: <strong>0</strong> Y: <strong>0</strong> (0.00m, 0.00m)</div>
+        <span>|</span>
+        <span>Scale: 1m = 50px</span>
+      </div>
+      <div class="status-right">
+        <div class="keyboard-hints">
+          <span><span class="kbd-badge">Drag</span> Move room/door</span>
+          <span><span class="kbd-badge">Del</span> Delete item</span>
+          <span><span class="kbd-badge">Ctrl+Z</span> Undo</span>
+          <span><span class="kbd-badge">Scroll</span> Zoom</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Export / Import Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Export / Import Layout</h2>
+        <button class="btn btn-ghost btn-icon-only modal-close-btn" title="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea class="code-editor-preview" id="codePreview" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost modal-close-btn">Cancel</button>
+        <button class="btn btn-ghost" id="btnCopyModal">Copy to Clipboard</button>
+        <button class="btn btn-primary" id="btnDownloadModal">Download house_map.md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
