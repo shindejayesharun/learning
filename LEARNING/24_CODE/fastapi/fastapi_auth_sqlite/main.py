@@ -1,43 +1,66 @@
-from sqlmodel import create_engine, Field, SQLModel, Session
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="FastAPI Title")
+from app.core.config import settings
+from app.core.database import lifespan
+from app.routers import auth, protected, users
 
-@app.get("/")
-def home():
+# Define OpenAPI tags for well-organized Swagger documentation
+tags_metadata = [
+    {
+        "name": "Authentication",
+        "description": "User registration, OAuth2 login, JWT tokens, refresh tokens, and password management.",
+    },
+    {
+        "name": "Users Management",
+        "description": "User profile retrieval, self-service updates, and administrator controls (roles, activation, deletion).",
+    },
+    {
+        "name": "RBAC Protected Examples",
+        "description": "Showcase of Role-Based Access Control endpoints (Public, User, Moderator, Admin).",
+    },
+]
+
+# Initialize FastAPI application with modern lifespan handler
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+    description=settings.DESCRIPTION,
+    openapi_tags=tags_metadata,
+    lifespan=lifespan,
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
+
+# Configure CORS for frontend integrations
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Adjust with specific allowed origins for production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Register API Routers
+app.include_router(auth.router)
+app.include_router(users.router)
+app.include_router(protected.router)
+
+
+@app.get("/", tags=["Health"])
+def root() -> dict[str, str]:
+    """Root endpoint providing service status and quick links."""
     return {
-        "message": "Welcome to FastAPI"
+        "status": "online",
+        "title": settings.PROJECT_NAME,
+        "version": settings.VERSION,
+        "docs": "/docs",
+        "redoc": "/redoc",
+        "message": "Welcome to the FastAPI Authentication & Authorization system.",
     }
 
 
-class User(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    username: str = Field(index=True, unique=True, nullable=False)
-    email: str = Field(index=True, unique=True, nullable=False)
-    password: str = Field(nullable=False)
+if __name__ == "__main__":
+    import uvicorn
 
-
-sqlite_file_name = "database.db"
-sqlite_url = f"sqlite:///{sqlite_file_name}"
-
-connect_args = {"check_same_thread": False}
-engine = create_engine(sqlite_url, connect_args=connect_args)
-
-def create_db_and_tables():
-    SQLModel.metadata.create_all(engine)
-
-
-@app.on_event("startup")
-def on_startup():
-    print("Creating tables...")
-    create_db_and_tables()
-    print("Tables created!")
-
-
-@app.post("/user", response_model=User)
-def create_user(user: User):
-    with Session(engine) as session:
-        session.add(user)
-        session.commit()
-        session.refresh(user)
-        return user
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
