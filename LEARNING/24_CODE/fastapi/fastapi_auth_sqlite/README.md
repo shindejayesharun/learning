@@ -47,9 +47,13 @@ fastapi_auth_sqlite/
 ├── .env.example          # Environment variables template
 ├── database.db           # SQLite database
 ├── main.py               # Application factory, lifespan, CORS & routers
-├── pyproject.toml        # Dependencies and build configuration
+├── pyproject.toml        # Dependencies and pytest configuration
 ├── tests/
-│   └── test_auth.py      # Automated 14-test verification suite
+│   ├── conftest.py       # Fixtures, in-memory SQLite isolation & test users
+│   ├── test_security.py  # Argon2id hashing & PyJWT token unit tests
+│   ├── test_auth_api.py  # Registration, login, refresh, profile & password tests
+│   ├── test_rbac_api.py  # Role-Based Access Control tier tests
+│   └── test_users_api.py # User management, role elevation & deletion tests
 └── app/
     ├── core/
     │   ├── config.py     # Pydantic Settings (.env, JWT secrets, token expiries)
@@ -107,21 +111,60 @@ When the application starts for the first time, an administrator account is seed
 
 ---
 
-## 🧪 Running Automated Tests
+## 🧪 Automated Testing Suite (`pytest`)
 
-Run the full 14-scenario verification test suite:
+This project includes a comprehensive, 100% automated test suite with **54 tests** using `pytest` and FastAPI's `TestClient`.
 
+### Run All 54 Tests
 ```bash
-uv run python tests/test_auth.py
+uv run pytest
 ```
 
-All 14 tests verify:
-- Registration, validation, duplicate prevention
-- OAuth2 form login & JSON body login
-- Argon2id password verification & invalid password rejection
-- Access token expiry & Refresh token rotation
-- Protected endpoints RBAC (Normal user blocked from Moderator/Admin, Admin allowed)
-- Role promotion & account deactivation lockouts
+### Run Tests with Verbose Output
+```bash
+uv run pytest -v
+```
+
+### Run Specific Test Modules
+```bash
+# Security & cryptography (Argon2id & JWT)
+uv run pytest tests/test_security.py
+
+# Authentication flows (registration, login, refresh, profile, password change)
+uv run pytest tests/test_auth_api.py
+
+# Role-Based Access Control (RBAC) tiers
+uv run pytest tests/test_rbac_api.py
+
+# User management & administration
+uv run pytest tests/test_users_api.py
+```
+
+### 🔬 What Is Tested Automatically?
+1. **Security & Cryptography (`test_security.py`)**:
+   - Argon2id password hashing and validation.
+   - Elimination of bcrypt's 72-byte limit (passwords > 72 characters tested).
+   - JWT token payload signatures, claims (`sub`, `type`, `role`, `exp`, `iat`).
+   - Rejection of tampered and expired tokens.
+2. **Authentication Flow (`test_auth_api.py`)**:
+   - Registration with password complexity and duplicate email/username rejection.
+   - OAuth2 password form login (Swagger UI compatible) and JSON payload login.
+   - Rate/brute-force defense through generic 401 error responses (no credential leaking).
+   - Dual-token rotation: Refresh token issues new access token; access tokens rejected at refresh endpoint.
+   - Self-service password change with old password verification.
+3. **Role-Based Access Control (`test_rbac_api.py`)**:
+   - Public endpoint (anonymous allowed).
+   - User endpoint (any authenticated user).
+   - Moderator endpoint (moderators + admins allowed, normal users return 403 Forbidden).
+   - Admin endpoint (admins only, moderators and normal users return 403 Forbidden).
+   - Real-time inactive user lockout across all endpoints.
+4. **User Management (`test_users_api.py`)**:
+   - Paginated user list with role filters (admin/moderator only).
+   - Inspect profile (users can inspect self; admins/moderators can inspect any user).
+   - Self-profile updates with duplicate checks.
+   - Admin role promotions/demotions and account deactivations.
+   - Admin self-lockout prevention (admins cannot deactivate, demote, or delete themselves).
+   - Account deletion.
 
 ---
 
