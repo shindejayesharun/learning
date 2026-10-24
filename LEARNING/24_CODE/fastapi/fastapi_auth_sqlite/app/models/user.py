@@ -1,4 +1,7 @@
-from datetime import datetime, timezone
+"""SQLModel models and Pydantic schemas for users."""
+
+from datetime import UTC, datetime
+
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
 
@@ -24,11 +27,11 @@ class User(UserBase, table=True):
     hashed_password: str = Field(nullable=False)
     is_superuser: bool = Field(default=False)
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(UTC),
         nullable=False,
     )
     updated_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(UTC),
         nullable=False,
     )
 
@@ -38,7 +41,9 @@ class UserCreate(SQLModel):
 
     email: EmailStr
     username: str = Field(min_length=3, max_length=50)
-    password: str = Field(min_length=8, max_length=128, description="Minimum 8 characters")
+    password: str = Field(
+        min_length=8, max_length=128, description="Minimum 8 characters"
+    )
     full_name: str | None = Field(default=None, max_length=100)
 
 
@@ -75,4 +80,6 @@ class UserPasswordChange(SQLModel):
     """Schema for authenticated password change."""
 
     current_password: str = Field(min_length=1, description="Current password")
-    new_password: str = Field(min_length=8, max_length=128, description="New password (min 8 chars)")
+    new_password: str = Field(
+        min_length=8, max_length=128, description="New password (min 8 chars)"
+    )

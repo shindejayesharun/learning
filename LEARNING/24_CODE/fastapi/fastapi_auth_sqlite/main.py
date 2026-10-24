@@ -1,3 +1,5 @@
+"""FastAPI application entrypoint with lifespan, CORS, and API routers."""
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 

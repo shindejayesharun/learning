@@ -1,4 +1,5 @@
 import uvicorn
+
 from main import app
 
 __all__ = ["app", "main"]

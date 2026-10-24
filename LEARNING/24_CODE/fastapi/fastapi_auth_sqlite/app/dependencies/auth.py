@@ -1,9 +1,11 @@
+"""Authentication and Role-Based Access Control dependencies."""
+
 from collections.abc import Sequence
 from typing import Annotated
 
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-import jwt
 
 from app.core.security import decode_token
 from app.dependencies.database import SessionDep
@@ -37,14 +39,14 @@ def get_current_user(
             raise credentials_exception
 
         user_id = int(subject)
-    except jwt.ExpiredSignatureError:
+    except jwt.ExpiredSignatureError as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token has expired. Please log in again.",
             headers={"WWW-Authenticate": "Bearer"},
-        )
-    except (jwt.PyJWTError, ValueError):
-        raise credentials_exception
+        ) from exc
+    except (jwt.PyJWTError, ValueError) as exc:
+        raise credentials_exception from exc
 
     user = session.get(User, user_id)
     if user is None:
@@ -92,4 +94,6 @@ class RoleChecker:
 # Handy dependency shortcuts
 CurrentUser = Annotated[User, Depends(get_current_active_user)]
 AdminUser = Annotated[User, Depends(RoleChecker([UserRole.ADMIN]))]
-ModeratorUser = Annotated[User, Depends(RoleChecker([UserRole.ADMIN, UserRole.MODERATOR]))]
+ModeratorUser = Annotated[
+    User, Depends(RoleChecker([UserRole.ADMIN, UserRole.MODERATOR]))
+]

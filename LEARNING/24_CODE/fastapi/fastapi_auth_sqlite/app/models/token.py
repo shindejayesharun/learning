@@ -1,3 +1,5 @@
+"""Schemas for JWT access and refresh tokens."""
+
 from pydantic import BaseModel, Field
 
 

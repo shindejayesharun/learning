@@ -1,8 +1,9 @@
 """Automated tests for core security, Argon2id hashing, and JWT tokens."""
 
-from datetime import datetime, timedelta, timezone
-import pytest
+from datetime import UTC, datetime, timedelta
+
 import jwt
+import pytest
 
 from app.core.config import settings
 from app.core.security import (
@@ -92,7 +93,7 @@ def test_decode_token_tampered_fails():
 def test_decode_token_expired_fails():
     """Verify expired token raises ExpiredSignatureError."""
     # Create token already expired in the past
-    past_time = datetime.now(timezone.utc) - timedelta(hours=1)
+    past_time = datetime.now(UTC) - timedelta(hours=1)
     expired_payload = {
         "sub": "123",
         "type": "access",

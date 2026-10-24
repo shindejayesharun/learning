@@ -1,4 +1,6 @@
-from datetime import datetime, timezone
+"""User management routes: listing, profile updates, role elevation, and deletion."""
+
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, Query, status
 from sqlmodel import select
@@ -53,10 +55,10 @@ def get_user_by_id(
 
     # Permission check: Self or Moderator/Admin
     is_owner = current_user.id == user.id
-    is_privileged = (
-        current_user.is_superuser
-        or current_user.role in [UserRole.ADMIN, UserRole.MODERATOR]
-    )
+    is_privileged = current_user.is_superuser or current_user.role in [
+        UserRole.ADMIN,
+        UserRole.MODERATOR,
+    ]
     if not (is_owner or is_privileged):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -119,7 +121,7 @@ def update_user(
     if user_in.full_name is not None:
         user.full_name = user_in.full_name
 
-    user.updated_at = datetime.now(timezone.utc)
+    user.updated_at = datetime.now(UTC)
     session.add(user)
     session.commit()
     session.refresh(user)
@@ -166,7 +168,7 @@ def update_user_role(
     if role_in.is_superuser is not None:
         user.is_superuser = role_in.is_superuser
 
-    user.updated_at = datetime.now(timezone.utc)
+    user.updated_at = datetime.now(UTC)
     session.add(user)
     session.commit()
     session.refresh(user)

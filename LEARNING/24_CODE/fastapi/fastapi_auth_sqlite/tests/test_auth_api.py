@@ -4,14 +4,13 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session
 
 from app.core.security import create_access_token, create_refresh_token
-from app.models.enums import UserRole
 from app.models.user import User
 from tests.conftest import create_user_helper
-
 
 # ---------------------------------------------------------
 # REGISTRATION TESTS
 # ---------------------------------------------------------
+
 
 def test_register_user_success(client: TestClient):
     """Verify new user registration with default role and password omitted from output."""
@@ -83,6 +82,7 @@ def test_register_invalid_email_format_fails(client: TestClient):
 # ---------------------------------------------------------
 # LOGIN TESTS (OAuth2 Form & JSON Body)
 # ---------------------------------------------------------
+
 
 def test_login_oauth2_form_with_username_success(client: TestClient, normal_user: User):
     """Verify OAuth2 form login with username returns access & refresh tokens."""
@@ -165,6 +165,7 @@ def test_login_json_endpoint_success(client: TestClient, normal_user: User):
 # REFRESH TOKEN TESTS
 # ---------------------------------------------------------
 
+
 def test_refresh_token_success(client: TestClient, normal_user: User):
     """Verify valid refresh token issues a new access token."""
     refresh_token = create_refresh_token(subject=normal_user.id)
@@ -176,7 +177,9 @@ def test_refresh_token_success(client: TestClient, normal_user: User):
     assert data["token_type"] == "bearer"
 
 
-def test_refresh_token_with_access_token_rejected(client: TestClient, normal_user: User):
+def test_refresh_token_with_access_token_rejected(
+    client: TestClient, normal_user: User
+):
     """Access tokens cannot be misused as refresh tokens."""
     access_token = create_access_token(subject=normal_user.id)
     response = client.post("/auth/refresh", json={"refresh_token": access_token})
@@ -187,7 +190,9 @@ def test_refresh_token_with_access_token_rejected(client: TestClient, normal_use
 
 def test_refresh_token_malformed_fails(client: TestClient):
     """Verify corrupted refresh token returns 401."""
-    response = client.post("/auth/refresh", json={"refresh_token": "malformed.jwt.token"})
+    response = client.post(
+        "/auth/refresh", json={"refresh_token": "malformed.jwt.token"}
+    )
     assert response.status_code == 401
 
 
@@ -195,7 +200,10 @@ def test_refresh_token_malformed_fails(client: TestClient):
 # CURRENT USER & PASSWORD CHANGE TESTS
 # ---------------------------------------------------------
 
-def test_get_current_user_profile_success(client: TestClient, normal_headers: dict[str, str], normal_user: User):
+
+def test_get_current_user_profile_success(
+    client: TestClient, normal_headers: dict[str, str], normal_user: User
+):
     """Verify /auth/me returns profile of logged-in user."""
     response = client.get("/auth/me", headers=normal_headers)
     assert response.status_code == 200
@@ -210,37 +218,51 @@ def test_get_current_user_unauthenticated_fails(client: TestClient):
     assert response.status_code == 401
 
 
-def test_change_password_flow(client: TestClient, normal_headers: dict[str, str], normal_user: User):
+def test_change_password_flow(
+    client: TestClient, normal_headers: dict[str, str], normal_user: User
+):
     """Verify password update invalidates old password and allows new password."""
     payload = {
         "current_password": "UserPassword@123",
         "new_password": "BrandNewPassword@456",
     }
-    response = client.post("/auth/change-password", headers=normal_headers, json=payload)
+    response = client.post(
+        "/auth/change-password", headers=normal_headers, json=payload
+    )
     assert response.status_code == 200
     assert response.json()["message"] == "Password changed successfully."
 
     # Login with old password must fail
-    res_old = client.post("/auth/login-json", json={
-        "username_or_email": normal_user.username,
-        "password": "UserPassword@123",
-    })
+    res_old = client.post(
+        "/auth/login-json",
+        json={
+            "username_or_email": normal_user.username,
+            "password": "UserPassword@123",
+        },
+    )
     assert res_old.status_code == 401
 
     # Login with new password must succeed
-    res_new = client.post("/auth/login-json", json={
-        "username_or_email": normal_user.username,
-        "password": "BrandNewPassword@456",
-    })
+    res_new = client.post(
+        "/auth/login-json",
+        json={
+            "username_or_email": normal_user.username,
+            "password": "BrandNewPassword@456",
+        },
+    )
     assert res_new.status_code == 200
 
 
-def test_change_password_wrong_current_password_fails(client: TestClient, normal_headers: dict[str, str]):
+def test_change_password_wrong_current_password_fails(
+    client: TestClient, normal_headers: dict[str, str]
+):
     """Verify password change fails if current password is wrong."""
     payload = {
         "current_password": "WrongCurrentPassword",
         "new_password": "BrandNewPassword@456",
     }
-    response = client.post("/auth/change-password", headers=normal_headers, json=payload)
+    response = client.post(
+        "/auth/change-password", headers=normal_headers, json=payload
+    )
     assert response.status_code == 400
     assert "verification failed" in response.json()["detail"]

@@ -1,7 +1,8 @@
+"""Protected route examples demonstrating Role-Based Access Control tiers."""
+
 from fastapi import APIRouter
 
 from app.dependencies.auth import AdminUser, CurrentUser, ModeratorUser
-from app.models.user import User
 
 router = APIRouter(prefix="/protected", tags=["RBAC Protected Examples"])
 

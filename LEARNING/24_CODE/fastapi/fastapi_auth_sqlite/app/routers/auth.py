@@ -1,9 +1,11 @@
-from datetime import datetime, timezone
+"""Authentication API routes: registration, login, refresh, profile, password change."""
+
+from datetime import UTC, datetime
 from typing import Annotated
 
+import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
-import jwt
 from sqlmodel import select
 
 from app.core.security import (
@@ -16,7 +18,12 @@ from app.core.security import (
 from app.dependencies.auth import CurrentUser
 from app.dependencies.database import SessionDep
 from app.models.enums import UserRole
-from app.models.token import LoginJsonRequest, RefreshTokenRequest, Token, TokenAccessOnly
+from app.models.token import (
+    LoginJsonRequest,
+    RefreshTokenRequest,
+    Token,
+    TokenAccessOnly,
+)
 from app.models.user import User, UserCreate, UserPasswordChange, UserRead
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -95,15 +102,16 @@ def login(
             detail="Inactive user account.",
         )
 
+    assert user.id is not None
     access_token = create_access_token(
         subject=user.id,
         extra_claims={"role": user.role.value, "username": user.username},
     )
-    refresh_token = create_refresh_token(subject=user.id)
+    new_refresh_token = create_refresh_token(subject=user.id)
 
     return Token(
         access_token=access_token,
-        refresh_token=refresh_token,
+        refresh_token=new_refresh_token,
         token_type="bearer",
     )
 
@@ -135,15 +143,16 @@ def login_json(payload: LoginJsonRequest, session: SessionDep) -> Token:
             detail="Inactive user account.",
         )
 
+    assert user.id is not None
     access_token = create_access_token(
         subject=user.id,
         extra_claims={"role": user.role.value, "username": user.username},
     )
-    refresh_token = create_refresh_token(subject=user.id)
+    new_refresh_token = create_refresh_token(subject=user.id)
 
     return Token(
         access_token=access_token,
-        refresh_token=refresh_token,
+        refresh_token=new_refresh_token,
         token_type="bearer",
     )
 
@@ -171,19 +180,20 @@ def refresh_token(payload: RefreshTokenRequest, session: SessionDep) -> TokenAcc
             raise credentials_exception
 
         user_id = int(subject)
-    except jwt.ExpiredSignatureError:
+    except jwt.ExpiredSignatureError as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Refresh token has expired. Please log in again.",
             headers={"WWW-Authenticate": "Bearer"},
-        )
-    except (jwt.PyJWTError, ValueError):
-        raise credentials_exception
+        ) from exc
+    except (jwt.PyJWTError, ValueError) as exc:
+        raise credentials_exception from exc
 
     user = session.get(User, user_id)
     if not user or not user.is_active:
         raise credentials_exception
 
+    assert user.id is not None
     new_access_token = create_access_token(
         subject=user.id,
         extra_claims={"role": user.role.value, "username": user.username},
@@ -220,7 +230,7 @@ def change_password(
         )
 
     current_user.hashed_password = hash_password(payload.new_password)
-    current_user.updated_at = datetime.now(timezone.utc)
+    current_user.updated_at = datetime.now(UTC)
     session.add(current_user)
     session.commit()
 

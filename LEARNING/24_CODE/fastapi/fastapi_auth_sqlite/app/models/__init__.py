@@ -1,5 +1,11 @@
 from app.models.enums import UserRole
-from app.models.token import LoginJsonRequest, RefreshTokenRequest, Token, TokenAccessOnly, TokenPayload
+from app.models.token import (
+    LoginJsonRequest,
+    RefreshTokenRequest,
+    Token,
+    TokenAccessOnly,
+    TokenPayload,
+)
 from app.models.user import (
     User,
     UserBase,
@@ -11,17 +17,17 @@ from app.models.user import (
 )
 
 __all__ = [
-    "UserRole",
+    "LoginJsonRequest",
+    "RefreshTokenRequest",
     "Token",
     "TokenAccessOnly",
     "TokenPayload",
-    "RefreshTokenRequest",
-    "LoginJsonRequest",
     "User",
     "UserBase",
     "UserCreate",
-    "UserRead",
-    "UserUpdate",
-    "UserRoleUpdate",
     "UserPasswordChange",
+    "UserRead",
+    "UserRole",
+    "UserRoleUpdate",
+    "UserUpdate",
 ]

@@ -1,4 +1,6 @@
-from datetime import datetime, timedelta, timezone
+"""Security utilities for Argon2id password hashing and JWT token handling."""
+
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import jwt
@@ -21,9 +23,11 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return password_hash.verify(plain_password, hashed_password)
 
 
-def create_access_token(subject: str | int, extra_claims: dict[str, Any] | None = None) -> str:
+def create_access_token(
+    subject: str | int, extra_claims: dict[str, Any] | None = None
+) -> str:
     """Create a signed JWT access token with short expiration."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     expire = now + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     to_encode: dict[str, Any] = {
         "sub": str(subject),
@@ -38,7 +42,7 @@ def create_access_token(subject: str | int, extra_claims: dict[str, Any] | None 
 
 def create_refresh_token(subject: str | int) -> str:
     """Create a signed JWT refresh token with longer expiration."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     expire = now + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
     to_encode: dict[str, Any] = {
         "sub": str(subject),

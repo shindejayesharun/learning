@@ -1,3 +1,5 @@
+"""Database session dependency injection helpers."""
+
 from typing import Annotated
 
 from fastapi import Depends

@@ -7,10 +7,10 @@ from app.models.enums import UserRole
 from app.models.user import User
 from tests.conftest import create_user_helper
 
-
 # ---------------------------------------------------------
 # LIST USERS (GET /users/)
 # ---------------------------------------------------------
+
 
 def test_list_users_allowed_for_admin_and_moderator(
     client: TestClient,
@@ -27,7 +27,9 @@ def test_list_users_allowed_for_admin_and_moderator(
     assert isinstance(res_mod.json(), list)
 
 
-def test_list_users_forbidden_for_normal_user(client: TestClient, normal_headers: dict[str, str]):
+def test_list_users_forbidden_for_normal_user(
+    client: TestClient, normal_headers: dict[str, str]
+):
     """Standard users cannot list all users."""
     response = client.get("/users/", headers=normal_headers)
     assert response.status_code == 403
@@ -63,6 +65,7 @@ def test_list_users_pagination_and_filter(
 # GET USER BY ID (GET /users/{id})
 # ---------------------------------------------------------
 
+
 def test_get_user_self_success(
     client: TestClient,
     normal_headers: dict[str, str],
@@ -91,8 +94,13 @@ def test_get_user_by_admin_or_moderator(
     normal_user: User,
 ):
     """Privileged users can inspect any user profile."""
-    assert client.get(f"/users/{normal_user.id}", headers=admin_headers).status_code == 200
-    assert client.get(f"/users/{normal_user.id}", headers=moderator_headers).status_code == 200
+    assert (
+        client.get(f"/users/{normal_user.id}", headers=admin_headers).status_code == 200
+    )
+    assert (
+        client.get(f"/users/{normal_user.id}", headers=moderator_headers).status_code
+        == 200
+    )
 
 
 def test_get_user_not_found(client: TestClient, admin_headers: dict[str, str]):
@@ -105,6 +113,7 @@ def test_get_user_not_found(client: TestClient, admin_headers: dict[str, str]):
 # UPDATE USER PROFILE (PATCH /users/{id})
 # ---------------------------------------------------------
 
+
 def test_update_user_self_success(
     client: TestClient,
     normal_headers: dict[str, str],
@@ -112,7 +121,9 @@ def test_update_user_self_success(
 ):
     """User can update their own profile name and username."""
     payload = {"full_name": "Updated Name", "username": "updated_username"}
-    response = client.patch(f"/users/{normal_user.id}", headers=normal_headers, json=payload)
+    response = client.patch(
+        f"/users/{normal_user.id}", headers=normal_headers, json=payload
+    )
     assert response.status_code == 200
     data = response.json()
     assert data["full_name"] == "Updated Name"
@@ -126,7 +137,9 @@ def test_update_user_cross_user_forbidden(
 ):
     """User cannot update another user."""
     payload = {"full_name": "Hacked Name"}
-    response = client.patch(f"/users/{admin_user.id}", headers=normal_headers, json=payload)
+    response = client.patch(
+        f"/users/{admin_user.id}", headers=normal_headers, json=payload
+    )
     assert response.status_code == 403
 
 
@@ -138,7 +151,9 @@ def test_update_user_duplicate_email_fails(
 ):
     """Updating email to one already registered fails with 400."""
     payload = {"email": admin_user.email}
-    response = client.patch(f"/users/{normal_user.id}", headers=normal_headers, json=payload)
+    response = client.patch(
+        f"/users/{normal_user.id}", headers=normal_headers, json=payload
+    )
     assert response.status_code == 400
     assert "Email already in use" in response.json()["detail"]
 
@@ -146,6 +161,7 @@ def test_update_user_duplicate_email_fails(
 # ---------------------------------------------------------
 # UPDATE ROLE & STATUS (PATCH /users/{id}/role)
 # ---------------------------------------------------------
+
 
 def test_admin_can_promote_user_to_moderator(
     client: TestClient,
@@ -169,8 +185,22 @@ def test_non_admin_cannot_update_roles(
     normal_user: User,
 ):
     """Only admins can change roles."""
-    assert client.patch(f"/users/{normal_user.id}/role", headers=normal_headers, json={"role": "admin"}).status_code == 403
-    assert client.patch(f"/users/{normal_user.id}/role", headers=moderator_headers, json={"role": "admin"}).status_code == 403
+    assert (
+        client.patch(
+            f"/users/{normal_user.id}/role",
+            headers=normal_headers,
+            json={"role": "admin"},
+        ).status_code
+        == 403
+    )
+    assert (
+        client.patch(
+            f"/users/{normal_user.id}/role",
+            headers=moderator_headers,
+            json={"role": "admin"},
+        ).status_code
+        == 403
+    )
 
 
 def test_admin_cannot_lock_out_self(
@@ -201,6 +231,7 @@ def test_admin_cannot_lock_out_self(
 # ---------------------------------------------------------
 # DELETE USER (DELETE /users/{id})
 # ---------------------------------------------------------
+
 
 def test_admin_can_delete_user(
     client: TestClient,
@@ -235,5 +266,11 @@ def test_non_admin_cannot_delete_users(
     normal_user: User,
 ):
     """Users and moderators cannot delete accounts."""
-    assert client.delete(f"/users/{normal_user.id}", headers=normal_headers).status_code == 403
-    assert client.delete(f"/users/{normal_user.id}", headers=moderator_headers).status_code == 403
+    assert (
+        client.delete(f"/users/{normal_user.id}", headers=normal_headers).status_code
+        == 403
+    )
+    assert (
+        client.delete(f"/users/{normal_user.id}", headers=moderator_headers).status_code
+        == 403
+    )

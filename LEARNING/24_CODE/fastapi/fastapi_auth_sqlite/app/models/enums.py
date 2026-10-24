@@ -1,3 +1,5 @@
+"""Enumerations for user roles and permissions."""
+
 from enum import Enum
 
 

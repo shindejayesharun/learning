@@ -1,3 +1,5 @@
+"""Database connection, session management, and lifespan setup."""
+
 from collections.abc import Generator
 from contextlib import asynccontextmanager
 
@@ -29,7 +31,7 @@ def seed_initial_superuser() -> None:
         statement = select(User).where(
             (User.email == settings.FIRST_SUPERUSER_EMAIL)
             | (User.username == settings.FIRST_SUPERUSER_USERNAME)
-            | (User.is_superuser == True)  # noqa: E712
+            | (User.is_superuser == True)
         )
         existing_admin = session.exec(statement).first()
         if not existing_admin:
@@ -44,17 +46,19 @@ def seed_initial_superuser() -> None:
             )
             session.add(admin_user)
             session.commit()
-            print(f"[AUTH SEED] Initial Superuser created: {settings.FIRST_SUPERUSER_EMAIL}")
+            print(
+                f"[AUTH SEED] Initial Superuser created: {settings.FIRST_SUPERUSER_EMAIL}"
+            )
 
 
-def get_session() -> Generator[Session, None, None]:
+def get_session() -> Generator[Session]:
     """Dependency generator that provides a database session and ensures it closes."""
     with Session(engine) as session:
         yield session
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
     """Modern FastAPI lifespan context manager for startup and shutdown events."""
     create_db_and_tables()
     seed_initial_superuser()

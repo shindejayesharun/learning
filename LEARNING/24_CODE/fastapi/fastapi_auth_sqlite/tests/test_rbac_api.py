@@ -4,14 +4,12 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session
 
 from app.core.security import create_access_token
-from app.models.enums import UserRole
-from app.models.user import User
 from tests.conftest import create_user_helper
-
 
 # ---------------------------------------------------------
 # PUBLIC ENDPOINT TESTS
 # ---------------------------------------------------------
+
 
 def test_public_endpoint_unauthenticated(client: TestClient):
     """Public endpoint should be accessible without any credentials."""
@@ -20,7 +18,9 @@ def test_public_endpoint_unauthenticated(client: TestClient):
     assert response.json()["access"] == "granted"
 
 
-def test_public_endpoint_authenticated(client: TestClient, normal_headers: dict[str, str]):
+def test_public_endpoint_authenticated(
+    client: TestClient, normal_headers: dict[str, str]
+):
     """Public endpoint should also work fine when credentials are provided."""
     response = client.get("/protected/public", headers=normal_headers)
     assert response.status_code == 200
@@ -29,6 +29,7 @@ def test_public_endpoint_authenticated(client: TestClient, normal_headers: dict[
 # ---------------------------------------------------------
 # USER-LEVEL PROTECTED ENDPOINT TESTS
 # ---------------------------------------------------------
+
 
 def test_user_endpoint_denied_for_unauthenticated(client: TestClient):
     """User endpoint requires valid authentication."""
@@ -52,13 +53,16 @@ def test_user_endpoint_accessible_for_all_authenticated_roles(
 # MODERATOR-LEVEL PROTECTED ENDPOINT TESTS
 # ---------------------------------------------------------
 
+
 def test_moderator_endpoint_denied_for_unauthenticated(client: TestClient):
     """Moderator endpoint denies anonymous users."""
     response = client.get("/protected/moderator")
     assert response.status_code == 401
 
 
-def test_moderator_endpoint_forbidden_for_normal_user(client: TestClient, normal_headers: dict[str, str]):
+def test_moderator_endpoint_forbidden_for_normal_user(
+    client: TestClient, normal_headers: dict[str, str]
+):
     """Normal user must be forbidden (403) from accessing moderator endpoints."""
     response = client.get("/protected/moderator", headers=normal_headers)
     assert response.status_code == 403
@@ -84,25 +88,32 @@ def test_moderator_endpoint_allowed_for_moderator_and_admin(
 # ADMIN-LEVEL PROTECTED ENDPOINT TESTS
 # ---------------------------------------------------------
 
+
 def test_admin_endpoint_denied_for_unauthenticated(client: TestClient):
     """Admin endpoint denies unauthenticated requests."""
     response = client.get("/protected/admin")
     assert response.status_code == 401
 
 
-def test_admin_endpoint_forbidden_for_normal_user(client: TestClient, normal_headers: dict[str, str]):
+def test_admin_endpoint_forbidden_for_normal_user(
+    client: TestClient, normal_headers: dict[str, str]
+):
     """Normal users cannot access admin endpoints."""
     response = client.get("/protected/admin", headers=normal_headers)
     assert response.status_code == 403
 
 
-def test_admin_endpoint_forbidden_for_moderator(client: TestClient, moderator_headers: dict[str, str]):
+def test_admin_endpoint_forbidden_for_moderator(
+    client: TestClient, moderator_headers: dict[str, str]
+):
     """Moderators cannot access admin-only endpoints."""
     response = client.get("/protected/admin", headers=moderator_headers)
     assert response.status_code == 403
 
 
-def test_admin_endpoint_allowed_for_admin(client: TestClient, admin_headers: dict[str, str]):
+def test_admin_endpoint_allowed_for_admin(
+    client: TestClient, admin_headers: dict[str, str]
+):
     """Admin access is successfully granted."""
     response = client.get("/protected/admin", headers=admin_headers)
     assert response.status_code == 200
@@ -112,6 +123,7 @@ def test_admin_endpoint_allowed_for_admin(client: TestClient, admin_headers: dic
 # ---------------------------------------------------------
 # INACTIVE USER LOCKOUT TESTS
 # ---------------------------------------------------------
+
 
 def test_inactive_user_token_rejected_on_protected_endpoints(
     client: TestClient,

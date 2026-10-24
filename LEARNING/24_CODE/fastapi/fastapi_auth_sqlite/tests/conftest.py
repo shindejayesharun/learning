@@ -1,6 +1,7 @@
 """Pytest configuration, fixtures, and in-memory test database setup."""
 
 from collections.abc import Generator
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
@@ -29,14 +30,14 @@ def setup_test_database():
 
 
 @pytest.fixture
-def session() -> Generator[Session, None, None]:
+def session() -> Generator[Session]:
     """Provide a direct database session for test assertions and setup."""
     with Session(test_engine) as s:
         yield s
 
 
 @pytest.fixture
-def client(session: Session) -> Generator[TestClient, None, None]:
+def client(session: Session) -> Generator[TestClient]:
     """FastAPI TestClient with database session dependency overridden."""
 
     def override_get_session():
