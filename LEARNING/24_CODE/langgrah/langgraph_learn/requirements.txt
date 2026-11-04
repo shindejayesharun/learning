@@ -1,0 +1,12 @@
+# LangGraph Curriculum Dependencies
+langgraph>=1.2.0
+langchain-core>=1.7.0
+langchain-groq>=1.1.0
+langgraph-checkpoint-sqlite>=3.1.0
+pydantic>=2.10.0
+python-dotenv>=1.0.0
+pytest>=9.0.0
+pytest-asyncio>=1.4.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
