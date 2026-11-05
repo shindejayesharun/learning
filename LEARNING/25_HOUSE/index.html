@@ -535,6 +535,7 @@
         <div class="canvas-top-tools">
           <button class="mode-pill active" data-mode="color">🎨 Color Zones</button>
           <button class="mode-pill" data-mode="blueprint">📐 Architectural Blueprint</button>
+          <button class="mode-pill" data-mode="3d" title="Isometric 3D preview">🏠 3D Preview</button>
           <button class="mode-pill" id="btnToggleVastu" title="Toggle 8-Direction Vastu Shastra overlay">🧭 Vastu Zones</button>
           <button class="mode-pill active" id="btnToggleItems" title="Toggle Furniture &amp; Vastu Items">🛋️ Items Layer</button>
         </div>
@@ -549,6 +550,10 @@
             <span>N</span>
           </div>
         </div>
+        <label class="north-adjuster" title="Rotate the north compass to match your flat's measured orientation">
+          North offset <input id="northOffset" type="range" min="-180" max="180" step="5" value="0" aria-label="North orientation offset">
+          <span id="northOffsetValue">0°</span>
+        </label>
 
         <!-- SVG Rendering Canvas -->
         <svg id="floorCanvas"></svg>

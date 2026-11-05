@@ -1580,6 +1580,11 @@
       // View Mode buttons
       document.querySelectorAll('.mode-pill').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (btn.dataset.mode === '3d') {
+            const enabled = btn.classList.toggle('active');
+            document.getElementById('canvasContainer').classList.toggle('isometric-preview', enabled);
+            return;
+          }
           document.querySelectorAll('.mode-pill').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           app.viewMode = btn.dataset.mode;
@@ -1590,6 +1595,13 @@
           }
           this.renderer.render();
         });
+      });
+
+      const northOffset = document.getElementById('northOffset');
+      northOffset.addEventListener('input', () => {
+        const degrees = Number(northOffset.value);
+        document.querySelector('.compass-arrow').style.transform = `rotate(${degrees}deg)`;
+        document.getElementById('northOffsetValue').textContent = `${degrees}°`;
       });
 
       // Sidebar Tabs
