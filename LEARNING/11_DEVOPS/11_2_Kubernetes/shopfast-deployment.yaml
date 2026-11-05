@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopfast-frontend
+  namespace: staging # 1. Put the deployment in the staging namespace
+  labels:
+    app: shopfast
+spec:
+  replicas: 2 # We want 2 copies of our pod
+  selector:
+    matchLabels:
+      app: shopfast # This tells the deployment which pods to manage
+  template: # This is the Pod template
+    metadata:
+      labels:
+        app: shopfast # This label must match the selector above
+    spec:
+      containers:
+      - name: nginx-web
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+
+        env:
+        - name: APP_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: shopfast-config
+              key: APP_ENV
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: shopfast-secret
+              key: DB_PASSWORD

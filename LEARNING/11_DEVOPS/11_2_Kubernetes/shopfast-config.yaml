@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopfast-config
+  namespace: staging # Notice we specify the namespace here!
+data:
+  APP_ENV: "staging"
+  LOG_LEVEL: "info"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shopfast-secret
+  namespace: staging
+stringData: # Kubernetes will encode this automatically
+  DB_PASSWORD: "super-secret-staging-password-123"

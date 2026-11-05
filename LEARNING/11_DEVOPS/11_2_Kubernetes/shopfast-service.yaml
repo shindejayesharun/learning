@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopfast-frontend-svc
+spec:
+  type: NodePort # Exposes the service externally on a node port
+  selector:
+    app: shopfast # THIS IS CRUCIAL: It must match the labels on your Pods!
+  ports:
+    - port: 80       # The port the service listens on internally
+      targetPort: 80 # The port the container (Nginx) is actually listening on
+      nodePort: 30080 # (Optional) Specify a port between 30000-32767
