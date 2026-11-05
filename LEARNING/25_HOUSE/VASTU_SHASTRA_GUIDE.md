@@ -3,6 +3,21 @@
 
 This comprehensive Vastu Shastra architectural guide is tailored specifically to your apartment (**Flat 302**). It details the sacred energies, optimal furniture & fixture positions, facing orientations, and dos & don'ts for each item in your house.
 
+> **How to use this review:** Vastu is a traditional design framework, not a building or medical standard. Directional advice below assumes the plan is north-up (north at the top, east at the right); confirm this with a compass on site before moving fixed services. Building structure, fire safety, ventilation, plumbing, accessibility, and child safety take priority. Claims that a placement causes health, wealth, or other outcomes are beliefs, not established guarantees.
+
+## Plan review — practical checks before finalizing
+
+- **Main entrance:** The listed entrance door is on the east edge of the living room. Confirm its actual compass bearing and door swing against the building plan; the room drawing alone cannot confirm the flat's true orientation or entry pada.
+- **Kitchen:** The kitchen is in the south-east portion of the plan, a traditional Vastu preference. The current stove and sink are in opposite ends of the kitchen footprint, which is favorable for separation, but verify real countertop dimensions, splash clearance, gas shut-off access, and safe ventilation before installation. The fridge and rack positions should not block the kitchen opening or balcony door.
+- **Pooja mandir:** The mandir is in the north-east corner of Bedroom 2, which follows the directional preference, but shares a sleeping/study room. Keep it clean, raised, and away from the toilet wall; if privacy and family use make this awkward, consider the living room's east/north-east side instead.
+- **Bedrooms:** The master bedroom sits in the south-west area, a traditional preference. The bed's head is toward the south in the current north-up plan. In Bedroom 2, the bed, wardrobe, study desk, chair, and mandir are tightly clustered; confirm clear walking paths, desk-chair pullback, wardrobe door swing, and window access at actual scale.
+- **Toilets:** The attached toilet falls toward the south-west side and the common toilet toward the east side in this schematic. These are potential Vastu compromises if the coordinates and north direction are correct; apartment plumbing stacks make relocation costly or impossible. Prioritize waterproofing, exhaust ventilation, drainage slope, and keeping toilet doors closed over cosmetic relocation.
+- **Living and child area:** The baby tent is toward the north/east part of the living room, but it should not obstruct the entry route or central passage. Keep the central circulation path clear, anchor tall furniture, and store tools, cords, and small objects in closed, secured storage away from the child.
+- **Windows and light:** The plan lists north/east bedroom openings, a west living opening, and an east kitchen opening. Confirm these against the actual façade, usable ventilation, privacy, and afternoon heat. Window placement cannot be inferred reliably from the schematic alone.
+- **Areas and dimensions:** Room sizes are schematic editor units at the stated 50 px/m scale. Treat calculated areas as estimates until compared with a dimensioned builder/architect drawing; the current file does not include ceiling heights, wall thickness measured on site, structural columns, plumbing shafts, or door clearances.
+
+These are review notes, not instructions to alter structural walls or plumbing. Confirm fixed elements with the building's approved drawings and a qualified local architect/engineer.
+
 ---
 
 ## 1. Cardinal Directions of Flat 302

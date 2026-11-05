@@ -536,6 +536,7 @@
           <button class="mode-pill active" data-mode="color">🎨 Color Zones</button>
           <button class="mode-pill" data-mode="blueprint">📐 Architectural Blueprint</button>
           <button class="mode-pill" data-mode="3d" title="Isometric 3D preview">🏠 3D Preview</button>
+          <button class="mode-pill" id="btnWalkthrough" title="Walk through the furnished home in first person">🎮 Walk the Home</button>
           <button class="mode-pill" id="btnToggleVastu" title="Toggle 8-Direction Vastu Shastra overlay">🧭 Vastu Zones</button>
           <button class="mode-pill active" id="btnToggleItems" title="Toggle Furniture &amp; Vastu Items">🛋️ Items Layer</button>
         </div>
@@ -602,6 +603,12 @@
     </footer>
   </div>
 
+  <section id="walkthrough" class="walkthrough" aria-label="First-person house walkthrough" hidden>
+    <canvas id="walkCanvas"></canvas>
+    <div class="walk-hud"><strong>HOME WALKTHROUGH</strong><span>Click scene to look · WASD / arrows to walk · Esc to release mouse</span><button id="walkExit" class="btn btn-ghost">Exit walkthrough</button></div>
+    <div id="walkHint" class="walk-hint">Loading your home…</div>
+  </section>
+
   <!-- Export / Import Modal -->
   <div class="modal-backdrop" id="exportModal">
     <div class="modal-card">
@@ -625,5 +632,6 @@
 
   <!-- Scripts -->
   <script src="app.js"></script>
+  <script type="module" src="walkthrough.js"></script>
 </body>
 </html>

@@ -1580,6 +1580,7 @@
       // View Mode buttons
       document.querySelectorAll('.mode-pill').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (btn.id === 'btnWalkthrough') return;
           if (btn.dataset.mode === '3d') {
             const enabled = btn.classList.toggle('active');
             document.getElementById('canvasContainer').classList.toggle('isometric-preview', enabled);
