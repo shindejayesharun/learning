@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>asyncio — Visual Python Documentation &amp; Execution Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="doc-shell">
+    <!-- Official Docs Top Navbar -->
+    <header class="doc-navbar">
+      <div class="navbar-left">
+        <button id="sidebarToggleBtn" class="nav-icon-btn" title="Toggle Navigation" aria-label="Toggle Navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a class="doc-brand" id="homeBrandBtn" href="#overview">
+          <span class="py-badge">py</span>
+          <span class="brand-copy">
+            <span class="brand-name">asyncio <span class="brand-version">3.11–3.14</span></span>
+            <span class="brand-tagline">Zero to Production · Visual Reference</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="navbar-center">
+        <div class="doc-search">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="topicSearchInput" type="text" placeholder="Search topics, APIs, patterns... (Ctrl+K)" autocomplete="off" />
+          <kbd class="kbd-hint">Ctrl K</kbd>
+          <div id="searchDropdown" class="search-dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div class="navbar-right">
+        <button id="sandboxModeBtn" class="nav-btn nav-btn-outline" title="Open Custom Event Loop & Background I/O Sandbox">
+          Live Loop Sandbox
+        </button>
+        <button id="themeToggleBtn" class="nav-icon-btn" title="Switch Light / Dark Docs Theme" aria-label="Toggle Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <div class="nav-progress" title="Curriculum Mastery Progress">
+          <span id="progressCount" class="progress-text">0 / 65</span>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Documentation Body -->
+    <div class="doc-layout">
+      <!-- Flat Hierarchical Docs Sidebar -->
+      <aside id="sidebar" class="doc-sidebar">
+        <div class="sidebar-top">
+          <button id="overviewNavBtn" class="sidebar-home-link active">
+            <span>📘</span>
+            <span>Documentation Overview</span>
+          </button>
+          <div class="sidebar-filters">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="todo">Unread</button>
+            <button class="filter-tab" data-filter="done">Done</button>
+          </div>
+        </div>
+        <nav id="curriculumNav" class="sidebar-tree" aria-label="Curriculum Navigation"></nav>
+      </aside>
+
+      <!-- Main Documentation Stage -->
+      <main id="mainStage" class="doc-main">
+        <!-- Rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts (deferred, order-preserved, works via file:// and http://) -->
+  <script defer src="data_part1.js"></script>
+  <script defer src="data_part2.js"></script>
+  <script defer src="simulators.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
