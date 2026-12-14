@@ -1,6 +1,6 @@
 # Complete Master List of Interview Questions
 
-This document is the unified, comprehensive compilation of all technical, architectural, system design, behavioral, and live coding questions asked across all 44 interview transcript and evaluation files in the `interview/` directory.
+This document is the unified, comprehensive compilation of all technical, architectural, system design, behavioral, and live coding questions asked across all 50 interview sessions (55 transcript, evaluation, and coding files) in the `interview/` directory.
 
 ---
 
@@ -60,6 +60,12 @@ This document is the unified, comprehensive compilation of all technical, archit
    - [42. Kale Logistics - L1 System Design, Concurrency & Engineering Management (`2026-10-19-l1_kale_logistics.md`)](#42-kale-logistics---l1-system-design-concurrency--engineering-management-2026-10-19-l1_kale_logisticsmd)
    - [43. NielsenIQ - L2 Multi-Agent Architecture, RAGAS, MCP Protocol & FastAPI (`2026-10-20_l2_nelsonIQ.md`)](#43-nielseniq---l2-multi-agent-architecture-ragas-mcp-protocol--fastapi-2026-10-20_l2_nelsoniqmd)
    - [44. Infosys - L2 Python Memory Internals, Production Incident & Regression (`2026-10-21-l2_infosys.md`)](#44-infosys---l2-python-memory-internals-production-incident--regression-2026-10-21-l2_infosysmd)
+   - [45. Atos (Actus) - L1 GenAI, LangGraph Checkpoints & PII Guardrails (`2026-10-26_l1_atos.md`)](#45-atos-actus---l1-genai-langgraph-checkpoints--pii-guardrails-2026-10-26_l1_atosmd)
+   - [46. Atos (Actus) - L2 Digital Transformation, GenAI Architecture & Security (`2026-10-29_l2_atos.md`)](#46-atos-actus---l2-digital-transformation-genai-architecture--security-2026-10-29_l2_atosmd)
+   - [47. Infosys (BP) - L2 Flight Route Coding, Airline Chatbot System Design & Terraform (`2026-11-19_l2_infosys_bp.md`)](#47-infosys-bp---l2-flight-route-coding-airline-chatbot-system-design--terraform-2026-11-19_l2_infosys_bpmd)
+   - [48. CMS - L1 Core Python, Memory Internals, SOLID, Design Patterns & SQL (`2026-12-11_l1_cms.md`)](#48-cms---l1-core-python-memory-internals-solid-design-patterns--sql-2026-12-11_l1_cmsmd)
+   - [49. Roboyo - L1 High-Scale Python, GCP Compute, RBAC Isolation & Outage Triage (`2026-12-11_l1_roboyo.md`)](#49-roboyo---l1-high-scale-python-gcp-compute-rbac-isolation--outage-triage-2026-12-11_l1_roboyomd)
+   - [50. Calsoft - L1 RAG Evaluation, Elasticsearch Phonetic Search, Lambda Concurrency & DSA (`2026-12-14_l1_calsoft.md`)](#50-calsoft---l1-rag-evaluation-elasticsearch-phonetic-search-lambda-concurrency--dsa-2026-12-14_l1_calsoftmd)
 
 ---
 
@@ -103,6 +109,12 @@ This document is the unified, comprehensive compilation of all technical, archit
 35. What are Lambda functions in Python and what are their syntax and scope limitations compared to standard `def` functions? Why should complex or multi-statement operations avoid lambdas?
 36. How does a Python Dictionary work internally? How does hash table indexing, the `hash()` function, and open addressing collision resolution ensure average $O(1)$ lookup, insertion, and deletion complexity?
 37. How do you implement Internationalization (i18n) and Localization in a Python web service for static error messages (using `gettext`/locale) and dynamic content translation based on user locale or IP headers?
+38. What is a cyclic reference in Python? Explain how two objects can cross-reference each other, why reference counting alone cannot reclaim them, and how Python's cyclic garbage collector resolves them.
+39. What are metaclasses in Python (`type`, `__new__`, `__init__`), and in what scenarios should they be used to customize class creation?
+40. What is the exact difference between `__str__` and `__repr__` (and related dunder methods like `__len__` and `__contains__`)?
+41. Explain all five SOLID design principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) with concrete Python backend examples.
+42. Explain the Singleton, Factory, and Repository design patterns. How does the Repository pattern decouple business logic from database access?
+43. How do you extend an existing function's behavior without modifying its source code (decorators), and how do you isolate file or database resource cleanup from the rest of a function (`with` context manager)?
 
 ### FastAPI, Django, Flask & Backend Frameworks
 1. What are the key architectural differences between Flask, Django, and FastAPI?
@@ -131,6 +143,9 @@ This document is the unified, comprehensive compilation of all technical, archit
 24. How do you write automated tests for FastAPI endpoints using `pytest` and `httpx.AsyncClient` / `TestClient`?
 25. How do you implement robust request payload validation and response filtering in FastAPI using Pydantic schemas, field constraints (e.g., `Field(gt=..., le=...)`), and custom validators?
 26. When streaming responses (such as real-time LLM token output), why is Server-Sent Events (SSE) or HTTP chunked streaming preferred over WebSockets? What are the architectural differences between full-duplex bidirectional WebSockets and simplex unidirectional SSE?
+27. How does Django's async support (Django 3+ ASGI/Uvicorn configuration) compare to FastAPI's native async architecture, and when should you choose each?
+28. What criteria do you inspect during Python backend code reviews (PEP 8 readability, test coverage, performance, security), and how do you enforce linting (`ruff`) and dependency safety via Git hooks and CI/CD?
+29. **API Latency Triage Scenario:** An API endpoint that previously returned in under 1 second now takes 30–40 seconds. How do you systematically diagnose and optimize it across logs, SQL queries/N+1/pooling, async external calls, and Redis caching?
 
 ### Generative AI, RAG, Agentic AI & LLMs
 1. What is the foundational difference between Artificial Intelligence (AI), Machine Learning (ML), and Deep Learning (DL)?
@@ -141,7 +156,7 @@ This document is the unified, comprehensive compilation of all technical, archit
 6. What are text embeddings and vector representations in Natural Language Processing (NLP)?
 7. What is the Transformer architecture, and how does the self-attention mechanism process token relationships?
 8. What is Retrieval-Augmented Generation (RAG) and why is it preferred over fine-tuning Small/Large Language Models for dynamic domain knowledge?
-9. Walk through the complete end-to-end RAG architecture flow: Document Ingestion $ightarrow$ Parsing/OCR $ightarrow$ Chunking $ightarrow$ Embedding $ightarrow$ Vector Indexing $ightarrow$ Retrieval $ightarrow$ Re-ranking $ightarrow$ Prompt Augmentation $ightarrow$ LLM Generation $ightarrow$ Guardrails.
+9. Walk through the complete end-to-end RAG architecture flow: Document Ingestion → Parsing/OCR → Chunking → Embedding → Vector Indexing → Retrieval → Re-ranking → Prompt Augmentation → LLM Generation → Guardrails.
 10. What is semantic chunking, and how does it prevent loss of context compared to fixed-size sliding-window chunking?
 11. How do you determine the optimal chunk size and chunk overlap for a heterogeneous document corpus (PDFs, tables, FAQs)?
 12. What vector indexing strategies exist (e.g., Flat, IVF, HNSW)? How does Hierarchical Navigable Small World (HNSW) work internally?
@@ -165,6 +180,13 @@ This document is the unified, comprehensive compilation of all technical, archit
 30. In a multi-agent RAG system, what are the architectural trade-offs between deploying separate specialized agents (one for dense semantic vector search and one for sparse BM25 keyword search) versus a unified hybrid search agent?
 31. How do you handle OCR extraction and translation for complex regional, handwritten documents (e.g., Telugu, Tamil) to prevent semantic context drift and terminology loss before vector indexing?
 32. How do you resolve knowledge conflicts in RAG systems when multiple retrieved documents or government orders contain contradictory policies (metadata timestamp filtering, latest publication precedence)?
+33. What distinguishes standard GenAI/RAG from Agentic AI, and how do you structure Supervisor, Sub-graph, and Deep Agent architectures in LangGraph?
+34. What is a checkpoint in LangGraph? Why persist conversation state in PostgreSQL instead of Redis for dropped or long-running sessions?
+35. How do you optimize LLM token and inference costs (concise prompts, model routing to smaller models, Redis/semantic caching) and prevent hallucination caused by context window overflow (conversation summarization/compression)?
+36. **PII Masking Verification:** If system instructions still transmit the user's input to the LLM, how do you mask and verify that sensitive PII (names, mobile numbers, bank details) never reaches the LLM?
+37. How do you combine offline dataset evaluation (LangSmith), online quality evaluation (RAGAS, LLM-as-a-Judge), and bounded retry loops (`recursion_limit`) in production agent workflows?
+38. When would you choose a managed/native agent SDK or platform (e.g., Google ADK, Gemini Enterprise, AWS Bedrock) over custom LangChain/LangGraph orchestration?
+39. **Airline Chatbot System Design Scenario:** What non-functional requirements (latency, peak disruption scalability, accuracy, availability, PII security, persistent sessions) apply to a customer-facing airline chatbot backed by SQL, APIs, and policy PDFs, and how do you diagnose slow chatbot responses end-to-end?
 
 ### Database, Storage, Data Engineering & SQL
 1. How do you design an optimal MongoDB schema? What rules determine whether to embed related data or create referenced collections?
@@ -191,6 +213,12 @@ This document is the unified, comprehensive compilation of all technical, archit
     SELECT id FROM records GROUP BY id HAVING COUNT(*) > 1;
     ```
 14. How does Elasticsearch provide full-text search? Explain inverted indexes, tokenization, fuzzy matching, and BM25 scoring.
+15. Explain the ACID properties (Atomicity, Consistency, Isolation, Durability) of relational databases and how NoSQL databases (MongoDB, Firestore) trade off consistency.
+16. What types of SQL indexes exist (primary/clustered, unique, B-tree, hash), and what steps do you follow to optimize slow SQL queries (`EXPLAIN`, joins, avoiding `SELECT *`, pagination)?
+17. What is an Outer Join (Left, Right, Full), and how does a Temporary Table differ from a Common Table Expression (CTE)?
+18. What is the difference between a Stored Procedure and a SQL Function, how do SQL transactions (`BEGIN`, `COMMIT`, `ROLLBACK`) work, and what is the difference between a Primary Key and a Unique Key (including `NULL` handling)?
+19. In Elasticsearch, how do character/n-gram tokenization and **phonetic tokens** enable fuzzy matching for misspelled names (e.g., `"Sumit"` vs. `"Sumet"`)?
+20. **Large Policy Document Retrieval:** How do you structure vector collections, metadata filtering, and top-K re-ranking so queries over 100+ page policy documents do not lose essential context?
 
 ### DevOps, Cloud (GCP/AWS/Azure), Docker & Kubernetes
 1. What is the architectural difference between Docker containers and Virtual Machines?
@@ -217,6 +245,11 @@ This document is the unified, comprehensive compilation of all technical, archit
 22. **Zero-Downtime Blue/Green Deployments:** How do Blue/Green deployments and canary release flags enable instant, zero-downtime rollbacks when a critical bug or regression occurs in production? Why are uncontrolled production rollbacks restricted in enterprise change governance?
 23. **Production Alerting & Incident Triage:** How do you set up Prometheus and Grafana alerting for pod restart crashes, high CPU/memory consumption, and latency spikes? How do you distinguish between application query bottlenecks and upstream rate limits (e.g., HTTP 429 Too Many Requests)?
 24. **Regression Testing & Patch Governance:** What documentation and testing artifacts (root cause analysis, line-level code diffs, positive/negative Pytest test suites, input-output specifications) are required before deploying a bug patch from Dev/UAT to Production?
+25. Compare GCP Compute Engine VMs, App Engine, Cloud Run, and GKE for deploying Python FastAPI applications—what operational and scaling trade-offs determine which to use?
+26. **Confidential Document Isolation (RBAC on GCP):** In an organization with Associate and Manager user groups, how do you isolate Manager-only confidential documents using GCP IAM roles/groups, GCS bucket permissions, and FastAPI middleware checks?
+27. When should you use cloud-native secret managers (GCP Secret Manager) versus Kubernetes `Secret` and `ConfigMap` objects?
+28. How do you organize a Terraform codebase across reusable modules (`/modules/network`, `/modules/compute`) and multiple environments (`/environments/dev`, `stage`, `prod` with `tfvars`), and protect against concurrent edits with remote state locking?
+29. **Production Outage Triage:** When a sudden production outage occurs, how do you prioritize immediate rollback before investigating logs, pod health, and Prometheus/Grafana dashboards?
 
 ### System Design, Microservices, Concurrency & Performance Architecture
 1. What are microservices and how do they differ from monolithic architectures? What are the latency, network, and operational trade-offs?
@@ -229,21 +262,27 @@ This document is the unified, comprehensive compilation of all technical, archit
 8. **Real-Time Streaming Scenario:** How do you architect an end-to-end event streaming pipeline (sub-2-second latency) using camera edge feeds, WebSockets, Kafka, and deep learning computer vision inference models?
 9. **High Concurrency Scenario:** An API service receives 1,000 requests per second. How do you architect FastAPI, connection pools, ASGI workers (Uvicorn/Gunicorn), and Horizontal Pod Autoscaling (HPA) to prevent request drops?
 10. **Concurrency Throttling:** How do you limit outbound third-party API calls to exactly 100 concurrent requests in Python using `asyncio.Semaphore`?
-11. **Asynchronous Background Processing:** Design an asynchronous job processing system: client submits a job $ightarrow$ receives a `job_id` $ightarrow$ queries job status. Architect this using FastAPI, Redis for status tracking, and Celery / AWS SQS for worker execution.
+11. **Asynchronous Background Processing:** Design an asynchronous job processing system: client submits a job → receives a `job_id` → queries job status. Architect this using FastAPI, Redis for status tracking, and Celery / AWS SQS for worker execution.
 12. **Audit Logging & Regulatory Compliance:** In a microservices architecture, how do you handle auditing and regulatory compliance (e.g., GDPR PII masking) centrally without modifying every individual microservice (decoupled Kafka event logging, shared middleware)?
 13. When should you choose SQLAlchemy ORM versus raw SQL queries in an enterprise application?
 14. **High-Concurrency Slot Booking Scenario (Preventing Overbooking):** Design a backend system where 10,000 concurrent users attempt to book 1 of 100 available cargo slots (e.g., airport or port entry gate). How do you architect Redis atomic locks (`SETNX`), SQS/PubSub queues, and database transactions to prevent race conditions and overbooking?
 15. **Temporary Slot Locking & Expiry (TTL Reservation):** When a user or truck driver reserves a slot, how do you manage temporary reservation state (holding the slot for 2 minutes to complete payment/check-in) and ensure the slot is automatically released if the transaction times out or fails?
 16. **Edge & Offline Gate Resiliency:** How do you design a physical gate entry system that continues functioning or gracefully handles offline scenarios when edge network connectivity to the central cloud is temporarily severed?
+17. **10x Load Scaling Scenario (100K → 1M Users):** How do you scale a Python backend service from 100,000 to 1,000,000 concurrent users (Kubernetes HPA on CPU/memory/RPS, async non-blocking APIs, DB connection pooling, Redis read caching, JMeter load testing)?
+18. **API Gateway, Rate Limiting & DDoS Protection:** What is the role of an API Gateway in microservices, how is rate limiting implemented, and how does it mitigate flooding and DDoS attacks?
+19. **AWS Lambda 5-Second Timeout Scenario:** An API on AWS Lambda has a 5-second timeout and sequentially calls 5 third-party APIs taking 2 seconds each (10s total). How do you reduce end-to-end latency below 5 seconds using `asyncio` + `httpx.AsyncClient`, DB pooling, and Redis caching?
+20. **Parallel CPU-Bound Image Processing:** Five images take 5 seconds each sequentially (25s total). Why use `multiprocessing` instead of `threading` to parallelize them across CPU cores?
+21. **End-to-End Chatbot Authentication:** How do you design authentication (OAuth2/OIDC SSO, Phone OTP, AWS Cognito/IdP, short-lived JWT access + long-lived refresh tokens) for personalized chatbot queries like *"find my boarding pass"*?
+22. **Redis Production Use Cases:** In which backend scenarios should Redis be implemented (read caching, session state, rate limiting, lightweight Pub/Sub)?
 
 ### Algorithms, Data Structures & Coding Challenges
 1. **Merge Intervals (LeetCode 56):** Given an array of intervals `[[1, 3], [2, 6], [8, 10], [15, 18]]`, merge overlapping intervals to produce `[[1, 6], [8, 10], [15, 18]]`. Explain sorting by start time, $O(N \log N)$ complexity, and streaming variations.
 2. **LRU Cache Implementation (LeetCode 146):** Implement a Least Recently Used (LRU) Cache with $O(1)$ `get(key)` and `put(key, value)` operations using `collections.OrderedDict` (`move_to_end` and `popitem(last=False)`).
 3. **Kahn's Algorithm for Topological Sort:** Given a Directed Acyclic Graph (DAG) representing task dependencies, implement dependency resolution using in-degree calculation and detect cycles.
-4. **Highway Toll Booth Complete Journeys Log Analysis:** Parse highway toll booth log entries (`timestamp, license_plate, location, booth_type`), track vehicles moving through `ENTRY` $ightarrow$ optional `MAINROAD` $ightarrow$ `EXIT`, and count total completed journeys.
+4. **Highway Toll Booth Complete Journeys Log Analysis:** Parse highway toll booth log entries (`timestamp, license_plate, location, booth_type`), track vehicles moving through `ENTRY` → optional `MAINROAD` → `EXIT`, and count total completed journeys.
 5. **3Sum Problem (LeetCode 15):** Given an integer array `nums`, find all unique triplets `[nums[i], nums[j], nums[k]]` that sum to 0. Discuss brute-force $O(N^3)$ vs. sorted two-pointer $O(N^2)$ solution.
 6. **Group Anagrams (LeetCode 49):** Given an array of strings, group anagrams together using character frequency counts or sorted string keys in a hash map ($O(N \cdot K \log K)$).
-7. **Dictionary Flattening:** Write a recursive function to flatten a deeply nested dictionary into dot/underscore notation (e.g., `{'a': {'b': {'c': 1}}}` $ightarrow$ `{'a_b_c': 1}`).
+7. **Dictionary Flattening:** Write a recursive function to flatten a deeply nested dictionary into dot/underscore notation (e.g., `{'a': {'b': {'c': 1}}}` → `{'a_b_c': 1}`).
 8. **Target Sum Pairs:** Find all pairs in an integer array that sum to a target value in $O(N)$ time using a hash set.
 9. **Reverse String Recursively:** Write a recursive function to reverse a string in Python without slicing and analyze its $O(N)$ time and space complexity.
 10. **Palindrome Check without Slicing:** Determine if a string is a palindrome using a two-pointer approach ($O(N)$ time, $O(1)$ space) without using `[::-1]`.
@@ -259,6 +298,9 @@ This document is the unified, comprehensive compilation of all technical, archit
 20. **FastAPI Paginated Orders Endpoint:** Build a complete FastAPI route with Pydantic schemas (`OrderOut`, `PaginatedOrders`), accepting `page` and `page_size`, calculating SQL offset, and querying the database.
 21. **FastAPI Geospatial Distance API:** Implement a FastAPI endpoint accepting geographic coordinates (`start`, `end`), calculating route distance, with automated `pytest` test cases.
 22. **Pandas Monthly Spending Aggregation:** Given a transaction CSV, parse dates, group by `['customer_id', 'name', 'month']`, sum monthly expenditures, and sort by top spenders.
+23. **Flight Route Optimization (Direct & Indirect Graph Traversal):** Implement a `FlightData` class (`__str__`, `show_routes(origin, destination)`) that returns direct and multi-leg indirect routes (layovers via BFS/DFS with visited tracking) sorted in ascending order of total price, printing `"No routes found"` when empty.
+24. **Binary Search & Logarithmic Complexity Analysis:** Analyze time and space complexity of multiplicative loops (`i *= 2` → $O(\log n)$, `i *= 5` → $O(\log_5 n)$, space $O(1)$) and implement binary search on a sorted array returning the target index.
+25. **Move Zeros In-Place (LeetCode 283):** Given a list of integers, move all zeros to the end **in-place** using only scalar variables (no new list, tuple, or dictionary) in $O(N)$ time and $O(1)$ space.
 
 ### Engineering Management, Agile & Behavioral Leadership
 1. What is your leadership philosophy when leading a team of 10–12 software engineers?
@@ -275,6 +317,9 @@ This document is the unified, comprehensive compilation of all technical, archit
 12. **Sprint Timeline Negotiation:** The product team or client demands delivery within 1 week, but the engineering team estimates 3 weeks. How do you negotiate a realistic 2-week delivery timeline through feature descope, daily milestone tracking, and risk mitigation?
 13. **Technical Disagreement & Architectural Consensus:** How do you handle situations where team members or stakeholders advocate for a technical approach you disagree with? Provide an example of how you evaluate and present comparative trade-offs to reach technical alignment.
 14. **Career Transitions & Role Motivation:** Why transition to a logistics and supply-chain tech company (Kale / CARRI Logistics)? How do you assess learning curve, system complexity, and business impact when evaluating career opportunities?
+15. **Hybrid IC + Team Lead Role:** How do you balance hands-on Individual Contributor development (80% IC) with leading a 7–8 engineer team (20% lead) without dedicated non-coding management hours?
+16. **Enforcing Team-Wide Engineering Standards:** How do you maintain consistent code quality, naming/folder conventions, and dependency hygiene across a 7–10 person engineering team (standards docs, Git hooks, CI/CD gates, code reviews)?
+17. **AI Coding Assistants in Engineering Workflows:** How and when do you use AI coding assistants (GitHub Copilot, Cursor) for scratch scaffolding, POCs, and debugging versus core system design?
 
 ---
 
@@ -449,7 +494,7 @@ This document is the unified, comprehensive compilation of all technical, archit
 ---
 
 ### 9. Accion Labs - L2 Backend & Cloud ([2026-08-19_l2_accion-labs.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-08-19_l2_accion-labs.md))
-**Interviewer:** Senior Architect | **Role:** Python Lead & GCP Cloud Architect
+**Interviewer:** Senior Architect | **Role:** Python Lead & GCP Cloud Architect | **Analysis:** [2026-08-19_l2_accion-labs_analysis.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-08-19_l2_accion-labs_analysis.md)
 
 1. What is your overall experience with Python, GCP, and domains?
 2. What are the key differences between Flask and FastAPI?
@@ -592,7 +637,7 @@ This document is the unified, comprehensive compilation of all technical, archit
 ---
 
 ### 17. TCS - L1 Technical & Managerial Round ([2026-09-11_l1_tcs.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-09-11_l1_tcs.md))
-**Interviewers:** Ashutosh (Technical Panelist) & Soumen (Managerial Panelist) | **Role:** Senior AI & Python Specialist
+**Interviewers:** Ashutosh (Technical Panelist) & Soumen (Managerial Panelist) | **Role:** Senior AI & Python Specialist | **Timestamped Transcript:** [2026-09-11_l1_tcs_timestamps.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-09-11_l1_tcs_timestamps.md)
 
 **Technical Section (Ashutosh):**
 1. Please introduce yourself and your technical background.
@@ -676,7 +721,7 @@ This document is the unified, comprehensive compilation of all technical, archit
 2. **Live Coding Task:** List Manipulation & Deduplication:
    - Given a list of numbers containing potential duplicates and nested list variations, write a Python program that flattens nested elements, removes duplicates while maintaining relative order, and produces a single clean list of unique integers.
    - **Edge Case 1:** Modifying the input to append elements (e.g., adding `10` at the end).
-   - **Edge Case 2:** Handling deeply nested inputs (e.g., `[1, [2, [3, 4]]]` $ightarrow$ `[1, 2, 3, 4]`).
+   - **Edge Case 2:** Handling deeply nested inputs (e.g., `[1, [2, [3, 4]]]` → `[1, 2, 3, 4]`).
    - Code must pass both scenarios simultaneously without breaking previous test cases or regressing output format.
 
 ---
@@ -777,7 +822,7 @@ This document is the unified, comprehensive compilation of all technical, archit
 3. **Vector Database Latency Troubleshooting:** If query latency spikes on a Milvus vector database under load, how do you investigate and optimize it in a single line? (Indexing choices: HNSW vs. IVF-FLAT, vector cache allocation, index build parameters).
 4. **High Concurrency Python Architecture:** Your backend application receives 1,000 requests per second. How do you redesign your FastAPI service and asynchronous workers to handle this load without dropped requests or memory bloat?
 5. **LangChain vs. LangGraph in Production:** In real-world enterprise agent scenarios, why does using LangChain alone become difficult? What specific architectural gaps (recursion, cycles, checkpointing, state management) does LangGraph resolve?
-6. How do you structure an end-to-end agentic workflow where agents interact with APIs, generate code/fixes, run automated test suites, and deploy across Dev $ightarrow$ QA $ightarrow$ Prod?
+6. How do you structure an end-to-end agentic workflow where agents interact with APIs, generate code/fixes, run automated test suites, and deploy across Dev → QA → Prod?
 7. **Database Scaling:** How do you handle scalability and connection limits when balancing both relational databases (PostgreSQL) and vector databases (Milvus)?
 8. What were the most severe technical challenges faced in your AI engineering journey, and how did you resolve them?
 
@@ -929,7 +974,7 @@ This document is the unified, comprehensive compilation of all technical, archit
 2. What was the functional purpose of the citizen scheme eligibility portal?
 3. **Coding Task 1: List Operations & Complexity:**
    - Given two lists `L1` and `L2`, find the common elements.
-   - What is the time complexity of a nested loop ($O(N 	imes M)$) versus using Python sets ($O(N + M)$)?
+   - What is the time complexity of a nested loop ($O(N × M)$) versus using Python sets ($O(N + M)$)?
 4. **OOP Coding Task 2: E-Commerce Product Catalog / Shopping Cart:**
    - Implement an object-oriented class for a product catalog and shopping cart (`add_product`, `buy_product`, manage inventory).
 5. **Deep OOP Concepts:**
@@ -1159,3 +1204,141 @@ This document is the unified, comprehensive compilation of all technical, archit
     - Comprehensive Pytest Suite Construction:
       - Positive test cases (expected inputs producing valid outputs and schemas).
       - Negative test cases (invalid types, boundary values, empty payloads, unauthorized requests, verifying appropriate exception handling and error codes).
+
+---
+
+### 45. Atos (Actus) - L1 GenAI, LangGraph Checkpoints & PII Guardrails ([2026-10-26_l1_atos.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-10-26_l1_atos.md))
+**Interviewers:** Umma & Technical Panelist | **Role:** GenAI / Agentic AI Lead & Individual Contributor
+
+1. Introduce yourself, your current project activities, and your experience leading 7–8 Python backend and AI developers.
+2. As a team lead, were you also involved in the architectural design of the GenAI project?
+3. Explain the functional use cases (citizen scheme eligibility vs. government officer GO/memo workflows) and full tech stack (FastAPI, React, Kubernetes, Gemini, LangGraph, Milvus) of the chatbot.
+4. **GenAI vs. Agentic AI:** What is the difference between standard GenAI/RAG and Agentic AI? How do parent-child agents, tool selection, ranking, evaluation, and guardrails fit into the workflow?
+5. **LangGraph Architecture:** How were tools, nodes, edges, and shared `state` structured in LangGraph?
+6. **Checkpointing & Conversation Memory:** What is a checkpoint in LangGraph? Why persist checkpoints in PostgreSQL instead of Redis for dropped or long-running sessions, and how does short-term conversation memory work?
+7. What is your cloud experience across GCP and AWS (Cloud Run, App Engine, VMs, Load Balancers, Cloud Armor, GKE, Lambda, API Gateway, SQS, Pub/Sub)?
+8. How do you connect and invoke an LLM provider (Vertex AI / Gemini) in LangChain/LangGraph, pass prompt templates, and stream responses?
+9. **Guardrails & Testing:** What are guardrails, how do you block prompt injection and system-prompt leakage, and how do you test LLM outputs (manual checks vs. automated RAGAS evaluation)?
+10. **PII Masking Verification:** Since system instructions still pass user input to the LLM, how do you mask and *verify* that sensitive PII (names, mobile numbers, bank details) never reaches the LLM (custom pre-LLM regex/pattern masking)?
+11. Rate yourself out of 10 in Python/GenAI, and explain how you use AI coding assistants (GitHub Copilot, Cursor) for scratch development, POCs, or debugging.
+12. What is your reason for seeking a new organization?
+13. **Deep Agents & Sub-Agents:** Have you heard of deep agents, and how did you design and implement sub-agents in LangGraph for sub-tasking?
+14. Have you worked on application modernization and latest technology upgrades (e.g., adopting lightweight decision models like Geode to reduce token consumption and latency)?
+15. **Hybrid IC + Lead Expectations:** Are you comfortable working as a hands-on Individual Contributor while simultaneously managing the team without separate non-coding management hours?
+
+---
+
+### 46. Atos (Actus) - L2 Digital Transformation, GenAI Architecture & Security ([2026-10-29_l2_atos.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-10-29_l2_atos.md))
+**Interviewer:** Nishant (Digital Transformation Engineer Lead, Actus) | **Role:** Python & Agentic AI Lead
+
+1. Introduce yourself and your 8 years of experience across Python backend (FastAPI, Flask, Django), messaging (Pub/Sub, SQS, RabbitMQ, Celery), databases (MySQL, PostgreSQL, Milvus), GenAI, and team leadership.
+2. **End-to-End Project Architecture:** Walk through the AP Government dual-portal platform (450 websites scraped with Semantic + Parent-Child chunking, `text-embedding-004`, Milvus metadata filtering; VPN tunnel + API-to-MCP Server/Client conversion for officers; Supervisor-Subgraph LangGraph orchestration with evaluator and guardrails).
+3. Why did you migrate from LangChain to LangGraph (inherited multi-task recursive queries) and from a single ReAct loop to hierarchical Supervisor + Sub-graphs?
+4. **Evaluation Strategy (Offline vs. Online):** How did you evaluate and test the GenAI system—manually or automated? Explain offline dataset evaluation in LangSmith versus online evaluation with RAGAS, LLM-as-a-Judge, and Human-in-the-Loop.
+5. **Security, Guardrails & Access Control:** Which security features did you implement (FastAPI authentication, RBAC/TBAC role-based content isolation between Citizens and Collectors, system-prompt injection defense, regex PII masking)?
+6. Discussion of current interview pipeline, offers in hand, previous organization (Valiant Solutions), and reason for leaving.
+
+---
+
+### 47. Infosys (BP) - L2 Flight Route Coding, Airline Chatbot System Design & Terraform ([2026-11-19_l2_infosys_bp.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-11-19_l2_infosys_bp.md))
+**Interviewer:** Rajesh / Infosys-BP Evaluator | **Role:** Python Backend / GenAI Lead | **Cleaned Copy:** [2026-11-19_l2_infosys_bp copy.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-11-19_l2_infosys_bp%20copy.md)
+
+1. Brief introduction (2–3 minutes) covering Python (FastAPI, Django, Flask), microservices (RabbitMQ, Kubernetes, AWS Lambda, API Gateway, GKE, Cloud Run), databases (MySQL, PostgreSQL, Milvus), GenAI (LangChain/LangGraph), and team leadership.
+2. **Live Coding (CoderPad): Flight Route Optimization:**
+   - Implement a `FlightData` class initialized with a list of flight dictionaries (`origin`, `destination`, `price`).
+   - Implement `__str__` (and explain `__repr__` vs. `__str__` and other dunder methods like `__len__`, `__contains__`) so `print(ds)` displays the loaded flight count.
+   - Implement `show_routes(origin, destination)` to return direct routes sorted in ascending order by price, and handle empty results (`"No routes found"`).
+   - Extend `show_routes` to compute **indirect routes with layovers** (e.g., `LHR → DXB → SYD` summing leg prices via BFS/DFS graph traversal with visited tracking), sorted alongside direct routes.
+3. **System Design: Customer-Facing Airline Chatbot:**
+   - Data sources: SQL database (airports, flights, weather, ops), Flight Disruption APIs, and Passenger Policy PDFs.
+   - **Non-Functional Requirements (NFRs):** What NFRs govern this chatbot (low latency/performance, peak disruption scalability, accuracy, 24/7 availability, PII security/read-only DB access, connection pooling, timeouts, persistent session state)?
+   - **Latency Diagnostics:** If chatbot responses become slow, walk through your end-to-end diagnostic path across logs (Cloud Logging, Prometheus, Grafana), microservice tracing, SQL queries/indexes/connection pools, LLM prompt size/throttling, and Kubernetes pod CPU/memory autoscaling.
+4. **Cloud Infrastructure & Architecture Stack:**
+   - Cloud exposure across GCP, AWS, and Azure; internal Kubernetes DNS communication and EKS/GKE scaling.
+   - **Tooling Choices:** Which tools would you choose to host and orchestrate this airline chatbot (managed Vertex AI / AWS Bedrock vs. custom FastAPI + Milvus + LangGraph / Google ADK, React, K8s Ingress)? Compare LangChain/LangGraph vs. Google ADK (built-in evaluation, metrics, agent communication).
+   - Trace the end-to-end request data flow: User UI → API Gateway/Load Balancer → K8s Ingress → FastAPI Pod → Auth/Session Store → Vector/SQL RAG → LLM → Streamed response.
+5. **Authentication & Security Flow:** Design end-to-end authentication for personalized queries like *"find my boarding pass"* (OAuth2/OIDC SSO, Phone OTP registration, AWS Cognito/IdP, short-lived JWT access tokens + long-lived refresh tokens).
+6. **CI/CD & Terraform Infrastructure as Code:**
+   - Describe your CI/CD workflow (GitHub Actions, Bitbucket Pipelines, GCP Cloud Build `cloudbuild.yaml`, Artifact Registry, K8s manifests).
+   - **Terraform Project Structure:** How do you structure Terraform across reusable modules (`/modules/network`, `/modules/compute`, VPC, GKE) and environments (`/environments/dev`, `stage`, `prod` with `variables.tf` and `terraform.tfvars`) plus remote state locking?
+
+---
+
+### 48. CMS - L1 Core Python, Memory Internals, SOLID, Design Patterns & SQL ([2026-12-11_l1_cms.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-12-11_l1_cms.md))
+**Interviewer:** Ganesh (with Ashok) | **Role:** Senior Python Backend Engineer
+
+1. Brief introduction and database experience (MySQL, PostgreSQL, MongoDB).
+2. What is a decorator in Python? Explain function-based (`@wraps`) vs. class-based (`__init__`, `__call__`) decorators and their backend use cases.
+3. What is the difference between a `list` and a `tuple` (mutability, memory pre-allocation vs. fixed size, performance, use cases)?
+4. **Python Memory Management & Cyclic References:** Explain stack vs. heap memory, reference counting, generational garbage collection, and what a **cyclic reference** is and why reference counting alone cannot reclaim it.
+5. What is the Global Interpreter Lock (GIL)?
+6. **Multithreading vs. Multiprocessing:** Compare memory sharing, race conditions/deadlocks, and how to choose between multithreading (I/O-bound) and multiprocessing (CPU-bound).
+7. **MRO Live Output Snippet:** Explain Method Resolution Order (MRO) and trace the resolution order (`D → B → C → A`) for a diamond inheritance snippet (`class A`, `class B(A)`, `class C(A)`, `class D(B, C)`).
+8. Explain Abstraction vs. Encapsulation in Python (including `_protected` and `__private` attributes).
+9. What is the difference between shallow copy and deep copy?
+10. What are the architectural differences between Flask and Django?
+11. **Metaclasses:** What are metaclasses in Python (`type`, `__new__`, `__init__`), and when are they used?
+12. **Code Review Checklist:** What criteria do you check during code reviews (PEP 8 readability, logic accuracy, unit/integration tests, performance bottlenecks, security vulnerabilities)?
+13. **API Latency Triage Scenario:** An API that used to respond within 1 second now takes 30–40 seconds. How do you investigate and optimize it (logs/Prometheus/Grafana, SQL queries/joins/indexes/pagination/N+1, connection pooling, async external calls with timeouts, Redis caching)?
+14. In which scenarios should Redis be implemented (caching, session management, rate limiting, lightweight Pub/Sub)?
+15. **SOLID Principles:** Explain all five SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion).
+16. **Design Patterns:** Explain Singleton, Factory, and **Repository** design patterns with backend examples.
+17. **Microservices & API Gateway:** Compare monolithic vs. microservice architectures and communication methods; explain the role of an API Gateway (single entry point, auth, rate limiting, logging, routing).
+18. **Rate Limiting & DDoS Protection:** What is rate limiting, how is it implemented (API Gateway / middleware), and which attacks (flooding, DDoS) does it prevent?
+19. **SQL Indexes & Query Optimization:** Explain SQL index types (primary/clustered, unique, B-tree/hash) and optimization steps (`EXPLAIN`, joins, avoiding `SELECT *`, pagination, N+1 elimination).
+20. **SQL Joins, CTEs, Functions & Keys:**
+    - What is an Outer Join (Left, Right, Full)?
+    - What is the difference between a Temporary Table and a Common Table Expression (CTE)?
+    - What is the difference between a Stored Procedure and a SQL Function?
+    - What is a Database Transaction (`BEGIN`, `COMMIT`, `ROLLBACK`)?
+    - What is the difference between a Primary Key and a Unique Key (including `NULL` handling)?
+
+---
+
+### 49. Roboyo - L1 High-Scale Python, GCP Compute, RBAC Isolation & Outage Triage ([2026-12-11_l1_roboyo.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-12-11_l1_roboyo.md))
+**Interviewer:** Harshit Srivastava | **Role:** Senior Python, GenAI & Cloud Engineer
+
+1. Quick introduction and walkthrough of your recent GenAI project (AP Government citizen portal, 1 lakh daily GOs/memos via VPN + Pub/Sub + Milvus + LangGraph ReAct/Supervisor, e-Office draft validation).
+2. **10x Load Scaling Scenario (100K → 1M Users):** Your Python application currently handles 1 lakh (100K) concurrent users and must scale to 10 lakh (1M). How do you scale it (Kubernetes HPA on CPU/memory/RPS, async non-blocking APIs, DB query optimization & connection pooling, Redis caching, JMeter load testing)?
+3. What is the difference between an `async` function and a typical synchronous function (`asyncio`, `await`, `gather`)?
+4. What steps do you take to optimize a slow SQL query?
+5. **FastAPI vs. Django:** Compare Django and FastAPI in detail; when do you choose each, and how does Django's async support (Django 3+ ASGI/Uvicorn configuration) differ from FastAPI's native async?
+6. **Modifying Function Behavior:** How do you add functionality to an existing calculation function without altering its source code (function/class decorators with `@wraps`)?
+7. **Resource Isolation:** How do you isolate file or database connection handling from the rest of a function and guarantee cleanup on exceptions (`with` context manager)?
+8. What is the core difference between LangChain (static linear chains) and LangGraph (runtime branching, recursive loops, memory/state)?
+9. **Mitigating Hallucinations, Cost & Over-Context:**
+   - How do you control hallucinations in LangChain/LangGraph (`temperature`/`top_p`, semantic/parent-child chunking, metadata filtering, reranking, evaluation agents, RAGAS)?
+   - What is RAGAS and what metrics does it evaluate (faithfulness, answer relevancy, context recall)?
+   - What is RAG and what problem does it solve for LLMs (parametric vs. external/real-time knowledge)?
+   - How does a Vector DB differ from SQL/NoSQL databases?
+   - **100-Page Policy Document Retrieval:** How do you avoid losing context when answering specific questions across 100+ pages of terms and conditions (metadata filtering, separate collections, top-K + reranking)?
+   - **LLM Cost Optimization:** How do you optimize LLM inference and token costs (prompt trimming, model routing to smaller models, Redis/vector caching for static responses)?
+   - **Context Window Overflow:** How do you handle an agent hallucinating due to over-context (conversation summarization and context compression)?
+10. **GCP Compute Deployment Options:** Where can a FastAPI app be deployed in GCP (Compute Engine VM, Cloud Run, App Engine, GKE), and what are the differences between VM, Cloud Run, App Engine, and GKE?
+11. Have you used GCP's native AI solutions (Gemini Enterprise, Layout Parser, department connectors, Gemini Enterprise SDK)?
+12. **Confidential Document Isolation (RBAC on GCP):** In an organization with Associate and Manager levels, how do you ensure Associates cannot access Manager-level confidential documents in GCP (IAM roles/user groups, GCS bucket permissions, and FastAPI user-group checks)?
+13. **Enforcing Code Standards & Dependency Hygiene:** When managing 7–10 engineers, how do you enforce linting (`ruff`), naming/folder conventions, and safe dependencies across the team (standards docs, Git pre-commit hooks, CI/CD gates)?
+14. **Production Outage Triage & Monitoring:** How do you debug a sudden production outage (immediate rollback to previous stable deployment, root-cause inspection of services/DB/pods/memory, Prometheus & Grafana dashboards)?
+15. **Secrets Management:** How do you manage secrets across GCP Secret Manager versus Kubernetes Secrets / ConfigMaps (and third-party secret managers)?
+16. Have you worked with UiPath or any RPA platform?
+
+---
+
+### 50. Calsoft - L1 RAG Evaluation, Elasticsearch Phonetic Search, Lambda Concurrency & DSA ([2026-12-14_l1_calsoft.md](file:///c:/Users/Dell/Documents/Jayesh/learning/interview/2026-12-14_l1_calsoft.md))
+**Interviewer:** AI/ML Lead Architect (with Shashikanth & Raj) | **Role:** Senior Python & GenAI Engineer
+
+1. Introduce yourself, your 8 years of experience, and give a high-level architecture walkthrough of your AP Government GenAI project (citizen schemes vs. officer e-Office green notes / GOs v1–v2 via VPN + MCP + Milvus + LangGraph).
+2. What vector database and chunking strategy did you apply (Milvus; recursive chunking for notifications vs. semantic chunking for GOs)?
+3. **Agent & RAG Performance Evaluation:** How do you evaluate your LangGraph/MCP application (API latency, tool selection & parameter validation, RAGAS metrics, metadata filtering, BM25 + cosine hybrid search + reranking, bounded recursion limit = 4 evaluation loop)?
+4. **Groundedness:** What is *groundedness* when evaluating an LLM/agent response (verifying the answer is strictly backed by retrieved context chunks with no synthetic claims)?
+5. **Elasticsearch Fuzzy & Phonetic Search:** Have you used Elasticsearch for fuzzy keyword search? How do you match misspelled names like `"Sumit"` vs. `"Sumet"` (character/n-gram tokenization vs. **phonetic tokens/encoding**)?
+6. What cloud services have you explored on GCP and AWS, and have you used AWS Bedrock?
+7. **AWS Lambda 5-Second Timeout Scenario:** An API on AWS Lambda has a 5-second timeout and sequentially calls 5 third-party APIs taking 2 seconds each (10s total). How do you reduce latency under 5 seconds (`asyncio` + `httpx.AsyncClient` concurrent calls, DB pooling/query optimization, Redis caching)?
+8. **CPU-Bound Image Processing Scenario:** Five images take 5 seconds each sequentially (25s total). How do you speed this up (`multiprocessing` / parallel worker processes across CPU cores instead of threading)?
+9. When do you use multithreading vs. multiprocessing?
+10. What NoSQL databases have you used (MongoDB, Firestore), and what are the **ACID properties** of a database (Atomicity, Consistency, Isolation, Durability—SQL vs. NoSQL consistency trade-offs)?
+11. **Live Coding & Complexity Analysis:**
+    - **Complexity Analysis 1:** Time and space complexity of `i = 1; while i <= n: i = i * 2` → $O(\log n)$ time, $O(1)$ space.
+    - **Complexity Analysis 2:** If changed to `i = i * 5`, what changes? → $O(\log_5 n)$ time, $O(1)$ space.
+    - **Binary Search:** Explain binary search and its $O(\log n)$ complexity; implement binary search in Python returning the target index (verifying sorted array precondition).
+    - **Move Zeros In-Place (LeetCode 283):** Given a list of numbers, move all zeros to the end **in-place** without creating any new list, tuple, or dictionary ($O(N)$ time, $O(1)$ space).
